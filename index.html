@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-cases.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-cases.png">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>⚖ 律師案件管理系統</title>
+    <title>案件管理 · 禹河法律事務所</title>
     <link rel="manifest" href="manifest.json">
     <script src="shared/tw-dates.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@ html,body{padding-top:40px;height:100%;background:var(--paper);color:var(--ink);
 .content{padding:16px;max-width:960px;margin:0 auto;}
 
 /* ── BUTTONS ── */
-.btn{padding:9px 18px;border-radius:2px;font-weight:700;cursor:pointer;border:1.5px solid var(--rule-strong);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-family:var(--font-kai);letter-spacing:.04em;background:var(--paper-raised);color:var(--ink);transition:all .15s;white-space:nowrap;}
+.btn{padding:9px 18px;border-radius:2px;font-weight:700;cursor:pointer;border:1.5px solid var(--rule-strong);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-family:var(--font-kai);background:var(--paper-raised);color:var(--ink);transition:background-color .15s,border-color .15s,color .15s;white-space:nowrap;}
 .btn:hover{border-color:var(--ink-soft);}
 .btn:active{opacity:.85;}
 .btn-gold{background:var(--seal);border-color:var(--seal);color:var(--paper-raised);}
@@ -68,7 +68,7 @@ html,body{padding-top:40px;height:100%;background:var(--paper);color:var(--ink);
 
 /* ── UPCOMING ── */
 .upcoming{margin:0 16px 14px;background:var(--paper-raised);border:1px solid var(--rule);border-radius:3px;padding:14px;}
-.sec-title{font-family:var(--font-kai);font-size:12px;color:var(--seal);letter-spacing:.08em;font-weight:700;margin-bottom:10px;padding-left:8px;border-left:3px solid var(--seal);}
+.sec-title{font-family:var(--font-kai);font-size:12px;color:var(--seal);font-weight:700;margin-bottom:10px;padding-left:8px;border-left:3px solid var(--seal);}
 .chip-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
 .chip-row::-webkit-scrollbar{display:none;}
 .chip{background:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:10px 14px;cursor:pointer;min-width:150px;flex-shrink:0;}
@@ -90,36 +90,36 @@ html,body{padding-top:40px;height:100%;background:var(--paper);color:var(--ink);
 @media(max-width:859px){.tbl-wrap{display:none;}}
 .tbl-wrap{background:var(--paper-raised);border:1px solid var(--rule);border-radius:3px;overflow-x:auto;}
 table{width:100%;border-collapse:collapse;font-size:13px;}
-th{text-align:left;padding:10px 12px;color:var(--ink-soft);font-family:var(--font-kai);font-weight:700;font-size:11px;letter-spacing:.04em;border-bottom:1.5px solid var(--rule-strong);background:var(--paper-sunken);white-space:nowrap;}
+th{text-align:left;padding:10px 12px;color:var(--ink-soft);font-family:var(--font-kai);font-weight:700;font-size:11px;border-bottom:1.5px solid var(--rule-strong);background:var(--paper-sunken);white-space:nowrap;}
 .trow{border-bottom:1px solid var(--rule);cursor:pointer;}
 .trow:hover{background:var(--paper-sunken);}
 .trow:active{background:var(--paper-sunken);}
 td{padding:11px 12px;color:var(--ink-soft);vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums;}
 
 /* ── BADGE ── */
-.badge{display:inline-block;border-radius:2px;padding:1px 7px;font-size:11px;font-weight:400;letter-spacing:.02em;white-space:nowrap;border:1px solid currentColor;}
+.badge{display:inline-block;border-radius:2px;padding:1px 7px;font-size:11px;font-weight:400;white-space:nowrap;border:1px solid currentColor;}
 
 /* ── DETAIL ── */
 .detail-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
 .card{background:var(--paper-raised);border:1px solid var(--rule);border-radius:3px;padding:18px 20px;}
-.card-title{font-family:var(--font-kai);font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.05em;margin-bottom:14px;padding-left:10px;border-left:4px solid var(--seal);}
+.card-title{font-family:var(--font-kai);font-size:13px;font-weight:700;color:var(--ink);margin-bottom:14px;padding-left:10px;border-left:4px solid var(--seal);}
 .info-row{display:flex;justify-content:space-between;align-items:flex-start;padding:7px 0;gap:10px;border-bottom:1px dotted var(--rule);}
 .info-lbl{font-size:12px;color:var(--ink-faint);white-space:nowrap;min-width:80px;padding-top:1px;}
 .info-val{font-size:13px;color:var(--ink);text-align:right;word-break:break-all;font-variant-numeric:tabular-nums;}
 .hearing-item{border-left:3px solid var(--rule-strong);padding-left:12px;margin-bottom:12px;}
 .todo-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;cursor:pointer;border-bottom:1px dotted var(--rule);}
-.todo-check{width:18px;height:18px;border-radius:2px;border:2px solid var(--rule-strong);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s;}
+.todo-check{width:18px;height:18px;border-radius:2px;border:2px solid var(--rule-strong);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:background-color .2s,border-color .2s,color .2s;}
 .todo-check.done{background:var(--positive);border-color:var(--positive);}
 
 /* ── FORM ── */
 .form-wrap{padding:16px;max-width:960px;margin:0 auto;}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:4px;}
 .fg{display:flex;flex-direction:column;gap:5px;}
-.fl{font-size:11px;color:var(--ink-soft);font-weight:700;letter-spacing:.04em;}
+.fl{font-size:11px;color:var(--ink-soft);font-weight:700;}
 .fi{background:var(--paper-raised);border:1px solid var(--rule);border-radius:2px;padding:9px 12px;color:var(--ink);font-size:14px;outline:none;font-family:var(--font-song);width:100%;}
 .fi:focus{border-color:var(--seal);box-shadow:0 0 0 3px var(--seal-wash);}
 textarea.fi{resize:vertical;min-height:80px;}
-.section-hdr{font-family:var(--font-kai);font-size:13px;color:var(--seal);font-weight:700;border-left:4px solid var(--seal);padding-left:10px;margin:22px 0 12px;display:flex;justify-content:space-between;align-items:center;letter-spacing:.05em;}
+.section-hdr{font-family:var(--font-kai);font-size:13px;color:var(--seal);font-weight:700;border-left:4px solid var(--seal);padding-left:10px;margin:22px 0 12px;display:flex;justify-content:space-between;align-items:center;}
 .item-row{background:var(--paper-sunken);padding:11px 14px;border-radius:3px;margin-bottom:8px;border:1px solid var(--rule);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
 .add-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
 .add-row .fi{flex:1;min-width:100px;}
@@ -130,7 +130,7 @@ textarea.fi{resize:vertical;min-height:80px;}
     .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--paper-raised);border-top:2px solid var(--seal);z-index:100;}
     .bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;font-size:10px;font-family:var(--font-kai);color:var(--ink-soft);cursor:pointer;gap:3px;border:none;background:transparent;}
     .bnav-btn.active{color:var(--seal);}
-    .bnav-icon{font-size:18px;}
+    .bnav-icon{display:inline-flex;}
     .app{padding-bottom:80px;}
 }
 
@@ -155,7 +155,7 @@ textarea.fi{resize:vertical;min-height:80px;}
 .cal-todo-sheet{background:var(--paper-raised);border:1px solid var(--rule-strong);border-radius:4px 4px 0 0;width:100%;max-width:520px;padding:24px 20px 32px;max-height:80vh;overflow-y:auto;box-shadow:var(--shadow-raised);}
 @media(min-width:600px){.cal-todo-sheet{border-radius:4px;}}
 .cal-todo-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px dotted var(--rule);cursor:pointer;}
-.cal-todo-check{width:20px;height:20px;border-radius:2px;border:2px solid var(--rule-strong);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .2s;}
+.cal-todo-check{width:20px;height:20px;border-radius:2px;border:2px solid var(--rule-strong);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:background-color .2s,border-color .2s,color .2s;}
 .cal-todo-check.done{background:var(--positive);border-color:var(--positive);}
 .cal-todo-del{background:none;border:none;color:var(--ink-faint);cursor:pointer;padding:2px 6px;font-size:13px;border-radius:2px;margin-left:auto;flex-shrink:0;}
 .cal-todo-del:hover{color:var(--seal);}
@@ -179,7 +179,7 @@ textarea.fi{resize:vertical;min-height:80px;}
 .note-tag-opt{padding:3px 10px;border-radius:2px;font-size:11px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:opacity .15s;}
 .note-tag-opt:not(.sel){opacity:.5;}
 .notes-empty{text-align:center;padding:40px 20px;color:var(--ink-faint);}
-.notes-empty .ico{font-size:40px;margin-bottom:10px;opacity:.5;}
+.notes-empty .ico{display:flex;justify-content:center;margin-bottom:10px;color:var(--ink-faint);}
 
 /* ── FEE PAYMENTS ── */
 .fee-summary{background:var(--paper-sunken);border:1px solid var(--rule);border-radius:3px;padding:14px;margin-bottom:12px;}
@@ -213,7 +213,7 @@ textarea.fi{resize:vertical;min-height:80px;}
 .cal-nav{background:var(--paper-raised);border:1px solid var(--rule-strong);border-radius:2px;color:var(--ink-soft);cursor:pointer;padding:6px 14px;font-size:15px;font-family:inherit;}
 .cal-nav:hover{background:var(--paper-sunken);border-color:var(--seal);color:var(--seal);}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:96px;}
-.cal-dow{text-align:center;font-family:var(--font-kai);font-size:11px;font-weight:700;color:var(--ink-soft);padding:10px 4px;letter-spacing:.04em;}
+.cal-dow{text-align:center;font-family:var(--font-kai);font-size:11px;font-weight:700;color:var(--ink-soft);padding:10px 4px;}
 .cal-dow.sun{color:var(--seal);}
 .cal-dow.sat{color:var(--navy);}
 .cal-day{height:96px;overflow:hidden;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:5px 4px;cursor:default;transition:background .15s;}
@@ -227,9 +227,9 @@ textarea.fi{resize:vertical;min-height:80px;}
 .cal-day.today-cell .cal-day-num{background:var(--seal);color:var(--paper-raised);font-weight:700;}
 .cal-day.is-sun:not(.other-month) .cal-day-num{color:var(--seal);}
 .cal-day.is-sat:not(.other-month) .cal-day-num{color:var(--navy);}
-.cal-day.is-holiday:not(.other-month) .cal-day-num{color:var(--seal);font-weight:800;}
-.cal-holiday-label{font-size:8px;color:var(--seal);font-weight:700;margin-bottom:1px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2;}
-.cal-school-label{font-size:8px;color:var(--navy);font-weight:700;margin-bottom:1px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2;background:rgba(42,61,79,.08);border-radius:2px;padding:0 2px;}
+.cal-day.is-holiday:not(.other-month) .cal-day-num{color:var(--seal);font-weight:700;}
+.cal-holiday-label{font-size:8px;color:var(--seal);font-weight:700;margin-bottom:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2;}
+.cal-school-label{font-size:8px;color:var(--navy);font-weight:700;margin-bottom:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2;background:rgba(42,61,79,.08);border-radius:2px;padding:0 2px;}
 .cal-event{font-size:9px;border-radius:2px;padding:1px 4px;margin-bottom:2px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;line-height:1.5;}
 .cal-event:hover{opacity:.8;}
 .cal-legend{display:flex;gap:12px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--rule);}
@@ -264,7 +264,7 @@ textarea.fi{resize:vertical;min-height:80px;}
 .tag-input-row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px;}
 .tag-color-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
 .tag-color-swatch{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .15s;}
-.tag-color-swatch.sel{border-color:var(--ink);transform:scale(1.25);}
+.tag-color-swatch.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--ink);}
 
 /* ── EXCEL EXPORT ── */
 .export-section{background:var(--paper-raised);border:1px solid var(--rule);border-radius:3px;padding:20px;margin-bottom:14px;}
@@ -287,11 +287,11 @@ textarea.fi{resize:vertical;min-height:80px;}
 .tl-body.future{border-color:var(--seal);}
 .tl-body.today{border-color:var(--seal);background:var(--seal-wash);}
 .tl-body.past{opacity:.75;}
-.tl-tag{font-family:var(--font-kai);font-size:10px;font-weight:700;letter-spacing:.05em;margin-bottom:4px;}
+.tl-tag{font-family:var(--font-kai);font-size:10px;font-weight:700;margin-bottom:4px;}
 
 /* ── TOOLS ── */
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:20px;}
-.tool-card{background:var(--paper-raised);border:1px solid var(--rule);border-radius:3px;padding:18px 14px;cursor:pointer;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;transition:all .2s;position:relative;}
+.tool-card{background:var(--paper-raised);border:1px solid var(--rule);border-radius:3px;padding:18px 14px;cursor:pointer;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;transition:background-color .2s,border-color .2s,color .2s;position:relative;}
 .tool-card:hover{border-color:var(--seal);background:var(--paper-sunken);}
 .tool-card:active{opacity:.9;}
 .tool-emoji{font-size:36px;line-height:1;}
@@ -304,7 +304,7 @@ textarea.fi{resize:vertical;min-height:80px;}
 .tool-modal-overlay{position:fixed;inset:0;background:rgba(33,30,26,.45);display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px;}
 .tool-modal{background:var(--paper-raised);border:1px solid var(--rule-strong);border-radius:4px;padding:24px;width:100%;max-width:420px;box-shadow:var(--shadow-raised);}
 .color-dot{width:24px;height:24px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .15s;flex-shrink:0;}
-.color-dot.selected{border-color:var(--ink);transform:scale(1.2);}
+.color-dot.selected{border-color:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--ink);}
 
 /* ── CONTACTS ── */
 .contact-card{background:var(--paper-raised);border:1px solid var(--rule);border-radius:3px;padding:16px 18px;margin-bottom:10px;}
@@ -316,14 +316,14 @@ textarea.fi{resize:vertical;min-height:80px;}
 .contact-case-row:hover{border-color:var(--seal);}
 
 /* ── THEME TOGGLE ── */
-.theme-btn{background:var(--paper-raised);border:1px solid var(--rule-strong);border-radius:2px;padding:5px 12px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px;color:var(--ink-soft);font-family:var(--font-kai);transition:all .2s;white-space:nowrap;}
+.theme-btn{background:var(--paper-raised);border:1px solid var(--rule-strong);border-radius:2px;padding:5px 12px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px;color:var(--ink-soft);font-family:var(--font-kai);transition:background-color .2s,border-color .2s,color .2s;white-space:nowrap;}
 .theme-btn:hover{border-color:var(--seal);color:var(--seal);}
 .theme-mode-badge{font-size:10px;color:var(--ink-faint);padding:2px 6px;background:var(--paper-sunken);border-radius:2px;}
 
 /* ── DRIVE ── */
 .drive-btn{display:flex;align-items:center;gap:10px;background:transparent;border:1px solid var(--navy);border-radius:3px;padding:13px 16px;cursor:pointer;text-decoration:none;transition:background .2s;width:100%;}
 .drive-btn:hover{background:var(--paper-sunken);}
-.drive-icon{font-size:26px;flex-shrink:0;}
+.drive-icon{display:inline-flex;flex-shrink:0;color:var(--ink-soft);}
 .drive-doc-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px dotted var(--rule);gap:8px;}
 .drive-doc-row a{color:var(--seal);text-decoration:none;font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .drive-doc-row a:hover{text-decoration:underline;}
@@ -331,15 +331,15 @@ textarea.fi{resize:vertical;min-height:80px;}
 /* ── LOGIN ── */
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--paper);padding:24px;}
 .login-box{background:var(--paper-raised);border:1px solid var(--rule-strong);border-top:3px solid var(--seal);border-radius:4px;padding:40px 36px;width:100%;max-width:380px;box-shadow:var(--shadow-raised);}
-.login-logo{font-size:52px;text-align:center;margin-bottom:8px;}
+.login-logo{display:flex;justify-content:center;margin-bottom:16px;}
 .login-title{font-family:var(--font-kai);font-size:1.4rem;letter-spacing:.06em;color:var(--ink);text-align:center;margin-bottom:4px;}
-.login-sub{font-size:12px;color:var(--ink-faint);text-align:center;letter-spacing:.06em;margin-bottom:32px;}
+.login-sub{font-size:12px;color:var(--ink-faint);text-align:center;margin-bottom:32px;}
 .login-err{background:var(--seal-wash);border:1px solid transparent;color:var(--seal);border-radius:2px;padding:10px 14px;font-size:13px;margin-bottom:16px;text-align:center;}
 
 /* ── MISC ── */
 .divider{border:none;border-top:1px solid var(--rule);margin:12px 0;}
 .empty{text-align:center;padding:50px 20px;color:var(--ink-soft);}
-.empty .ico{font-size:40px;margin-bottom:12px;}
+.empty .ico{display:flex;justify-content:center;margin-bottom:12px;color:var(--ink-faint);}
 ::-webkit-scrollbar{width:5px;height:5px;}
 ::-webkit-scrollbar-track{background:var(--paper);}
 ::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px;}
@@ -347,6 +347,14 @@ a{color:var(--seal);}
 @media(max-width:600px){.header{padding:10px 12px;}.content{padding:12px;}}
 
 /* ios-no-autozoom */@media(max-width:768px){input,select,textarea{font-size:16px!important}}
+
+/* ── unslop：線條圖示與朱印標記 ── */
+.ic{flex-shrink:0;vertical-align:-0.15em;}
+button .ic{vertical-align:middle;}
+.seal-mark{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border:2px solid var(--seal);border-radius:2px;color:var(--seal);font-family:var(--font-kai);font-size:20px;line-height:1.05;writing-mode:vertical-rl;}
+/* 招牌細節：緊急期日用朱印方框，不用滿版紅底 */
+.seal-stamp{display:inline-block;border:1.5px solid var(--seal);border-radius:2px;color:var(--seal);font-family:var(--font-kai);font-weight:700;font-size:12px;line-height:1.4;padding:0 6px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.soft-stamp{display:inline-block;border:1px solid var(--rule-strong);border-radius:2px;color:var(--warning);font-size:12px;line-height:1.4;padding:0 6px;white-space:nowrap;font-variant-numeric:tabular-nums;}
 </style>
 </head>
 <body>
@@ -378,6 +386,55 @@ a{color:var(--seal);}
 </script>
 
 <script type="text/babel">
+// ── 線條圖示（Lucide, ISC License）：取代 emoji，統一 16px / 1.5 線寬，顏色隨文字 ──
+const ICONS={
+  "alarm-clock":'<circle cx="12" cy="13" r="8" /> <path d="M12 9v4l2 2" /> <path d="M5 3 2 6" /> <path d="m22 6-3-3" /> <path d="M6.38 18.7 4 21" /> <path d="M17.64 18.67 20 21" />',
+  "archive":'<rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" />',
+  "briefcase":'<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" />',
+  "building-2":'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" />',
+  "calendar":'<path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" />',
+  "calendar-arrow-down":'<path d="m14 18 4 4 4-4" /> <path d="M16 2v4" /> <path d="M18 14v8" /> <path d="M21 11.354V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.343" /> <path d="M3 10h18" /> <path d="M8 2v4" />',
+  "calendar-plus":'<path d="M8 2v4" /> <path d="M16 2v4" /> <path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" /> <path d="M3 10h18" /> <path d="M16 19h6" /> <path d="M19 16v6" />',
+  "chart-column":'<path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" />',
+  "clock":'<circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" />',
+  "cloud":'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />',
+  "coins":'<circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" />',
+  "external-link":'<path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />',
+  "eye":'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" />',
+  "eye-off":'<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" />',
+  "file-text":'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" />',
+  "files":'<path d="M20 7h-3a2 2 0 0 1-2-2V2" /> <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z" /> <path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8" />',
+  "folder-open":'<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />',
+  "hard-drive":'<line x1="22" x2="2" y1="12" y2="12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /> <line x1="6" x2="6.01" y1="16" y2="16" /> <line x1="10" x2="10.01" y1="16" y2="16" />',
+  "inbox":'<polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />',
+  "landmark":'<line x1="3" x2="21" y1="22" y2="22" /> <line x1="6" x2="6" y1="18" y2="11" /> <line x1="10" x2="10" y1="18" y2="11" /> <line x1="14" x2="14" y1="18" y2="11" /> <line x1="18" x2="18" y1="18" y2="11" /> <polygon points="12 2 20 7 4 7" />',
+  "link":'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />',
+  "log-out":'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" />',
+  "mail":'<rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />',
+  "megaphone":'<path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />',
+  "message-square":'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />',
+  "notebook":'<path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <rect width="16" height="20" x="4" y="2" rx="2" /> <path d="M16 2v20" />',
+  "notebook-pen":'<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />',
+  "package":'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" />',
+  "pencil":'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" />',
+  "phone":'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />',
+  "pin":'<path d="M12 17v5" /> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />',
+  "pin-off":'<path d="M12 17v5" /> <path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89" /> <path d="m2 2 20 20" /> <path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11" />',
+  "plus":'<path d="M5 12h14" /> <path d="M12 5v14" />',
+  "scale":'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />',
+  "smartphone":'<rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" />',
+  "square":'<rect width="18" height="18" x="3" y="3" rx="2" />',
+  "square-check":'<rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m9 12 2 2 4-4" />',
+  "trash-2":'<path d="M3 6h18" /> <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /> <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /> <line x1="10" x2="10" y1="11" y2="17" /> <line x1="14" x2="14" y1="11" y2="17" />',
+  "triangle-alert":'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" />',
+  "undo-2":'<path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />',
+  "user":'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" />',
+  "users":'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" />',
+  "wrench":'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />',
+  "x":'<path d="M18 6 6 18" /> <path d="m6 6 12 12" />',
+  "zap":'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />'
+};
+function Icon({n,s=16,style}){ const h=ICONS[n]; if(!h) return null; return <svg className="ic" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={style} dangerouslySetInnerHTML={{__html:h}}/>; }
 const { useState, useEffect, useCallback } = React;
 // 月曆手機左右滑動換月用的暫存手勢座標；calAnimDir 供換月滑動動畫方向
 let calSwipeX=null, calSwipeY=null, calAnimDir=0;
@@ -514,18 +571,18 @@ function loadJsQR(){
 const FILING_TYPES = ["起訴狀","答辯狀","準備書狀","準備程序書狀","言詞辯論意旨狀","上訴狀","上訴理由狀","抗告狀","聲請狀","陳報狀","調查證據聲請狀","刑事辯護意旨狀","告訴狀","再議聲請狀","強制執行聲請狀","其他"];
 // 信函種類（與信函管理系統一致；書狀代撰另由「新增遞狀」處理）
 const LETTER_TYPE_OPTS = [
-    {key:"attorney",  label:"律師函",   icon:"⚖"},
-    {key:"certified", label:"存證信函", icon:"📮"},
-    {key:"demand",    label:"催告函",   icon:"⚡"},
-    {key:"warning",   label:"警告函",   icon:"⚠️"},
-    {key:"other",     label:"其他",     icon:"📄"},
+    {key:"attorney",  label:"律師函",   icon:"scale"},
+    {key:"certified", label:"存證信函", icon:"mail"},
+    {key:"demand",    label:"催告函",   icon:"zap"},
+    {key:"warning",   label:"警告函",   icon:"triangle-alert"},
+    {key:"other",     label:"其他",     icon:"file-text"},
 ];
 // 依連結網域判斷雲端服務，供卷證連結顯示對應圖示／名稱
 const CLOUD_SERVICES = [
-    { key:"icloud", name:"iCloud",       icon:"☁️", color:"#3D8BD3", hosts:["icloud.com"] },
-    { key:"drive",  name:"Google Drive", icon:"📂", color:"#4285F4", hosts:["drive.google.com","docs.google.com"] },
-    { key:"onedrive",name:"OneDrive",    icon:"🗄", color:"#0A66C2", hosts:["onedrive.live.com","1drv.ms","sharepoint.com"] },
-    { key:"dropbox",name:"Dropbox",      icon:"📦", color:"#0061FF", hosts:["dropbox.com"] },
+    { key:"icloud", name:"iCloud",       icon:"cloud", color:"#3D8BD3", hosts:["icloud.com"] },
+    { key:"drive",  name:"Google Drive", icon:"folder-open", color:"#4285F4", hosts:["drive.google.com","docs.google.com"] },
+    { key:"onedrive",name:"OneDrive",    icon:"hard-drive", color:"#0A66C2", hosts:["onedrive.live.com","1drv.ms","sharepoint.com"] },
+    { key:"dropbox",name:"Dropbox",      icon:"package", color:"#0061FF", hosts:["dropbox.com"] },
 ];
 function cloudOf(url){
     let host="";
@@ -595,10 +652,10 @@ function Login({onLogin}){
     return(
         <div className="login-wrap">
             <div className="login-box">
-                <div className="login-logo">⚖</div>
+                <div className="login-logo"><span className="seal-mark">禹河</span></div>
                 <div className="login-title">律師案件管理系統</div>
                 <div className="login-sub">LEGAL CASE MANAGER</div>
-                {error && <div className="login-err">⚠️ {error}</div>}
+                {error && <div className="login-err">{error}</div>}
                 <div className="fg" style={{marginBottom:14}}>
                     <label className="fl">帳號（Email）</label>
                     <input className="fi" type="email" autoComplete="username"
@@ -618,13 +675,13 @@ function Login({onLogin}){
                             style={{paddingRight:44}}/>
                         <button onClick={()=>setShowPw(s=>!s)}
                             style={{position:"absolute",right:10,top:"50%",transform:"translateY(-50%)",background:"none",border:"none",color:"var(--text3)",cursor:"pointer",fontSize:16,padding:4}}>
-                            {showPw?"🙈":"👁"}
+                            <Icon n={showPw?"eye-off":"eye"}/>
                         </button>
                     </div>
                 </div>
                 <button className="btn btn-gold" onClick={handleLogin} disabled={loading}
                     style={{width:"100%",justifyContent:"center",fontSize:15,padding:"12px"}}>
-                    {loading ? "登入中…" : "🔐 登入"}
+                    {loading ? "登入中…" : "登入"}
                 </button>
             </div>
         </div>
@@ -851,16 +908,16 @@ function App({user}){
                     console.error("Firestore 錯誤：", err.code, err.message);
                     setLoading(false);
                     if(err.code==="permission-denied"){
-                        toast("❌ 權限不足：請至 Firebase Console 修改 Firestore 安全規則");
+                        toast("權限不足：請至 Firebase Console 修改 Firestore 安全規則");
                     } else {
-                        toast("⚠️ 雲端連線失敗，顯示本機快取");
+                        toast("雲端連線失敗，顯示本機快取");
                     }
                 }
             );
         },200);
 
         const timeout = setTimeout(()=>{
-            setLoading(f=>{ if(f) toast("⚠️ 連線逾時，請確認 Firestore 規則"); return false; });
+            setLoading(f=>{ if(f) toast("連線逾時，請確認 Firestore 規則"); return false; });
         },6000);
 
         return ()=>{ clearInterval(wait); clearTimeout(timeout); };
@@ -981,7 +1038,7 @@ function App({user}){
             if(dl && !skip("dl:"+dl)){
                 const d=daysUntil(dl);
                 if(d!==null && d<=ALERT_WINDOW && d>=-3)
-                    out.push({d,key:"dl:"+dl,kind:"末日",icon:"⏰",label:`${c.appealDeadline?"上訴/抗告末日":"上訴末日(推定)"}`,who:c.clientName,caseId:c.id,date:dl,critical:true});
+                    out.push({d,key:"dl:"+dl,kind:"末日",icon:"alarm-clock",label:`${c.appealDeadline?"上訴/抗告末日":"上訴末日(推定)"}`,who:c.clientName,caseId:c.id,date:dl,critical:true});
             }
             // 行政救濟末日：訴願（30日）、行政訴訟（2個月）
             [["ap",computeAppealPetitionDeadline(c.admonitionDate),"提起訴願末日"],
@@ -989,32 +1046,32 @@ function App({user}){
                 if(!dd || skip(pfx+":"+dd)) return;
                 const d=daysUntil(dd);
                 if(d!==null && d<=ALERT_WINDOW && d>=-3)
-                    out.push({d,key:pfx+":"+dd,kind:"末日",icon:"🏛",label:lbl,who:c.clientName,caseId:c.id,date:dd,critical:true});
+                    out.push({d,key:pfx+":"+dd,kind:"末日",icon:"landmark",label:lbl,who:c.clientName,caseId:c.id,date:dd,critical:true});
             });
             if(c.verdictDate && !skip("vd:"+c.verdictDate)){
                 const d=daysUntil(c.verdictDate);
                 if(d!==null && d>=0 && d<=ALERT_WINDOW)
-                    out.push({d,key:"vd:"+c.verdictDate,kind:"宣判",icon:"📢",label:"宣判",who:c.clientName,caseId:c.id,date:c.verdictDate,time:c.verdictTime||""});
+                    out.push({d,key:"vd:"+c.verdictDate,kind:"宣判",icon:"megaphone",label:"宣判",who:c.clientName,caseId:c.id,date:c.verdictDate,time:c.verdictTime||""});
             }
             (c.hearings||[]).forEach(h=>{
                 const k="hr:"+(h.id||h.date+(h.time||""));
                 if(skip(k)) return;
                 const d=daysUntil(h.date);
                 if(d!==null && d>=0 && d<=ALERT_WINDOW)
-                    out.push({d,key:k,kind:"開庭",icon:"🏛",label:`開庭 ${h.agency||""}${h.courtroom?" "+h.courtroom:""}`.trim(),who:c.clientName,caseId:c.id,date:h.date,time:h.time||""});
+                    out.push({d,key:k,kind:"開庭",icon:"landmark",label:`開庭 ${h.agency||""}${h.courtroom?" "+h.courtroom:""}`.trim(),who:c.clientName,caseId:c.id,date:h.date,time:h.time||""});
             });
             (c.todos||[]).forEach(t=>{
                 if(t.done||!t.due) return;
                 const d=daysUntil(t.due);
                 if(d!==null && d<=ALERT_WINDOW && d>=-30)
-                    out.push({d,kind:"待辦",icon:"✅",label:t.text,who:c.clientName,caseId:c.id,date:t.due,todoId:t.id});
+                    out.push({d,kind:"待辦",icon:"square-check",label:t.text,who:c.clientName,caseId:c.id,date:t.due,todoId:t.id});
             });
             // 事項末日（法院命補正等）— 未完成者納入提醒，逾期以失權風險視之
             (c.matters||[]).forEach(m=>{
                 if(m.done||!m.date) return;
                 const d=daysUntil(m.date);
                 if(d!==null && d<=ALERT_WINDOW && d>=-30)
-                    out.push({d,kind:"事項",icon:"📌",label:`${m.type||"事項"}末日${m.note?`（${m.note}）`:""}`,who:c.clientName,caseId:c.id,date:m.date,critical:true,matterId:m.id});
+                    out.push({d,kind:"事項",icon:"pin",label:`${m.type||"事項"}末日${m.note?`（${m.note}）`:""}`,who:c.clientName,caseId:c.id,date:m.date,critical:true,matterId:m.id});
             });
         });
         return out.sort((a,b)=>a.d-b.d);
@@ -1025,8 +1082,8 @@ function App({user}){
         const parties=(formData.clientParties||[]).map(p=>({name:(p.name||"").trim(),phone:(p.phone||"").trim()})).filter(p=>p.name||p.phone);
         const opp=(formData.opposingParties||[]).map(s=>(s||"").trim()).filter(Boolean);
         const oppCounsel=(formData.opposingCounsel||[]).map(L=>({name:(L.name||"").trim(),mobile:(L.mobile||"").trim(),office:(L.office||"").trim(),tel:(L.tel||"").trim()})).filter(L=>L.name||L.mobile||L.office||L.tel);
-        if(!parties.some(p=>p.name)){ toast("⚠️ 請輸入當事人姓名"); return; }
-        if(!formData.firmCaseNo.trim()){ toast("⚠️ 請輸入事務所案件編號"); return; }
+        if(!parties.some(p=>p.name)){ toast("請輸入當事人姓名"); return; }
+        if(!formData.firmCaseNo.trim()){ toast("請輸入事務所案件編號"); return; }
         try{
             const id = editId || uid();
             // 陣列為主，同步回寫舊版單一字串欄位以相容其他系統（客戶關聯、庭期、匯出…）
@@ -1043,15 +1100,15 @@ function App({user}){
             await window.fbMethods.setDoc(window.fbMethods.doc(window.db,"cases",id), data);
             // 若此案件已開啟當事人連結，同步更新其可見的時間軸快照
             if(data.shareToken){ try{ await writeShareSnap(data, data.shareToken); }catch(err){ console.warn("share snapshot refresh failed:",err); } }
-            toast("✅ 已儲存至雲端");
+            toast("已儲存至雲端");
             setSelectedId(id);
             setView(editId?"detail":"list");
         }catch(e){
             console.error("儲存失敗：", e.code, e.message);
             if(e.code==="permission-denied"){
-                toast("❌ 儲存失敗：請至 Firebase 修改 Firestore 安全規則為允許讀寫");
+                toast("儲存失敗：請至 Firebase 修改 Firestore 安全規則為允許讀寫");
             } else {
-                toast("❌ 儲存失敗："+e.message);
+                toast("儲存失敗："+e.message);
             }
         }
     };
@@ -1064,15 +1121,15 @@ function App({user}){
             if(cur&&cur.shareToken){ try{ await window.fbMethods.deleteDoc(window.fbMethods.doc(window.db,"caseShares",cur.shareToken)); }catch(_){} }
             await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",selectedId),
                 {deleted:true, deletedAt:new Date().toISOString(), shareToken:""});
-            toast("🗑 已移至回收桶，可於「已刪除」還原");
+            toast("已移至回收桶，可於「已刪除」還原");
             setDeleteConfirm(false); setView("list");
-        }catch(e){ console.error(e); toast("❌ 刪除失敗"); }
+        }catch(e){ console.error(e); toast("刪除失敗"); }
     };
     const restoreCase = async(id)=>{
         try{
             await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",id),{deleted:false, deletedAt:""});
-            toast("✅ 已還原案件");
-        }catch(e){ console.error(e); toast("⚠️ 還原失敗，請檢查網路後重試"); }
+            toast("已還原案件");
+        }catch(e){ console.error(e); toast("還原失敗，請檢查網路後重試"); }
     };
     const purgeCase = async(c)=>{
         if(!window.confirm(`確定要永久刪除「${c.firmCaseNo||""} ${c.clientName||""}」嗎？\n\n此動作無法復原，該案件的庭期、書狀、收款、筆記將一併永久消失。`)) return;
@@ -1080,7 +1137,7 @@ function App({user}){
             await pushBackup("casesPurged",[c]); // 永久刪除前留存一份備份
             await window.fbMethods.deleteDoc(window.fbMethods.doc(window.db,"cases",c.id));
             toast("已永久刪除");
-        }catch(e){ console.error(e); toast("⚠️ 刪除失敗，請檢查網路後重試"); }
+        }catch(e){ console.error(e); toast("刪除失敗，請檢查網路後重試"); }
     };
 
     // ── 當事人時間軸分享連結 ──
@@ -1118,26 +1175,26 @@ function App({user}){
             const token=c.shareToken||genShareToken();
             await writeShareSnap(c,token);
             await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{shareToken:token});
-            toast("✅ 已產生當事人連結");
-        }catch(e){ console.error(e); toast("⚠️ 產生失敗，請檢查網路後重試"); }
+            toast("已產生當事人連結");
+        }catch(e){ console.error(e); toast("產生失敗，請檢查網路後重試"); }
     };
     const refreshCaseShare=async(c)=>{
-        try{ await writeShareSnap(c,c.shareToken); toast("✅ 已更新當事人可見內容"); }
-        catch(e){ console.error(e); toast("⚠️ 更新失敗，請檢查網路後重試"); }
+        try{ await writeShareSnap(c,c.shareToken); toast("已更新當事人可見內容"); }
+        catch(e){ console.error(e); toast("更新失敗，請檢查網路後重試"); }
     };
     const revokeCaseShare=async(c)=>{
         try{
             await window.fbMethods.deleteDoc(window.fbMethods.doc(window.db,"caseShares",c.shareToken));
             await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{shareToken:""});
-            toast("🗑 已停用當事人連結");
-        }catch(e){ console.error(e); toast("⚠️ 停用失敗，請檢查網路後重試"); }
+            toast("已停用當事人連結");
+        }catch(e){ console.error(e); toast("停用失敗，請檢查網路後重試"); }
     };
-    const copyShareUrl=token=>{ try{ navigator.clipboard.writeText(shareUrl(token)); toast("✅ 已複製連結"); }catch(_){ toast("請長按網址手動複製"); } };
+    const copyShareUrl=token=>{ try{ navigator.clipboard.writeText(shareUrl(token)); toast("已複製連結"); }catch(_){ toast("請長按網址手動複製"); } };
 
     const toggleTodo = async(c, todoId)=>{
         const todos = (c.todos||[]).map(t=>t.id===todoId?{...t,done:!t.done}:t);
         try{ await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{todos}); }
-        catch(e){ console.error(e); toast("⚠️ 更新失敗，請檢查網路後重試"); }
+        catch(e){ console.error(e); toast("更新失敗，請檢查網路後重試"); }
     };
 
     // ── Form helpers ──
@@ -1231,7 +1288,7 @@ function App({user}){
     const saveCalTodos=(updated)=>{
         // 大量刪除防呆：單次移除 ≥2 筆時先確認（正常增刪/勾選/封存最多變動 1 筆）
         const removed=(calTodos?.length||0)-updated.length;
-        if(removed>=2 && !window.confirm(`⚠️ 此操作會使待辦事項從 ${calTodos.length} 筆減為 ${updated.length} 筆（移除 ${removed} 筆）。\n\n確定要繼續嗎？`)) return;
+        if(removed>=2 && !window.confirm(`此操作會使待辦事項從 ${calTodos.length} 筆減為 ${updated.length} 筆（移除 ${removed} 筆）。\n\n確定要繼續嗎？`)) return;
         if(calTodos&&calTodos.length) pushBackup("calTodos",calTodos); // 先備份前一版
         setCalTodos(updated);
         try{ localStorage.setItem("calTodos",JSON.stringify(updated)); }catch(_){}
@@ -1242,7 +1299,7 @@ function App({user}){
     };
     const saveCalFilings=(updated)=>{
         const removed=(calFilings?.length||0)-updated.length;
-        if(removed>=2 && !window.confirm(`⚠️ 此操作會使單純撰狀遞狀從 ${calFilings.length} 筆減為 ${updated.length} 筆（移除 ${removed} 筆）。\n\n確定要繼續嗎？`)) return;
+        if(removed>=2 && !window.confirm(`此操作會使單純撰狀遞狀從 ${calFilings.length} 筆減為 ${updated.length} 筆（移除 ${removed} 筆）。\n\n確定要繼續嗎？`)) return;
         if(calFilings&&calFilings.length) pushBackup("calFilings",calFilings);
         setCalFilings(updated);
         try{ localStorage.setItem("calFilings",JSON.stringify(updated)); }catch(_){}
@@ -1279,9 +1336,9 @@ function App({user}){
             };
             try{
                 await window.fbMethods.setDoc(window.fbMethods.doc(window.db,"letters",id), draft);
-                toast("✅ 已新增撰狀（已加入信函系統，可於該系統管理費用）");
+                toast("已新增撰狀（已加入信函系統，可於該系統管理費用）");
                 setCalFilingForm(null);
-            }catch(e){ console.error(e); toast("⚠️ 新增失敗，請檢查網路後重試"); }
+            }catch(e){ console.error(e); toast("新增失敗，請檢查網路後重試"); }
             return;
         }
         if(!f.caseId){ toast("請先選擇案件"); return; }
@@ -1291,9 +1348,9 @@ function App({user}){
         try{
             await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{filings});
             maybeRefreshShare({...c,filings});
-            toast("✅ 已新增遞狀");
+            toast("已新增遞狀");
             setCalFilingForm(null);
-        }catch(e){ console.error(e); toast("⚠️ 新增失敗，請檢查網路後重試"); }
+        }catch(e){ console.error(e); toast("新增失敗，請檢查網路後重試"); }
     };
     // 月曆新增「寄出信函」：一律寫入信函系統（費用／統計於該系統管理），可選擇關聯案件
     const addCalLetter=async(dateStr)=>{
@@ -1321,9 +1378,9 @@ function App({user}){
         };
         try{
             await window.fbMethods.setDoc(window.fbMethods.doc(window.db,"letters",id), rec);
-            toast("✅ 已新增寄出信函（可於信函系統管理費用與回覆狀態）");
+            toast("已新增寄出信函（可於信函系統管理費用與回覆狀態）");
             setCalLetterForm(null);
-        }catch(e){ console.error(e); toast("⚠️ 新增失敗，請檢查網路後重試"); }
+        }catch(e){ console.error(e); toast("新增失敗，請檢查網路後重試"); }
     };
     // 月曆新增「事項末日」（法院命補正、限期提出等，寫回所選案件的 matters）
     const addCalMatter=async(dateStr)=>{
@@ -1335,9 +1392,9 @@ function App({user}){
         try{
             await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{matters});
             maybeRefreshShare({...c,matters});
-            toast("✅ 已新增事項末日");
+            toast("已新增事項末日");
             setCalMatterForm(null);
-        }catch(e){ console.error(e); toast("⚠️ 新增失敗，請檢查網路後重試"); }
+        }catch(e){ console.error(e); toast("新增失敗，請檢查網路後重試"); }
     };
     const toggleMatter=async(caseId,matterId)=>{
         const c=cases.find(x=>x.id===caseId); if(!c) return;
@@ -1345,7 +1402,7 @@ function App({user}){
         try{
             await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",caseId),{matters});
             maybeRefreshShare({...c,matters});
-        }catch(e){ console.error(e); toast("⚠️ 更新失敗，請檢查網路後重試"); }
+        }catch(e){ console.error(e); toast("更新失敗，請檢查網路後重試"); }
     };
     // 提醒列的「完成」：待辦／事項直接標記完成；其餘（末日、宣判、開庭）記入 alertsDone
     const completeAlert=async(a)=>{
@@ -1362,16 +1419,16 @@ function App({user}){
                 const alertsDone=[...new Set([...(c.alertsDone||[]),a.key])];
                 await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{alertsDone});
             }
-            toast("✅ 已完成，不再提醒");
-        }catch(e){ console.error(e); toast("⚠️ 更新失敗，請檢查網路後重試"); }
+            toast("已完成，不再提醒");
+        }catch(e){ console.error(e); toast("更新失敗，請檢查網路後重試"); }
     };
     const restoreAlert=async(caseId,key)=>{
         const c=cases.find(x=>x.id===caseId); if(!c) return;
         try{
             const alertsDone=(c.alertsDone||[]).filter(k=>k!==key);
             await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",caseId),{alertsDone});
-            toast("↩️ 已恢復提醒");
-        }catch(e){ console.error(e); toast("⚠️ 更新失敗，請檢查網路後重試"); }
+            toast("已恢復提醒");
+        }catch(e){ console.error(e); toast("更新失敗，請檢查網路後重試"); }
     };
     const deleteMatter=async(caseId,matterId)=>{
         const c=cases.find(x=>x.id===caseId); if(!c) return;
@@ -1380,8 +1437,8 @@ function App({user}){
         try{
             await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",caseId),{matters});
             maybeRefreshShare({...c,matters});
-            toast("🗑 已刪除");
-        }catch(e){ console.error(e); toast("⚠️ 刪除失敗，請檢查網路後重試"); }
+            toast("已刪除");
+        }catch(e){ console.error(e); toast("刪除失敗，請檢查網路後重試"); }
     };
     // ── 掃傳票 QR 排庭 ──
     const handleScan=(raw)=>{
@@ -1400,9 +1457,9 @@ function App({user}){
         try{
             await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{hearings});
             maybeRefreshShare({...c,hearings});
-            toast("✅ 已新增庭期");
+            toast("已新增庭期");
             setScanState(null);
-        }catch(e){ console.error(e); toast("⚠️ 新增失敗，請檢查網路後重試"); }
+        }catch(e){ console.error(e); toast("新增失敗，請檢查網路後重試"); }
     };
     // 相機掃描：開啟鏡頭、逐格解 QR
     useEffect(()=>{
@@ -1456,7 +1513,7 @@ function App({user}){
             const arr=(snap.exists()&&Array.isArray(snap.data().snapshots))?snap.data().snapshots:[];
             if(!arr.length){ toast("目前尚無待辦備份"); return; }
             setRestoreModal(arr.slice().reverse()); // 最新在前
-        }catch(e){ console.error(e); toast("⚠️ 讀取備份失敗，請稍後再試"); }
+        }catch(e){ console.error(e); toast("讀取備份失敗，請稍後再試"); }
     };
     const restoreTodoSnapshot=(items)=>{
         if(!window.confirm(`確定要還原成此備份（${items.length} 筆）嗎？\n目前的待辦會先自動備份，可再還原回來。`)) return;
@@ -1465,7 +1522,7 @@ function App({user}){
         try{ localStorage.setItem("calTodos",JSON.stringify(items)); }catch(_){}
         window.fbMethods.setDoc(window.fbMethods.doc(window.db,"calTodos","shared"),{items,updatedAt:new Date().toISOString()}).catch(e=>console.warn("restore save failed:",e));
         setRestoreModal(null);
-        toast(`✅ 已還原 ${items.length} 筆待辦`);
+        toast(`已還原 ${items.length} 筆待辦`);
     };
     const deleteCalTodo=(id)=>{
         const updated=calTodos.filter(t=>t.id!==id);
@@ -1483,7 +1540,7 @@ function App({user}){
     // ── Calendar hearings (case hearings + 臨時庭期) ──
     const saveWidgetHearings=(updated)=>{
         const removed=(widgetHearings?.length||0)-updated.length;
-        if(removed>=2 && !window.confirm(`⚠️ 此操作會使臨時庭期從 ${widgetHearings.length} 筆減為 ${updated.length} 筆（移除 ${removed} 筆）。\n\n確定要繼續嗎？`)) return;
+        if(removed>=2 && !window.confirm(`此操作會使臨時庭期從 ${widgetHearings.length} 筆減為 ${updated.length} 筆（移除 ${removed} 筆）。\n\n確定要繼續嗎？`)) return;
         if(widgetHearings&&widgetHearings.length) pushBackup("widgetHearings",widgetHearings);
         setWidgetHearings(updated);
         try{ localStorage.setItem("widgetHearings",JSON.stringify(updated)); }catch(_){}
@@ -1508,8 +1565,8 @@ function App({user}){
         try{
             await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{hearings});
             maybeRefreshShare({...c,hearings});
-            toast("✅ 庭期已更新");
-        }catch(e){ toast("❌ 更新失敗："+e.message); }
+            toast("庭期已更新");
+        }catch(e){ toast("更新失敗："+e.message); }
         setCalEditHearing(null);
     };
     const deleteHearingFromCal=async(h)=>{
@@ -1524,8 +1581,8 @@ function App({user}){
             const hearings=(c.hearings||[]).filter(x=>x.id!==h.id);
             await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{hearings});
             maybeRefreshShare({...c,hearings});
-            toast("🗑 庭期已刪除");
-        }catch(e){ toast("❌ 刪除失敗"); }
+            toast("庭期已刪除");
+        }catch(e){ toast("刪除失敗"); }
     };
 
     // ── Note helpers ──
@@ -1543,28 +1600,28 @@ function App({user}){
             createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
         const notes=[note,...(c.notes_list||[])];
         try{ await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{notes_list:notes}); }
-        catch(e){ console.error(e); toast("⚠️ 儲存失敗，請檢查網路後重試"); return; }
-        setNoteInput(""); toast("✅ 筆記已儲存");
+        catch(e){ console.error(e); toast("儲存失敗，請檢查網路後重試"); return; }
+        setNoteInput(""); toast("筆記已儲存");
     };
     const saveEditNote=async(c)=>{
         if(!editingNote||!editingNote.text.trim()){ toast("請輸入筆記內容"); return; }
         const notes=(c.notes_list||[]).map(n=>n.id===editingNote.id
             ?{...n,text:editingNote.text.trim(),tag:editingNote.tag,updatedAt:new Date().toISOString()}:n);
         try{ await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{notes_list:notes}); }
-        catch(e){ console.error(e); toast("⚠️ 更新失敗，請檢查網路後重試"); return; }
-        setEditingNote(null); toast("✅ 筆記已更新");
+        catch(e){ console.error(e); toast("更新失敗，請檢查網路後重試"); return; }
+        setEditingNote(null); toast("筆記已更新");
     };
     const deleteNote=async(c,id)=>{
         if(!confirm("確認刪除這則筆記？")) return;
         const notes=(c.notes_list||[]).filter(n=>n.id!==id);
         try{ await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{notes_list:notes}); }
-        catch(e){ console.error(e); toast("⚠️ 刪除失敗，請檢查網路後重試"); return; }
-        toast("🗑 已刪除");
+        catch(e){ console.error(e); toast("刪除失敗，請檢查網路後重試"); return; }
+        toast("已刪除");
     };
     const togglePin=async(c,id)=>{
         const notes=(c.notes_list||[]).map(n=>n.id===id?{...n,pinned:!n.pinned}:n);
         try{ await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{notes_list:notes}); }
-        catch(e){ console.error(e); toast("⚠️ 更新失敗，請檢查網路後重試"); }
+        catch(e){ console.error(e); toast("更新失敗，請檢查網路後重試"); }
     };
     const fmtNoteDate=(iso)=>{
         if(!iso) return "";
@@ -1613,7 +1670,7 @@ function App({user}){
         localStorage.setItem("claudeApiKey",k);
         setAiKeyEditing(false);
         setAiKeyInput("");
-        toast("✅ Claude API Key 已儲存");
+        toast("Claude API Key 已儲存");
     };
     const clearApiKey=()=>{
         setAiApiKey("");
@@ -1682,7 +1739,7 @@ function App({user}){
             addMsg(c.id,{role:"ai",content:reply});
         }catch(e){
             console.error("Claude error:",e);
-            addMsg(c.id,{role:"ai",content:"⚠️ "+e.message});
+            addMsg(c.id,{role:"ai",content:e.message});
             if(/API Key|無效|401|403/.test(e.message)) setAiKeyEditing(true);
         }finally{
             setAiLoading(false);
@@ -1696,7 +1753,7 @@ function App({user}){
         if(allTags.find(t=>t.name===tagForm.name.trim())){ toast("標籤已存在"); return; }
         const updated=[...allTags,{id:uid(),name:tagForm.name.trim(),color:tagForm.color}];
         setAllTags(updated); localStorage.setItem("caseTags",JSON.stringify(updated));
-        setTagForm({name:"",color:"#9E2A24"}); setTagModal(false); toast("✅ 標籤已新增");
+        setTagForm({name:"",color:"#9E2A24"}); setTagModal(false); toast("標籤已新增");
     };
     const deleteTag=(id)=>{
         const updated=allTags.filter(t=>t.id!==id);
@@ -1705,7 +1762,7 @@ function App({user}){
     const toggleCaseTag=async(c,tagName)=>{
         const tags=(c.tags||[]).includes(tagName)?(c.tags||[]).filter(t=>t!==tagName):[...(c.tags||[]),tagName];
         try{ await window.fbMethods.updateDoc(window.fbMethods.doc(window.db,"cases",c.id),{tags}); }
-        catch(e){ console.error(e); toast("⚠️ 更新失敗，請檢查網路後重試"); }
+        catch(e){ console.error(e); toast("更新失敗，請檢查網路後重試"); }
     };
 
     // ── Excel export ──
@@ -1729,7 +1786,7 @@ function App({user}){
         const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
         const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
         a.download=`案件清單_${today()}.csv`; a.click();
-        toast("✅ 已匯出，用 Excel 開啟即可");
+        toast("已匯出，用 Excel 開啟即可");
     };
 
     // ── Tools helpers ──
@@ -1745,13 +1802,13 @@ function App({user}){
         localStorage.setItem("quickTools", JSON.stringify(updated));
         setToolModal(false); setEditingToolId(null);
         setToolForm({emoji:"🔗",name:"",url:"",desc:"",color:"#9E2A24"});
-        toast("✅ 工具已儲存");
+        toast("工具已儲存");
     };
     const deleteTool=(id)=>{
         const updated = tools.filter(t=>t.id!==id);
         setTools(updated);
         localStorage.setItem("quickTools", JSON.stringify(updated));
-        toast("🗑 已移除");
+        toast("已移除");
     };
     const openAddTool=()=>{ setToolForm({emoji:"🔗",name:"",url:"",desc:"",color:"#9E2A24"}); setEditingToolId(null); setToolModal(true); };
     const openEditTool=(t)=>{ setToolForm({emoji:t.emoji,name:t.name,url:t.url,desc:t.desc||"",color:t.color||"#9E2A24"}); setEditingToolId(t.id); setToolModal(true); };
@@ -1819,16 +1876,16 @@ function App({user}){
     if(view==="list") return(
         <div className="app">
             <div className="header">
-                <div className="header-title">⚖ 案件管理系統</div>
+                <div className="header-title">案件管理系統</div>
                 <div style={{display:"flex",gap:8,alignItems:"center"}}>
-                    <button className="btn btn-outline btn-sm" onClick={()=>setView("tools")}>🔧 工具箱</button>
-                    <button className="btn btn-outline btn-sm" onClick={()=>setView("stats")}>📊 統計</button>
-                    <button className="btn btn-outline btn-sm" onClick={()=>setScanState({mode:"scanning"})}>📷 掃傳票排庭</button>
-                    {trashedCases.length>0 && <button className="btn btn-outline btn-sm" onClick={()=>setTrashModal(true)} title="檢視已刪除案件，可還原">🗑 已刪除 {trashedCases.length}</button>}
+                    <button className="btn btn-outline btn-sm" onClick={()=>setView("tools")}>工具箱</button>
+                    <button className="btn btn-outline btn-sm" onClick={()=>setView("stats")}>統計</button>
+                    <button className="btn btn-outline btn-sm" onClick={()=>setScanState({mode:"scanning"})}>掃傳票排庭</button>
+                    {trashedCases.length>0 && <button className="btn btn-outline btn-sm" onClick={()=>setTrashModal(true)} title="檢視已刪除案件，可還原">已刪除 {trashedCases.length}</button>}
                     <button className="btn btn-gold" onClick={openAdd}>＋ 新增</button>
                     <button className="btn btn-outline btn-sm" title="登出"
                         onClick={()=>{ if(confirm("確認登出？")) window.fbAuth.signOut(window.auth); }}>
-                        🚪
+                        <Icon n="log-out"/>
                     </button>
                 </div>
             </div>
@@ -1853,28 +1910,27 @@ function App({user}){
             {/* Upcoming hearings */}
             {alerts.length>0 && (
                 <div style={{margin:"0 16px 14px",background:"var(--seal-wash)",border:"1px solid var(--seal)",borderLeft:"4px solid var(--seal)",borderRadius:3,padding:"12px 14px"}}>
-                    <div style={{fontWeight:800,color:"var(--seal)",fontSize:13,marginBottom:8,letterSpacing:".04em"}}>
-                        ⚠️ 近期關鍵期限（{alerts.length}）
+                    <div style={{fontWeight:700,color:"var(--seal)",fontSize:13,marginBottom:8}}>
+                        近期關鍵期限（{alerts.length}）
                     </div>
                     <div style={{display:"flex",flexDirection:"column",gap:6}}>
                         {alerts.map((a,i)=>{
-                            const when = a.d<0 ? `已逾期 ${Math.abs(a.d)} 天` : a.d===0 ? "今天！" : a.d===1 ? "明天" : `${a.d} 天後`;
+                            const when = a.d<0 ? `已逾期 ${Math.abs(a.d)} 天` : a.d===0 ? "今天" : a.d===1 ? "明天" : `${a.d} 天後`;
                             const urgent = a.d<=1 || a.critical;
                             return(
                                 <div key={i} style={{display:"flex",alignItems:"center",gap:8,fontSize:13,flexWrap:"wrap"}}>
                                     <button onClick={()=>completeAlert(a)} title="標示完成，不再提醒"
                                         style={{flexShrink:0,width:20,height:20,lineHeight:1,borderRadius:3,cursor:"pointer",
                                             border:"1.5px solid var(--seal)",background:"transparent",color:"var(--seal)",
-                                            fontSize:12,fontWeight:900,padding:0}}>✓</button>
+                                            fontSize:12,fontWeight:700,padding:0}}>✓</button>
                                     <span onClick={()=>openDetail(a.caseId)} title="開啟案件"
                                         style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap",cursor:"pointer",flex:1,minWidth:0}}>
-                                        <span style={{flexShrink:0}}>{a.icon}</span>
+                                        <Icon n={a.icon}/>
                                         <span style={{fontWeight:700,color:"var(--text)"}}>{a.who||"（未填當事人）"}</span>
                                         <span style={{color:"var(--text2)"}}>{a.label}</span>
                                         <span style={{color:"var(--text3)",fontSize:11}}>{a.date}{a.time?` ${a.time}`:""}</span>
                                     </span>
-                                    <span style={{marginLeft:"auto",fontWeight:800,fontSize:12,padding:"1px 9px",borderRadius:2,
-                                        background:urgent?"var(--seal)":"var(--warning-wash)",color:urgent?"#fff":"var(--warning)"}}>{when}</span>
+                                    <span className={urgent?"seal-stamp":"soft-stamp"} style={{marginLeft:"auto"}}>{when}</span>
                                 </div>
                             );
                         })}
@@ -1885,7 +1941,7 @@ function App({user}){
             {hasFutureHearing && (
                 <div className="upcoming">
                     <div className="sec-title" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,flexWrap:"wrap"}}>
-                        <span>🗓 近{upcomingDays}日開庭（{upcoming.length}場）</span>
+                        <span>近{upcomingDays}日開庭（{upcoming.length}場）</span>
                         <div style={{display:"inline-flex",border:"1px solid var(--border)",borderRadius:3,overflow:"hidden"}}>
                             {[30,60,120].map(d=>(
                                 <button key={d} onClick={()=>pickUpcomingDays(d)} style={{
@@ -1906,7 +1962,7 @@ function App({user}){
                                     onClick={()=>openDetail(h.caseId)}>
                                     <div style={{color:d<=3?"var(--red)":"var(--gold)",fontWeight:700,fontSize:12}}>{h.date} {h.time}</div>
                                     <div style={{color:"var(--text)",fontSize:12,marginTop:2}}>{h.clientName} · {h.note||h.agency||"開庭"}</div>
-                                    <div style={{color:"var(--text3)",fontSize:11,marginTop:2}}>{d===0?"今天！":d===1?"明天":`${d}天後`}</div>
+                                    <div style={{color:"var(--text3)",fontSize:11,marginTop:2}}>{d===0?"今天":d===1?"明天":`${d}天後`}</div>
                                     {h.appealDeadline && <div style={{color:"var(--purple)",fontSize:11,marginTop:2}}>⏰ 上訴/抗告末日：{h.appealDeadline}</div>}
                                 </div>
                             );
@@ -1921,7 +1977,7 @@ function App({user}){
             <div className="content">
                 {/* View tabs */}
                 <div style={{display:"flex",gap:0,marginBottom:14,borderBottom:"1px solid var(--border)"}}>
-                    {[["list","📋 列表"],["calendar","📅 月曆"]].map(([t,l])=>(
+                    {[["list","列表"],["calendar","月曆"]].map(([t,l])=>(
                         <button key={t} onClick={()=>setListTab(t)} style={{
                             padding:"9px 18px",border:"none",background:"transparent",
                             color:listTab===t?"var(--gold)":"var(--text3)",
@@ -1931,12 +1987,12 @@ function App({user}){
                         }}>{l}</button>
                     ))}
                     <div style={{flex:1}}/>
-                    <button className="btn btn-outline btn-sm" style={{margin:"4px 0"}} onClick={exportExcel}>📤 匯出 Excel</button>
+                    <button className="btn btn-outline btn-sm" style={{margin:"4px 0"}} onClick={exportExcel}>匯出 Excel</button>
                 </div>
 
                 {/* Filters */}
                 <div className="filter-row">
-                    <input className="search-inp" placeholder="🔍 搜尋當事人、案號、備註、筆錄…" value={search} onChange={e=>setSearch(e.target.value)}/>
+                    <input className="search-inp" placeholder="搜尋當事人、案號、備註、筆錄…" value={search} onChange={e=>setSearch(e.target.value)}/>
                     <select className="fsel" value={filterStatus} onChange={e=>setFilterStatus(e.target.value)}>
                         {["全部",...CASE_STATUS].map(s=><option key={s}>{s}</option>)}
                     </select>
@@ -1985,13 +2041,13 @@ function App({user}){
                 {tagModal && (
                     <div className="tool-modal-overlay" onClick={e=>e.target===e.currentTarget&&setTagModal(false)}>
                         <div className="tool-modal">
-                            <div style={{fontWeight:700,fontSize:15,marginBottom:16}}>🏷 管理標籤</div>
+                            <div style={{fontWeight:700,fontSize:15,marginBottom:16}}>管理標籤</div>
                             {/* Existing tags */}
                             <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:16}}>
                                 {allTags.map(t=>(
                                     <span key={t.id} className="tag-pill" style={{background:t.color+"22",color:t.color,border:`1px solid ${t.color}44`}}>
                                         {t.name}
-                                        <span style={{cursor:"pointer",marginLeft:2}} onClick={()=>deleteTag(t.id)}>✕</span>
+                                        <span style={{cursor:"pointer",marginLeft:2}} onClick={()=>deleteTag(t.id)}><Icon n="x" s={12}/></span>
                                     </span>
                                 ))}
                                 {allTags.length===0 && <div style={{color:"var(--text4)",fontSize:13}}>尚無標籤</div>}
@@ -2123,7 +2179,7 @@ function App({user}){
                         lines.push("END:VCALENDAR");
                         const blob=new Blob([lines.join("\r\n")],{type:"text/calendar;charset=utf-8"});
                         const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`庭期_${y}-${mm2}.ics`;a.click();
-                        toast("📆 已匯出當月行事曆檔");
+                        toast("已匯出當月行事曆檔");
                     };
                     const animCls=calAnimDir===1?" slide-l":calAnimDir===-1?" slide-r":"";
                     calAnimDir=0;
@@ -2148,12 +2204,12 @@ function App({user}){
                                     <button className="cal-nav" onClick={()=>goMonth(y,m+1,1)}>›</button>
                                 </div>
                                 <button onClick={()=>setCalPicker(p=>!p)} title="點擊快速選擇年月"
-                                    style={{background:"none",border:"none",cursor:"pointer",fontWeight:700,fontSize:16,color:"var(--text)",fontFamily:"var(--font-kai)",letterSpacing:".04em"}}>
+                                    style={{background:"none",border:"none",cursor:"pointer",fontWeight:700,fontSize:16,color:"var(--text)",fontFamily:"var(--font-kai)"}}>
                                     {monthStr} ▾
                                 </button>
                                 <div style={{display:"flex",gap:6,alignItems:"center"}}>
-                                    <button className="cal-nav" style={{fontSize:12}} onClick={()=>setCalView(v=>v==="grid"?"agenda":"grid")}>{calView==="grid"?"☰ 議程":"▦ 月曆"}</button>
-                                    <button className="cal-nav" style={{fontSize:12}} onClick={exportIcs} title="匯出當月庭期與期限為 .ics 行事曆檔">📆</button>
+                                    <button className="cal-nav" style={{fontSize:12}} onClick={()=>setCalView(v=>v==="grid"?"agenda":"grid")}>{calView==="grid"?"議程":"▦ 月曆"}</button>
+                                    <button className="cal-nav" style={{fontSize:12}} onClick={exportIcs} title="匯出當月庭期與期限為 .ics 行事曆檔"><Icon n="calendar-arrow-down"/></button>
                                 </div>
                             </div>
                             {calPicker && (
@@ -2176,19 +2232,19 @@ function App({user}){
                                 const rows=[];
                                 for(let dd=1;dd<=daysInMonth;dd++){
                                     const ds=`${y}-${mm2}-${String(dd).padStart(2,"0")}`;
-                                    (deadlineMap[ds]||[]).forEach(dl=>rows.push({date:ds,time:"",icon:"⏰",label:`${dl.kind==="末日"?(dl.auto?"上訴末日(推定)":"上訴/抗告末日"):dl.kind==="宣判"?"宣判":dl.kind==="事項"?`${dl.matterType}末日${dl.done?"(已完成)":""}`:dl.kind==="行政末日"?dl.adminLabel:"收受判決"} · ${dl.clientName}`,detail:dl.auto?"依收受判決日推算，未計在途期間":"",caseId:dl.caseId,color:"var(--seal)",bold:true}));
-                                    (hearingMap[ds]||[]).forEach(h=>rows.push({date:ds,time:h.time,icon:h.isWidget?"⚡":"🏛",label:h.clientName,detail:h.note,caseId:h.caseId,color:h.isWidget?"#9E2A24":(TYPE_COLOR[h.caseType]||"#8A8377")}));
-                                    (filingMap[ds]||[]).forEach(f=>rows.push({date:ds,time:"",icon:"📄",label:`${f.type} · ${f.clientName}`,detail:f.summary,caseId:f.caseId,color:"var(--navy)"}));
-                                    (letterMap[ds]||[]).forEach(s=>rows.push({date:ds,time:"",icon:"📮",label:`${s.label} · ${s.clientName||"—"}`,detail:s.subject||"已寄出",caseId:s.caseId||null,color:"var(--seal)"}));
-                                    calTodos.filter(t=>t.date===ds && !t.archived).forEach(t=>rows.push({date:ds,time:"",icon:t.done?"✓":"○",label:t.text,detail:t.done?"已完成":"待辦",caseId:null,color:t.done?"var(--positive)":"var(--warning)"}));
-                                    (caseTodoMap[ds]||[]).forEach(t=>rows.push({date:ds,time:"",icon:t.done?"✓":"○",label:`${t.text} · ${t.clientName}`,detail:t.done?"已完成":"案件待辦",caseId:t.caseId,color:t.done?"var(--positive)":"var(--warning)"}));
+                                    (deadlineMap[ds]||[]).forEach(dl=>rows.push({date:ds,time:"",icon:"alarm-clock",label:`${dl.kind==="末日"?(dl.auto?"上訴末日(推定)":"上訴/抗告末日"):dl.kind==="宣判"?"宣判":dl.kind==="事項"?`${dl.matterType}末日${dl.done?"(已完成)":""}`:dl.kind==="行政末日"?dl.adminLabel:"收受判決"} · ${dl.clientName}`,detail:dl.auto?"依收受判決日推算，未計在途期間":"",caseId:dl.caseId,color:"var(--seal)",bold:true}));
+                                    (hearingMap[ds]||[]).forEach(h=>rows.push({date:ds,time:h.time,icon:h.isWidget?"zap":"landmark",label:h.clientName,detail:h.note,caseId:h.caseId,color:h.isWidget?"#9E2A24":(TYPE_COLOR[h.caseType]||"#8A8377")}));
+                                    (filingMap[ds]||[]).forEach(f=>rows.push({date:ds,time:"",icon:"file-text",label:`${f.type} · ${f.clientName}`,detail:f.summary,caseId:f.caseId,color:"var(--navy)"}));
+                                    (letterMap[ds]||[]).forEach(s=>rows.push({date:ds,time:"",icon:"mail",label:`${s.label} · ${s.clientName||"—"}`,detail:s.subject||"已寄出",caseId:s.caseId||null,color:"var(--seal)"}));
+                                    calTodos.filter(t=>t.date===ds && !t.archived).forEach(t=>rows.push({date:ds,time:"",icon:t.done?"square-check":"square",label:t.text,detail:t.done?"已完成":"待辦",caseId:null,color:t.done?"var(--positive)":"var(--warning)"}));
+                                    (caseTodoMap[ds]||[]).forEach(t=>rows.push({date:ds,time:"",icon:t.done?"square-check":"square",label:`${t.text} · ${t.clientName}`,detail:t.done?"已完成":"案件待辦",caseId:t.caseId,color:t.done?"var(--positive)":"var(--warning)"}));
                                 }
                                 rows.sort((a,b)=>a.date.localeCompare(b.date)||(a.time||"99:99").localeCompare(b.time||"99:99"));
-                                if(!rows.length) return <div className="empty" style={{padding:"36px 20px"}}><div className="ico">🗓</div>本月無庭期、期限、遞狀或待辦</div>;
+                                if(!rows.length) return <div className="empty" style={{padding:"36px 20px"}}><div className="ico"><Icon n="calendar" s={32}/></div>本月無庭期、期限、遞狀或待辦</div>;
                                 return <div>{rows.map((r,ri)=>(
                                     <div key={ri} className="agenda-row" style={{cursor:r.caseId?"pointer":"default"}} onClick={()=>r.caseId&&openDetail(r.caseId)}>
                                         <div className="agenda-date">{r.date.slice(5)}{r.time&&` ${r.time}`}</div>
-                                        <span style={{flexShrink:0,color:r.color}}>{r.icon}</span>
+                                        <span style={{flexShrink:0,color:r.color,display:"inline-flex"}}><Icon n={r.icon}/></span>
                                         <div style={{flex:1,minWidth:0}}>
                                             <div style={{fontSize:13,color:r.bold?r.color:"var(--text)",fontWeight:r.bold?700:500}}>{r.label}</div>
                                             {r.detail&&<div style={{fontSize:11,color:"var(--text3)"}}>{r.detail}</div>}
@@ -2229,22 +2285,22 @@ function App({user}){
                                                 </div>
                                             )}
                                             {schoolName && cell.cur && (
-                                                <div className="cal-school-label" title={`學校：${schoolName}`}>📚{schoolName}</div>
+                                                <div className="cal-school-label" title={`學校：${schoolName}`}>{schoolName}</div>
                                             )}
                                             {cell.cur && (deadlineMap[dateStr]||[]).slice(0,2).map((dl,di)=>(
                                                 <div key={"dl"+di} className="cal-deadline-label"
                                                     style={dl.kind==="事項"&&dl.done?{opacity:.5,textDecoration:"line-through"}:undefined}
                                                     title={`${dl.kind==="末日"?(dl.auto?"上訴末日(推定)":"上訴/抗告末日"):dl.kind==="宣判"?"宣判":dl.kind==="事項"?`${dl.matterType}末日${dl.done?"(已完成)":""}`:dl.kind==="行政末日"?dl.adminLabel:"收受判決"}：${dl.clientName}${dl.note?`（${dl.note}）`:""}`}
                                                     onClick={e=>{e.stopPropagation();if(dl.caseId)openDetail(dl.caseId);}}>
-                                                    {dl.kind==="事項"?"📌":dl.kind==="行政末日"?"🏛":"⏰"}{dl.kind==="末日"&&dl.auto?"末日推":dl.kind==="事項"?dl.matterType:dl.kind==="行政末日"?dl.adminLabel:dl.kind} {dl.clientName}
+                                                    <Icon n={dl.kind==="事項"?"pin":dl.kind==="行政末日"?"landmark":"alarm-clock"} s={11}/>{dl.kind==="末日"&&dl.auto?"末日推":dl.kind==="事項"?dl.matterType:dl.kind==="行政末日"?dl.adminLabel:dl.kind} {dl.clientName}
                                                 </div>
                                             ))}
                                             {events.slice(0,2).map((ev,ei)=>(
                                                 <div key={ei} className="cal-event"
                                                     style={{background:(ev.isWidget?"#9E2A24":(TYPE_COLOR[ev.caseType]||"#8A8377"))+"33",color:ev.isWidget?"#9E2A24":(TYPE_COLOR[ev.caseType]||"#8A8377")}}
                                                     onClick={e=>{e.stopPropagation();if(!ev.isWidget)openDetail(ev.caseId);}}
-                                                    title={`${ev.isWidget?"⚡ ":""}${ev.clientName} ${ev.time} ${ev.note}`}>
-                                                    {ev.time&&`${ev.time} `}{ev.isWidget?"⚡":""}{ev.clientName}
+                                                    title={`${ev.isWidget?"臨時 ":""}${ev.clientName} ${ev.time} ${ev.note}`}>
+                                                    {ev.time&&`${ev.time} `}{ev.isWidget?<Icon n="zap" s={11}/>:null}{ev.clientName}
                                                 </div>
                                             ))}
                                             {dateTodos.slice(0,2).map((t,ti)=>(
@@ -2265,8 +2321,8 @@ function App({user}){
                                                 <div style={{fontSize:8,color:"var(--text4)",paddingLeft:2,lineHeight:1.3}}>
                                                     {[
                                                         events.length>2?`+${events.length-2}庭`:null,
-                                                        (dateStr&&(filingMap[dateStr]||[]).length>0)?`📄${filingMap[dateStr].length}狀`:null,
-                                                        (dateStr&&(letterMap[dateStr]||[]).length>0)?`📮${letterMap[dateStr].length}函`:null,
+                                                        (dateStr&&(filingMap[dateStr]||[]).length>0)?`${filingMap[dateStr].length}狀`:null,
+                                                        (dateStr&&(letterMap[dateStr]||[]).length>0)?`${letterMap[dateStr].length}函`:null,
                                                         dateTodos.length>2?`+${dateTodos.length-2}待辦`:null,
                                                         (dateStr&&(caseTodoMap[dateStr]||[]).filter(t=>!t.done).length>2)?`+${(caseTodoMap[dateStr]||[]).filter(t=>!t.done).length-2}案件待辦`:null,
                                                     ].filter(Boolean).join(" ")}
@@ -2283,10 +2339,10 @@ function App({user}){
                                 <div className="cal-legend-item"><div style={{width:10,height:10,borderRadius:4,background:"#A6741C"}}/><span style={{color:"#A6741C",fontWeight:700}}>待辦</span></div>
                                 <div style={{width:1,height:14,background:"var(--border)",margin:"0 4px"}}/>
                                 {CASE_TYPES.map(t=><div key={t} className="cal-legend-item"><div style={{width:10,height:10,borderRadius:2,background:TYPE_COLOR[t]||"#8A8377"}}/>{t}</div>)}
-                                <div className="cal-legend-item"><div style={{width:10,height:10,borderRadius:2,background:"#9E2A24"}}/><span style={{color:"#9E2A24",fontWeight:700}}>⚡ 臨時庭期</span></div>
-                                <div className="cal-legend-item"><div style={{width:10,height:10,borderRadius:2,background:"#2A3D4F"}}/><span style={{color:"#2A3D4F",fontWeight:700}}>📚 學校行事</span></div>
+                                <div className="cal-legend-item"><div style={{width:10,height:10,borderRadius:2,background:"#9E2A24"}}/><span style={{color:"#9E2A24",fontWeight:700}}>臨時庭期</span></div>
+                                <div className="cal-legend-item"><div style={{width:10,height:10,borderRadius:2,background:"#2A3D4F"}}/><span style={{color:"#2A3D4F",fontWeight:700}}>學校行事</span></div>
                                 <div className="cal-legend-item"><span style={{color:"var(--seal)",fontWeight:700}}>⏰ 宣判/末日/收判</span></div>
-                                <div className="cal-legend-item"><span style={{color:"var(--navy)",fontWeight:700}}>📄 遞狀</span></div>
+                                <div className="cal-legend-item"><span style={{color:"var(--navy)",fontWeight:700}}>遞狀</span></div>
                             </div>
                             <div style={{fontSize:10,color:"var(--text4)",padding:"6px 18px 0",textAlign:"right"}}>點選日期可新增待辦事項</div>
                         </div>
@@ -2298,8 +2354,8 @@ function App({user}){
                     <div className="cal-todo-modal" style={{zIndex:800,alignItems:"center"}} onClick={()=>setScanState(null)}>
                         <div className="cal-todo-sheet" style={{maxWidth:460}} onClick={e=>e.stopPropagation()}>
                             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
-                                <div style={{fontWeight:700,color:"var(--seal)",fontSize:15}}>📷 掃描傳票 QR</div>
-                                <button onClick={()=>setScanState(null)} style={{background:"none",border:"none",fontSize:18,cursor:"pointer",color:"var(--text3)"}}>✕</button>
+                                <div style={{fontWeight:700,color:"var(--seal)",fontSize:15}}>掃描傳票 QR</div>
+                                <button onClick={()=>setScanState(null)} style={{background:"none",border:"none",fontSize:18,cursor:"pointer",color:"var(--text3)"}}><Icon n="x"/></button>
                             </div>
                             <div style={{fontSize:12,color:"var(--text3)",marginBottom:10}}>將傳票右上方的 QR 對準框內，辨識成功會自動帶入案件。</div>
                             <div style={{position:"relative",background:"#000",borderRadius:6,overflow:"hidden",aspectRatio:"3/4"}}>
@@ -2313,7 +2369,7 @@ function App({user}){
                 {scanState && scanState.mode==="error" && (
                     <div className="cal-todo-modal" style={{zIndex:800,alignItems:"center"}} onClick={()=>setScanState(null)}>
                         <div className="cal-todo-sheet" style={{maxWidth:420}} onClick={e=>e.stopPropagation()}>
-                            <div style={{fontWeight:700,color:"var(--seal)",fontSize:15,marginBottom:8}}>⚠️ 掃描失敗</div>
+                            <div style={{fontWeight:700,color:"var(--seal)",fontSize:15,marginBottom:8}}>掃描失敗</div>
                             <div style={{fontSize:13,color:"var(--text2)",marginBottom:8}}>{scanState.msg}</div>
                             {scanState.raw && <div style={{fontSize:11,color:"var(--text4)",wordBreak:"break-all",background:"var(--bg4)",borderRadius:4,padding:"6px 8px",marginBottom:10}}>內容：{scanState.raw}</div>}
                             <div style={{display:"flex",gap:6,justifyContent:"flex-end"}}>
@@ -2328,8 +2384,8 @@ function App({user}){
                     <div className="cal-todo-modal" style={{zIndex:800,alignItems:"center"}} onClick={()=>setScanState(null)}>
                         <div className="cal-todo-sheet" style={{maxWidth:460}} onClick={e=>e.stopPropagation()}>
                             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
-                                <div style={{fontWeight:700,color:"var(--seal)",fontSize:15}}>📷 掃碼排庭</div>
-                                <button onClick={()=>setScanState(null)} style={{background:"none",border:"none",fontSize:18,cursor:"pointer",color:"var(--text3)"}}>✕</button>
+                                <div style={{fontWeight:700,color:"var(--seal)",fontSize:15}}>掃碼排庭</div>
+                                <button onClick={()=>setScanState(null)} style={{background:"none",border:"none",fontSize:18,cursor:"pointer",color:"var(--text3)"}}><Icon n="x"/></button>
                             </div>
                             <div style={{background:"var(--bg4)",borderRadius:6,padding:"8px 10px",marginBottom:10,fontSize:12}}>
                                 <div><b>案號</b>：{scanState.caseNo}</div>
@@ -2378,8 +2434,8 @@ function App({user}){
                     <div className="cal-todo-modal" style={{zIndex:800,alignItems:"center"}} onClick={()=>setTrashModal(false)}>
                         <div className="cal-todo-sheet" style={{maxWidth:540}} onClick={e=>e.stopPropagation()}>
                             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6}}>
-                                <div style={{fontWeight:700,color:"var(--seal)",fontSize:15}}>🗑 已刪除案件</div>
-                                <button onClick={()=>setTrashModal(false)} style={{background:"none",border:"none",fontSize:18,cursor:"pointer",color:"var(--text3)"}}>✕</button>
+                                <div style={{fontWeight:700,color:"var(--seal)",fontSize:15}}>已刪除案件</div>
+                                <button onClick={()=>setTrashModal(false)} style={{background:"none",border:"none",fontSize:18,cursor:"pointer",color:"var(--text3)"}}><Icon n="x"/></button>
                             </div>
                             <div style={{fontSize:12,color:"var(--text3)",marginBottom:12}}>已刪除的案件仍完整保留（庭期、書狀、收款、筆記），可隨時還原；確定不再需要才永久刪除。</div>
                             {trashedCases.length===0 && <div style={{color:"var(--text4)",fontSize:13,padding:"12px 0"}}>回收桶是空的。</div>}
@@ -2408,8 +2464,8 @@ function App({user}){
                     <div className="cal-todo-modal" style={{zIndex:700}} onClick={()=>setRestoreModal(null)}>
                         <div className="cal-todo-sheet" onClick={e=>e.stopPropagation()}>
                             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:6}}>
-                                <div style={{fontWeight:700,color:"var(--seal)",fontSize:15}}>🗄 還原待辦備份</div>
-                                <button onClick={()=>setRestoreModal(null)} style={{background:"none",border:"none",fontSize:18,cursor:"pointer",color:"var(--text3)"}}>✕</button>
+                                <div style={{fontWeight:700,color:"var(--seal)",fontSize:15}}>還原待辦備份</div>
+                                <button onClick={()=>setRestoreModal(null)} style={{background:"none",border:"none",fontSize:18,cursor:"pointer",color:"var(--text3)"}}><Icon n="x"/></button>
                             </div>
                             <div style={{fontSize:12,color:"var(--text3)",marginBottom:12}}>選擇一個備份時點還原（系統自動保留最近 15 版）。還原前會先自動備份目前的待辦，可再還原回來。</div>
                             {restoreModal.length===0 && <div style={{color:"var(--text4)",fontSize:13,padding:"12px 0"}}>尚無備份。</div>}
@@ -2451,27 +2507,27 @@ function App({user}){
                                 {/* Header */}
                                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16}}>
                                     <div>
-                                        <div style={{fontWeight:800,fontSize:17,color:"var(--text)"}}>{label}</div>
-                                        {TW_HOLIDAYS[ds] && <div style={{fontSize:12,color:"var(--red)",marginTop:2}}>🎌 {TW_HOLIDAYS[ds]}</div>}
-                                        {SCHOOL_EVENTS[ds] && <div style={{fontSize:12,color:"var(--navy)",marginTop:2}}>📚 {SCHOOL_EVENTS[ds]}</div>}
+                                        <div style={{fontWeight:700,fontSize:17,color:"var(--text)"}}>{label}</div>
+                                        {TW_HOLIDAYS[ds] && <div style={{fontSize:12,color:"var(--red)",marginTop:2}}>{TW_HOLIDAYS[ds]}</div>}
+                                        {SCHOOL_EVENTS[ds] && <div style={{fontSize:12,color:"var(--navy)",marginTop:2}}>{SCHOOL_EVENTS[ds]}</div>}
                                         {(()=>{ // 該日期限與遞狀
                                             const items=[];
                                             cases.forEach(c=>{
                                                 const effDL2 = c.appealDeadline || (c.judgmentReceivedDate?computeAppealDeadline(c.caseType,c.judgmentReceivedDate):"");
                                                 if(effDL2===ds) items.push({t:`⏰ ${c.appealDeadline?"上訴/抗告末日":"上訴末日(推定，未計在途期間)"}：${c.clientName}`,c:"var(--seal)",b:true,id:c.id});
-                                                if(c.verdictDate===ds) items.push({t:`📢 宣判${c.verdictTime?` ${c.verdictTime}`:""}：${c.clientName}`,c:"var(--seal)",b:false,id:c.id});
-                                                if(c.judgmentReceivedDate===ds) items.push({t:`📩 收受判決：${c.clientName}`,c:"var(--seal)",b:false,id:c.id});
-                                                if(computeAppealPetitionDeadline(c.admonitionDate)===ds) items.push({t:`🏛 提起訴願末日：${c.clientName}`,c:"var(--seal)",b:true,id:c.id});
-                                                if(computeAdminLitigationDeadline(c.appealDecisionDate)===ds) items.push({t:`🏛 提起行政訴訟末日：${c.clientName}`,c:"var(--seal)",b:true,id:c.id});
-                                                if(c.admonitionDate===ds) items.push({t:`📩 收受告誡處分書：${c.clientName}`,c:"var(--seal)",b:false,id:c.id});
-                                                if(c.appealDecisionDate===ds) items.push({t:`📩 收受訴願決定書：${c.clientName}`,c:"var(--seal)",b:false,id:c.id});
-                                                (c.filings||[]).forEach(f=>{ if(f.date===ds) items.push({t:`📄 ${f.type}：${c.clientName}${f.summary?`（${f.summary}）`:""}`,c:"var(--navy)",b:false,id:c.id}); });
+                                                if(c.verdictDate===ds) items.push({t:`宣判${c.verdictTime?` ${c.verdictTime}`:""}：${c.clientName}`,c:"var(--seal)",b:false,id:c.id});
+                                                if(c.judgmentReceivedDate===ds) items.push({t:`收受判決：${c.clientName}`,c:"var(--seal)",b:false,id:c.id});
+                                                if(computeAppealPetitionDeadline(c.admonitionDate)===ds) items.push({t:`提起訴願末日：${c.clientName}`,c:"var(--seal)",b:true,id:c.id});
+                                                if(computeAdminLitigationDeadline(c.appealDecisionDate)===ds) items.push({t:`提起行政訴訟末日：${c.clientName}`,c:"var(--seal)",b:true,id:c.id});
+                                                if(c.admonitionDate===ds) items.push({t:`收受告誡處分書：${c.clientName}`,c:"var(--seal)",b:false,id:c.id});
+                                                if(c.appealDecisionDate===ds) items.push({t:`收受訴願決定書：${c.clientName}`,c:"var(--seal)",b:false,id:c.id});
+                                                (c.filings||[]).forEach(f=>{ if(f.date===ds) items.push({t:`${f.type}：${c.clientName}${f.summary?`（${f.summary}）`:""}`,c:"var(--navy)",b:false,id:c.id}); });
                                                 (c.todos||[]).forEach(t=>{ if(t.due===ds) items.push({t:`${t.done?"✓":"○"} 案件待辦：${c.clientName}·${t.text}`,c:t.done?"var(--positive)":"var(--warning)",b:false,id:c.id}); });
-                                                (c.matters||[]).forEach(m=>{ if(m.date===ds) items.push({t:`📌 ${m.type}末日：${c.clientName}${m.note?`（${m.note}）`:""}`,c:"var(--seal)",b:!m.done,id:c.id,matter:true,matterId:m.id,caseId:c.id,mdone:m.done}); });
+                                                (c.matters||[]).forEach(m=>{ if(m.date===ds) items.push({t:`${m.type}末日：${c.clientName}${m.note?`（${m.note}）`:""}`,c:"var(--seal)",b:!m.done,id:c.id,matter:true,matterId:m.id,caseId:c.id,mdone:m.done}); });
                                             });
-                                            (calFilings||[]).forEach(f=>{ if(f.date===ds) items.push({t:`📄 ${f.type}（撰狀）：${f.clientName||"—"}${f.summary?`（${f.summary}）`:""}`,c:"var(--navy)",b:false,standalone:true,filingId:f.id}); });
-                                            (letterDrafts||[]).forEach(l=>{ const d=l.filingDate||l.retainerDate; if(d===ds) items.push({t:`📄 ${l.filingType||l.subject||"書狀"}（撰狀）：${l.clientName||"—"}${l.notes?`（${l.notes}）`:""}`,c:"var(--navy)",b:false,fromLetters:true,letterId:l.id}); });
-                                            (letterSent||[]).forEach(s=>{ if(s.date===ds){ const tl=(LETTER_TYPE_OPTS.find(t=>t.key===s.type)||{}); items.push({t:`📮 ${tl.label||"信函"}（寄出）：${s.clientName||"—"}${s.subject?`（${s.subject}）`:""}`,c:"var(--seal)",b:false,fromLetters:true,letterId:s.letterId}); } });
+                                            (calFilings||[]).forEach(f=>{ if(f.date===ds) items.push({t:`${f.type}（撰狀）：${f.clientName||"—"}${f.summary?`（${f.summary}）`:""}`,c:"var(--navy)",b:false,standalone:true,filingId:f.id}); });
+                                            (letterDrafts||[]).forEach(l=>{ const d=l.filingDate||l.retainerDate; if(d===ds) items.push({t:`${l.filingType||l.subject||"書狀"}（撰狀）：${l.clientName||"—"}${l.notes?`（${l.notes}）`:""}`,c:"var(--navy)",b:false,fromLetters:true,letterId:l.id}); });
+                                            (letterSent||[]).forEach(s=>{ if(s.date===ds){ const tl=(LETTER_TYPE_OPTS.find(t=>t.key===s.type)||{}); items.push({t:`${tl.label||"信函"}（寄出）：${s.clientName||"—"}${s.subject?`（${s.subject}）`:""}`,c:"var(--seal)",b:false,fromLetters:true,letterId:s.letterId}); } });
                                             return items.map((it,ii)=>(
                                                 it.matter ? (
                                                     <div key={ii} style={{display:"flex",alignItems:"center",gap:6,marginTop:2}}>
@@ -2480,7 +2536,7 @@ function App({user}){
                                                             {it.mdone?"✓ ":""}{it.t}
                                                         </span>
                                                         <button onClick={()=>deleteMatter(it.caseId,it.matterId)} title="刪除"
-                                                            style={{background:"none",border:"none",color:"var(--text4)",cursor:"pointer",fontSize:12}}>🗑</button>
+                                                            style={{background:"none",border:"none",color:"var(--text4)",cursor:"pointer",fontSize:12}}><Icon n="trash-2"/></button>
                                                     </div>
                                                 ) : it.fromLetters ? (
                                                     <div key={ii} onClick={()=>{ window.location.href=`letters.html?open=${it.letterId}`; }}
@@ -2488,7 +2544,7 @@ function App({user}){
                                                 ) : it.standalone ? (
                                                     <div key={ii} style={{display:"flex",alignItems:"center",gap:6,marginTop:2}}>
                                                         <span style={{fontSize:12,color:it.c,flex:1}}>{it.t}</span>
-                                                        <button onClick={()=>{ if(window.confirm("刪除此撰狀遞狀？")) saveCalFilings((calFilings||[]).filter(x=>x.id!==it.filingId)); }} style={{background:"none",border:"none",color:"var(--text4)",cursor:"pointer",fontSize:12}} title="刪除">🗑</button>
+                                                        <button onClick={()=>{ if(window.confirm("刪除此撰狀遞狀？")) saveCalFilings((calFilings||[]).filter(x=>x.id!==it.filingId)); }} style={{background:"none",border:"none",color:"var(--text4)",cursor:"pointer",fontSize:12}} title="刪除"><Icon n="trash-2"/></button>
                                                     </div>
                                                 ) : (
                                                     <div key={ii} onClick={()=>{openDetail(it.id);closeCalTodoModal();}}
@@ -2497,19 +2553,19 @@ function App({user}){
                                             ));
                                         })()}
                                     </div>
-                                    <button onClick={closeCalTodoModal} style={{background:"var(--bg4)",border:"none",borderRadius:8,width:30,height:30,cursor:"pointer",color:"var(--text2)",fontSize:16}}>✕</button>
+                                    <button onClick={closeCalTodoModal} style={{background:"var(--bg4)",border:"none",borderRadius:8,width:30,height:30,cursor:"pointer",color:"var(--text2)",fontSize:16}}><Icon n="x"/></button>
                                 </div>
 
                                 {/* 新增寄出信函（寫入信函系統，可關聯案件或獨立） */}
                                 <div style={{marginBottom:10}}>
                                     {calLetterForm===null ? (
-                                        <button className="btn btn-outline btn-sm" onClick={()=>setCalLetterForm({caseId:"",type:"attorney",subject:"",clientName:"",caseQuery:""})}>📮 ＋ 新增寄出信函</button>
+                                        <button className="btn btn-outline btn-sm" onClick={()=>setCalLetterForm({caseId:"",type:"attorney",subject:"",clientName:"",caseQuery:""})}>＋ 新增寄出信函</button>
                                     ) : (
                                         <div style={{border:"1px solid var(--seal)",borderRadius:8,padding:"10px 12px",display:"flex",flexDirection:"column",gap:8}}>
-                                            <div style={{fontSize:11,color:"var(--seal)",fontWeight:700}}>📮 新增寄出信函（{ds}）</div>
+                                            <div style={{fontSize:11,color:"var(--seal)",fontWeight:700}}>新增寄出信函（{ds}）</div>
                                             {calLetterForm.caseId==="__standalone__" ? (
                                                 <div style={{display:"flex",alignItems:"center",gap:6}}>
-                                                    <span style={{flex:1,fontSize:13,color:"var(--seal)",fontWeight:700}}>📮 未關聯案件</span>
+                                                    <span style={{flex:1,fontSize:13,color:"var(--seal)",fontWeight:700}}>未關聯案件</span>
                                                     <button className="btn btn-sm" onClick={()=>setCalLetterForm(s=>({...s,caseId:""}))}>改選案件</button>
                                                 </div>
                                             ) : calLetterForm.caseId ? (()=>{
@@ -2523,7 +2579,7 @@ function App({user}){
                                                 <div style={{border:"1px solid var(--border)",borderRadius:6,maxHeight:150,overflowY:"auto"}}>
                                                     <div onClick={()=>setCalLetterForm(s=>({...s,caseId:"__standalone__"}))}
                                                         style={{padding:"8px 10px",cursor:"pointer",fontSize:13,borderBottom:"1px solid var(--border)",color:"var(--seal)",fontWeight:700}}>
-                                                        📮 未關聯案件（獨立新增）
+                                                        未關聯案件（獨立新增）
                                                     </div>
                                                     {(()=>{
                                                         const q=(calLetterForm.caseQuery||"").trim().toLowerCase();
@@ -2541,7 +2597,7 @@ function App({user}){
                                                 <input className="fi" placeholder="委託人／名稱（必填）" value={calLetterForm.clientName} onChange={e=>setCalLetterForm(s=>({...s,clientName:e.target.value}))}/>
                                             )}
                                             <select className="fi" value={calLetterForm.type} onChange={e=>setCalLetterForm(s=>({...s,type:e.target.value}))}>
-                                                {LETTER_TYPE_OPTS.map(t=><option key={t.key} value={t.key}>{t.icon} {t.label}</option>)}
+                                                {LETTER_TYPE_OPTS.map(t=><option key={t.key} value={t.key}>{t.label}</option>)}
                                             </select>
                                             <input className="fi" placeholder="主旨（選填，例：催告給付貨款）" value={calLetterForm.subject} onChange={e=>setCalLetterForm(s=>({...s,subject:e.target.value}))}/>
                                             <div style={{fontSize:10,color:"var(--text4)"}}>寄出日將記為 {ds}（掛號郵寄），後續可於信函系統補追蹤號碼與回覆狀態。</div>
@@ -2556,10 +2612,10 @@ function App({user}){
                                 {/* 新增事項末日（法院命補正、限期提出等） */}
                                 <div style={{marginBottom:10}}>
                                     {calMatterForm===null ? (
-                                        cases.length>0 && <button className="btn btn-outline btn-sm" onClick={()=>setCalMatterForm({caseId:"",type:MATTER_TYPES[0],note:"",caseQuery:""})}>📌 ＋ 新增事項末日</button>
+                                        cases.length>0 && <button className="btn btn-outline btn-sm" onClick={()=>setCalMatterForm({caseId:"",type:MATTER_TYPES[0],note:"",caseQuery:""})}>＋ 新增事項末日</button>
                                     ) : (
                                         <div style={{border:"1px solid var(--seal)",borderRadius:8,padding:"10px 12px",display:"flex",flexDirection:"column",gap:8}}>
-                                            <div style={{fontSize:11,color:"var(--seal)",fontWeight:700}}>📌 新增事項末日（{ds}）</div>
+                                            <div style={{fontSize:11,color:"var(--seal)",fontWeight:700}}>新增事項末日（{ds}）</div>
                                             {calMatterForm.caseId ? (()=>{
                                                 const c=cases.find(x=>x.id===calMatterForm.caseId);
                                                 return <div style={{display:"flex",alignItems:"center",gap:6}}>
@@ -2596,13 +2652,13 @@ function App({user}){
                                 {/* 新增遞狀 */}
                                 <div style={{marginBottom:14}}>
                                     {calFilingForm===null ? (
-                                        cases.length>0 && <button className="btn btn-outline btn-sm" onClick={()=>setCalFilingForm({caseId:"",type:"起訴狀",summary:""})}>📄 ＋ 新增遞狀</button>
+                                        cases.length>0 && <button className="btn btn-outline btn-sm" onClick={()=>setCalFilingForm({caseId:"",type:"起訴狀",summary:""})}>＋ 新增遞狀</button>
                                     ) : (
                                         <div style={{border:"1px solid var(--navy)",borderRadius:8,padding:"10px 12px",display:"flex",flexDirection:"column",gap:8}}>
-                                            <div style={{fontSize:11,color:"var(--navy)",fontWeight:700}}>📄 新增遞狀</div>
+                                            <div style={{fontSize:11,color:"var(--navy)",fontWeight:700}}>新增遞狀</div>
                                             {calFilingForm.caseId==="__standalone__" ? (
                                                 <div style={{display:"flex",alignItems:"center",gap:6}}>
-                                                    <span style={{flex:1,fontSize:13,color:"var(--navy)",fontWeight:700}}>✍️ 單純撰狀（未代理）</span>
+                                                    <span style={{flex:1,fontSize:13,color:"var(--navy)",fontWeight:700}}>單純撰狀（未代理）</span>
                                                     <button className="btn btn-sm" onClick={()=>setCalFilingForm(s=>({...s,caseId:"",clientName:"",caseQuery:""}))}>換一個</button>
                                                 </div>
                                             ) : calFilingForm.caseId ? (()=>{
@@ -2614,7 +2670,7 @@ function App({user}){
                                             })() : (<>
                                                 <input className="fi" placeholder="輸入案號或當事人搜尋案件…" value={calFilingForm.caseQuery||""} onChange={e=>setCalFilingForm(s=>({...s,caseQuery:e.target.value}))}/>
                                                 <div style={{border:"1px solid var(--border)",borderRadius:6,maxHeight:180,overflowY:"auto"}}>
-                                                    <div onClick={()=>setCalFilingForm(s=>({...s,caseId:"__standalone__"}))} style={{padding:"8px 10px",cursor:"pointer",fontSize:13,color:"var(--navy)",fontWeight:700,borderBottom:"1px solid var(--border)"}}>✍️ 單純撰狀（未代理，不綁案件）</div>
+                                                    <div onClick={()=>setCalFilingForm(s=>({...s,caseId:"__standalone__"}))} style={{padding:"8px 10px",cursor:"pointer",fontSize:13,color:"var(--navy)",fontWeight:700,borderBottom:"1px solid var(--border)"}}>單純撰狀（未代理，不綁案件）</div>
                                                     {(()=>{
                                                         const q=(calFilingForm.caseQuery||"").trim().toLowerCase();
                                                         let list=[...cases].sort((a,b)=>(b.firmCaseNo||"").localeCompare(a.firmCaseNo||""));
@@ -2643,7 +2699,7 @@ function App({user}){
 
                                 {/* Hearings on this day */}
                                 {hearingsForDay.length>0 && <>
-                                    <div style={{fontSize:10,color:"var(--text4)",fontWeight:700,letterSpacing:".08em",textTransform:"uppercase",marginBottom:8}}>🏛 當日庭期</div>
+                                    <div style={{fontSize:10,color:"var(--text4)",fontWeight:700,marginBottom:8}}>當日庭期</div>
                                     {hearingsForDay.map((h,i)=>{
                                         const color=h.isWidget?"#9E2A24":(TYPE_COLOR[h.caseType]||"#8A8377");
                                         const label=h.isWidget?"臨時庭期":h.caseType;
@@ -2673,7 +2729,7 @@ function App({user}){
                                                     value={calEditHearing.note||""} onChange={e=>setCalEditHearing(s=>({...s,note:e.target.value}))}/>
                                                 <div style={{display:"flex",gap:8,justifyContent:"flex-end"}}>
                                                     <button className="btn btn-sm" onClick={cancelEditHearing}>取消</button>
-                                                    <button className="btn btn-gold btn-sm" onClick={saveEditHearing}>💾 儲存</button>
+                                                    <button className="btn btn-gold btn-sm" onClick={saveEditHearing}>儲存</button>
                                                 </div>
                                             </div>
                                         );
@@ -2681,7 +2737,7 @@ function App({user}){
                                         <div key={i}
                                             style={{background:"var(--bg3)",border:`1px solid ${color}33`,borderRadius:10,padding:"10px 12px",marginBottom:8,display:"flex",gap:10,alignItems:"center"}}>
                                             <span onClick={h.isWidget?undefined:()=>{openDetail(h.caseId);closeCalTodoModal();}}
-                                                style={{fontSize:15,color,cursor:h.isWidget?"default":"pointer"}}>{h.isWidget?"⚡":"🏛"}</span>
+                                                style={{fontSize:15,color,cursor:h.isWidget?"default":"pointer"}}><Icon n={h.isWidget?"zap":"landmark"}/></span>
                                             <div style={{flex:1,cursor:h.isWidget?"default":"pointer"}}
                                                 onClick={h.isWidget?undefined:()=>{openDetail(h.caseId);closeCalTodoModal();}}>
                                                 <div style={{fontWeight:700,color:"var(--text)",fontSize:13}}>{h.clientName}</div>
@@ -2689,9 +2745,9 @@ function App({user}){
                                             </div>
                                             <Badge label={label} color={color}/>
                                             <button onClick={e=>{e.stopPropagation();startEditHearing({id:h.id,caseId:h.caseId,isWidget:!!h.isWidget,clientName:h.clientName,date:h.date||ds,time:h.time||"",agency:h.agency||"",courtroom:h.courtroom||"",note:h.note||""});}}
-                                                style={{background:"none",border:"none",color:"var(--text4)",cursor:"pointer",fontSize:13,padding:"2px 4px"}} title="編輯">✏️</button>
+                                                style={{background:"none",border:"none",color:"var(--text4)",cursor:"pointer",fontSize:13,padding:"2px 4px"}} title="編輯"><Icon n="pencil"/></button>
                                             <button onClick={e=>{e.stopPropagation();deleteHearingFromCal(h);}}
-                                                style={{background:"none",border:"none",color:"var(--text4)",cursor:"pointer",fontSize:13,padding:"2px 4px"}} title="刪除">🗑</button>
+                                                style={{background:"none",border:"none",color:"var(--text4)",cursor:"pointer",fontSize:13,padding:"2px 4px"}} title="刪除"><Icon n="trash-2"/></button>
                                         </div>
                                         );
                                     })}
@@ -2700,8 +2756,8 @@ function App({user}){
 
                                 {/* Todos */}
                                 <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}>
-                                    <div style={{fontSize:10,color:"var(--text4)",fontWeight:700,letterSpacing:".08em",textTransform:"uppercase"}}>✅ 待辦事項</div>
-                                    <button onClick={openTodoRestore} title="從自動備份還原待辦" style={{background:"none",border:"none",color:"var(--text4)",cursor:"pointer",fontSize:11,fontFamily:"inherit"}}>🗄 還原備份</button>
+                                    <div style={{fontSize:10,color:"var(--text4)",fontWeight:700}}>待辦事項</div>
+                                    <button onClick={openTodoRestore} title="從自動備份還原待辦" style={{background:"none",border:"none",color:"var(--text4)",cursor:"pointer",fontSize:11,fontFamily:"inherit"}}>還原備份</button>
                                 </div>
                                 {todosForDay.length===0 && <div style={{color:"var(--text4)",fontSize:13,padding:"8px 0 14px"}}>尚無待辦，在下方新增</div>}
                                 {todosForDay.sort((a,b)=>(a.time||"99:99").localeCompare(b.time||"99:99")).map(t=>(
@@ -2717,36 +2773,36 @@ function App({user}){
                                                 <input type="time" style={{background:"var(--bg)",border:"1px solid var(--border)",borderRadius:7,padding:"7px 10px",color:"var(--text)",fontSize:13,outline:"none",fontFamily:"inherit"}}
                                                     value={calEditTodoTime} onChange={e=>setCalEditTodoTime(e.target.value)}/>
                                                 <button className="btn btn-sm" onClick={cancelEditCalTodo} style={{marginLeft:"auto"}}>取消</button>
-                                                <button className="btn btn-gold btn-sm" onClick={saveEditCalTodo}>💾 儲存</button>
+                                                <button className="btn btn-gold btn-sm" onClick={saveEditCalTodo}>儲存</button>
                                             </div>
                                         </div>
                                     ) : (
                                     <div key={t.id} className="cal-todo-item" onClick={()=>toggleCalTodo(t.id)}>
                                         <div className={`cal-todo-check${t.done?" done":""}`}>
-                                            {t.done && <span style={{color:"#fff",fontSize:11,fontWeight:900}}>✓</span>}
+                                            {t.done && <span style={{color:"#fff",fontSize:11,fontWeight:700}}>✓</span>}
                                         </div>
                                         <div style={{flex:1}}>
                                             {t.time && <div style={{fontSize:11,color:"var(--warning)",fontWeight:700,marginBottom:2}}>⏰ {t.time}</div>}
                                             <div style={{color:t.done?"var(--text4)":"var(--text)",textDecoration:t.done?"line-through":"none",fontSize:14}}>{t.text}</div>
                                         </div>
-                                        <button className="cal-todo-del" onClick={e=>{e.stopPropagation();addTodoToGoogle(t);}} title="加入 Google 日曆">📅</button>
-                                        {t.done && <button className="cal-todo-del" onClick={e=>{e.stopPropagation();archiveCalTodo(t.id);}} title="封存" style={{color:"var(--warning)"}}>📥</button>}
-                                        <button className="cal-todo-del" onClick={e=>{e.stopPropagation();startEditCalTodo(t);}} title="編輯">✏️</button>
-                                        <button className="cal-todo-del" onClick={e=>{e.stopPropagation();deleteCalTodo(t.id);}} title="刪除">🗑</button>
+                                        <button className="cal-todo-del" onClick={e=>{e.stopPropagation();addTodoToGoogle(t);}} title="加入 Google 日曆"><Icon n="calendar-plus"/></button>
+                                        {t.done && <button className="cal-todo-del" onClick={e=>{e.stopPropagation();archiveCalTodo(t.id);}} title="封存" style={{color:"var(--warning)"}}><Icon n="archive"/></button>}
+                                        <button className="cal-todo-del" onClick={e=>{e.stopPropagation();startEditCalTodo(t);}} title="編輯"><Icon n="pencil"/></button>
+                                        <button className="cal-todo-del" onClick={e=>{e.stopPropagation();deleteCalTodo(t.id);}} title="刪除"><Icon n="trash-2"/></button>
                                     </div>
                                     )
                                 ))}
                                 {archivedForDay.length>0 && (
                                     <div style={{marginTop:10,paddingTop:10,borderTop:"1px dashed var(--border)"}}>
-                                        <div style={{fontSize:10,color:"var(--text4)",fontWeight:700,letterSpacing:".08em",marginBottom:6}}>📥 已封存（{archivedForDay.length}）</div>
+                                        <div style={{fontSize:10,color:"var(--text4)",fontWeight:700,marginBottom:6}}>已封存（{archivedForDay.length}）</div>
                                         {archivedForDay.map(t=>(
                                             <div key={t.id} className="cal-todo-item" style={{opacity:.6}}>
                                                 <div style={{flex:1}}>
                                                     {t.time && <div style={{fontSize:11,color:"var(--text4)",marginBottom:2}}>⏰ {t.time}</div>}
                                                     <div style={{color:"var(--text4)",textDecoration:"line-through",fontSize:14}}>{t.text}</div>
                                                 </div>
-                                                <button className="cal-todo-del" onClick={e=>{e.stopPropagation();unarchiveCalTodo(t.id);}} title="取消封存" style={{color:"var(--positive)"}}>↩️</button>
-                                                <button className="cal-todo-del" onClick={e=>{e.stopPropagation();deleteCalTodo(t.id);}} title="刪除">🗑</button>
+                                                <button className="cal-todo-del" onClick={e=>{e.stopPropagation();unarchiveCalTodo(t.id);}} title="取消封存" style={{color:"var(--positive)"}}><Icon n="undo-2"/></button>
+                                                <button className="cal-todo-del" onClick={e=>{e.stopPropagation();deleteCalTodo(t.id);}} title="刪除"><Icon n="trash-2"/></button>
                                             </div>
                                         ))}
                                     </div>
@@ -2779,7 +2835,7 @@ function App({user}){
 
                 {/* Mobile cards */}
                 {listTab==="list" && <div className="case-cards">
-                    {sortedFiltered.length===0 && <div className="empty"><div className="ico">📂</div>查無案件</div>}
+                    {sortedFiltered.length===0 && <div className="empty"><div className="ico"><Icon n="folder-open" s={32}/></div>查無案件</div>}
                     {[["open","進行中案件",openCases],["closed","已結案",closedCases]].map(([key,title,list])=>{
                       if(list.length===0) return null;
                       const isClosed=key==="closed";
@@ -2790,7 +2846,7 @@ function App({user}){
                                 borderBottom:"1px solid var(--rule)",marginTop:key==="closed"?14:0,
                                 cursor:isClosed?"pointer":"default",userSelect:"none"}}>
                             <span style={{fontSize:13,fontWeight:700,color:isClosed?"var(--text3)":"var(--seal)"}}>
-                                {isClosed?"📁":"📌"} {title}
+                                {isClosed&&<Icon n="archive" s={14}/>} {title}
                             </span>
                             <span style={{fontSize:11,color:"var(--text4)"}}>{list.length} 件</span>
                             {isClosed && <span style={{marginLeft:"auto",fontSize:11,color:"var(--text4)"}}>{collapsed?"▸ 展開":"▾ 收合"}</span>}
@@ -2813,9 +2869,9 @@ function App({user}){
                                     </div>
                                 </div>
                                 <div style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:6,fontSize:12}}>
-                                    {nh && <span style={{color:daysUntil(nh.date)<=7?"var(--yellow)":"var(--text3)"}}>🗓 {nh.date}</span>}
-                                    {c.verdictDate && <span style={{color:"var(--seal)"}}>📢 宣判 {c.verdictDate}{c.verdictTime?` ${c.verdictTime}`:""}</span>}
-                                    {pt>0 && <span style={{background:"var(--warning-wash)",color:"var(--warning)",borderRadius:10,padding:"1px 8px",fontWeight:700}}>✅ {pt}項</span>}
+                                    {nh && <span style={{color:daysUntil(nh.date)<=7?"var(--yellow)":"var(--text3)"}}><Icon n="landmark" s={12}/> {nh.date}</span>}
+                                    {c.verdictDate && <span style={{color:"var(--seal)"}}>宣判 {c.verdictDate}{c.verdictTime?` ${c.verdictTime}`:""}</span>}
+                                    {pt>0 && <span title={`${pt} 項待辦`} style={{display:"inline-flex",alignItems:"center",gap:4,color:"var(--warning)",fontVariantNumeric:"tabular-nums",whiteSpace:"nowrap"}}><Icon n="square-check" s={14}/>{pt}</span>}
                                 </div>
                                 <div style={{display:"flex",gap:14,marginTop:8,fontSize:12}}>
                                     <div><div style={{color:"var(--text4)",fontSize:10}}>應收</div><div style={{color:"var(--gold)",fontWeight:700}}>{c.totalFee?Number(c.totalFee).toLocaleString():"—"}</div></div>
@@ -2849,7 +2905,7 @@ function App({user}){
                                     style={{background:"var(--paper-sunk, rgba(0,0,0,.03))",cursor:isClosed?"pointer":"default",userSelect:"none"}}>
                                     <td colSpan={14} style={{padding:"8px 10px",fontSize:12,fontWeight:700,
                                         color:isClosed?"var(--text3)":"var(--seal)",borderTop:"1px solid var(--rule)"}}>
-                                        {isClosed?"📁":"📌"} {title}
+                                        {isClosed&&<Icon n="archive" s={14}/>} {title}
                                         <span style={{color:"var(--text4)",fontWeight:400,marginLeft:8}}>{list.length} 件</span>
                                         {isClosed && <span style={{float:"right",color:"var(--text4)",fontWeight:400}}>{collapsed?"▸ 展開":"▾ 收合"}</span>}
                                     </td>
@@ -2886,11 +2942,11 @@ function App({user}){
             </div>
 
             <div className="bnav">
-                <button className="bnav-btn active"><span className="bnav-icon">📋</span>案件</button>
-                <button className="bnav-btn" onClick={openAdd}><span className="bnav-icon">➕</span>新增</button>
-                <button className="bnav-btn" onClick={()=>setView("tools")}><span className="bnav-icon">🔧</span>工具</button>
-                <button className="bnav-btn" onClick={()=>setView("contacts")}><span className="bnav-icon">👥</span>通訊錄</button>
-                <button className="bnav-btn" onClick={()=>setView("stats")}><span className="bnav-icon">📊</span>統計</button>
+                <button className="bnav-btn active"><span className="bnav-icon"><Icon n="briefcase" s={20}/></span>案件</button>
+                <button className="bnav-btn" onClick={openAdd}><span className="bnav-icon"><Icon n="plus" s={20}/></span>新增</button>
+                <button className="bnav-btn" onClick={()=>setView("tools")}><span className="bnav-icon"><Icon n="wrench" s={20}/></span>工具</button>
+                <button className="bnav-btn" onClick={()=>setView("contacts")}><span className="bnav-icon"><Icon n="users" s={20}/></span>通訊錄</button>
+                <button className="bnav-btn" onClick={()=>setView("stats")}><span className="bnav-icon"><Icon n="chart-column" s={20}/></span>統計</button>
             </div>
         </div>
     );
@@ -2902,15 +2958,15 @@ function App({user}){
                 <button className="btn btn-outline btn-sm" onClick={()=>setView("list")}>← 返回</button>
                 <div style={{fontWeight:700,color:"var(--text)",fontSize:14,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",flex:1,textAlign:"center"}}>{selected.clientName}</div>
                 <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-                    <button className="btn btn-outline btn-sm no-print" onClick={()=>copyCase(selected)}>📎 複製上訴</button>
-                    <button className="btn btn-outline btn-sm no-print" onClick={printCase}>🖨 列印</button>
-                    <button className="btn btn-outline btn-sm no-print" onClick={()=>openEdit(selected)}>✏️ 編輯</button>
-                    <button className="btn btn-danger btn-sm no-print" onClick={()=>setDeleteConfirm(true)}>🗑</button>
+                    <button className="btn btn-outline btn-sm no-print" onClick={()=>copyCase(selected)}>複製上訴</button>
+                    <button className="btn btn-outline btn-sm no-print" onClick={printCase}>列印</button>
+                    <button className="btn btn-outline btn-sm no-print" onClick={()=>openEdit(selected)}>編輯</button>
+                    <button className="btn btn-danger btn-sm no-print" onClick={()=>setDeleteConfirm(true)}><Icon n="trash-2"/></button>
                 </div>
             </div>
             {/* Tab switcher */}
             <div style={{display:"flex",gap:0,padding:"0 16px",background:"var(--bg2)",borderBottom:"1px solid var(--border)"}}>
-                {[["info","📋 案件資訊"],["timeline","🕐 時間軸"],["notes","📓 案件筆記"],["ai","🤖 AI 助理"]].map(([t,l])=>(
+                {[["info","案件資訊"],["timeline","時間軸"],["notes","案件筆記"],["ai","AI 助理"]].map(([t,l])=>(
                     <button key={t} onClick={()=>setDetailTab(t)} style={{
                         padding:"10px 18px",border:"none",background:"transparent",
                         color:detailTab===t?"var(--gold)":"var(--text3)",
@@ -2925,7 +2981,7 @@ function App({user}){
                 <div className="overlay">
                     <div className="dialog">
                         <div style={{fontWeight:700,fontSize:16,marginBottom:10}}>確認刪除案件？</div>
-                        <div style={{color:"var(--text2)",marginBottom:20}}>「{selected.clientName}」將移至<b>回收桶</b>，之後可從列表上方的「🗑 已刪除」還原。<br/><span style={{fontSize:12,color:"var(--text3)"}}>※ 此案已發出的當事人連結會一併停用。</span></div>
+                        <div style={{color:"var(--text2)",marginBottom:20}}>「{selected.clientName}」將移至<b>回收桶</b>，之後可從列表上方的「已刪除」還原。<br/><span style={{fontSize:12,color:"var(--text3)"}}>※ 此案已發出的當事人連結會一併停用。</span></div>
                         <div style={{display:"flex",gap:10,justifyContent:"flex-end"}}>
                             <button className="btn btn-outline btn-sm" onClick={()=>setDeleteConfirm(false)}>取消</button>
                             <button className="btn btn-sm" style={{background:"var(--red)",color:"#fff"}} onClick={deleteCase}>移至回收桶</button>
@@ -2936,7 +2992,7 @@ function App({user}){
 
             <div className="content">
                 {/* Print title */}
-                <div className="print-title">⚖ 律師案件管理系統 — 案件報告<br/><span style={{fontSize:13,fontWeight:400}}>{selected.clientName} · {selected.firmCaseNo} · 列印日期：{today()}</span></div>
+                <div className="print-title">律師案件管理系統 — 案件報告<br/><span style={{fontSize:13,fontWeight:400}}>{selected.clientName} · {selected.firmCaseNo} · 列印日期：{today()}</span></div>
 
                 {/* Badge row */}
                 <div style={{display:"flex",gap:8,flexWrap:"wrap",marginBottom:12}}>
@@ -2952,7 +3008,7 @@ function App({user}){
                 {/* Tag toggle row */}
                 {allTags.length>0 && (
                     <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:14,alignItems:"center"}}>
-                        <span style={{fontSize:10,color:"var(--text4)",fontWeight:700,letterSpacing:".06em",textTransform:"uppercase"}}>標籤：</span>
+                        <span style={{fontSize:10,color:"var(--text4)",fontWeight:700}}>標籤：</span>
                         {allTags.map(t=>{
                             const active=(selected.tags||[]).includes(t.name);
                             return(
@@ -2969,36 +3025,36 @@ function App({user}){
                 {detailTab==="timeline" && (()=>{
                     // Build timeline events
                     const events = [];
-                    if(selected.retainerDate) events.push({date:selected.retainerDate,type:"milestone",icon:"⚖",label:"案件委任",detail:`委任律師 ${selected.attorney||FIRM_ATTORNEY}`,color:"var(--gold)"});
-                    if(selected.verdictDate) events.push({date:selected.verdictDate,time:selected.verdictTime||"",type:"milestone",tag:"宣判",icon:"📢",label:"宣判",detail:selected.verdictTime?`${selected.verdictTime}`:"",color:"var(--seal)"});
-                    if(selected.judgmentReceivedDate) events.push({date:selected.judgmentReceivedDate,type:"milestone",tag:"收判",icon:"📩",label:"收受判決",detail:"",color:"var(--seal)"});
-                    {const effDL=selected.appealDeadline||(selected.judgmentReceivedDate?computeAppealDeadline(selected.caseType,selected.judgmentReceivedDate):""); if(effDL) events.push({date:effDL,type:"milestone",tag:"末日",icon:"⏰",label:selected.appealDeadline?"上訴/抗告末日":"上訴末日(推定)",detail:selected.appealDeadline?"":"未計在途期間",color:"var(--seal)"});}
+                    if(selected.retainerDate) events.push({date:selected.retainerDate,type:"milestone",icon:"scale",label:"案件委任",detail:`委任律師 ${selected.attorney||FIRM_ATTORNEY}`,color:"var(--gold)"});
+                    if(selected.verdictDate) events.push({date:selected.verdictDate,time:selected.verdictTime||"",type:"milestone",tag:"宣判",icon:"megaphone",label:"宣判",detail:selected.verdictTime?`${selected.verdictTime}`:"",color:"var(--seal)"});
+                    if(selected.judgmentReceivedDate) events.push({date:selected.judgmentReceivedDate,type:"milestone",tag:"收判",icon:"inbox",label:"收受判決",detail:"",color:"var(--seal)"});
+                    {const effDL=selected.appealDeadline||(selected.judgmentReceivedDate?computeAppealDeadline(selected.caseType,selected.judgmentReceivedDate):""); if(effDL) events.push({date:effDL,type:"milestone",tag:"末日",icon:"alarm-clock",label:selected.appealDeadline?"上訴/抗告末日":"上訴末日(推定)",detail:selected.appealDeadline?"":"未計在途期間",color:"var(--seal)"});}
                     (selected.hearings||[]).forEach(h=>{
                         const d=daysUntil(h.date);
-                        events.push({date:h.date,time:h.time,type:d<0?"past":d===0?"today":"future",icon:"🏛",label:`${h.agency||"開庭"} ${h.note?`· ${h.note}`:""}`,detail:`${h.courtroom||""} ${h.time||""}`.trim(),color:d<0?"var(--text4)":d===0?"var(--red)":d<=7?"var(--yellow)":"var(--gold)"});
+                        events.push({date:h.date,time:h.time,type:d<0?"past":d===0?"today":"future",icon:"landmark",label:`${h.agency||"開庭"} ${h.note?`· ${h.note}`:""}`,detail:`${h.courtroom||""} ${h.time||""}`.trim(),color:d<0?"var(--text4)":d===0?"var(--red)":d<=7?"var(--yellow)":"var(--gold)"});
                     });
                     (selected.todos||[]).forEach(t=>{
-                        if(t.due) events.push({date:t.due,type:"todo",done:t.done,icon:t.done?"✓":"○",label:t.text,detail:t.done?"已完成":"待辦",color:t.done?"var(--green)":"var(--purple)"});
+                        if(t.due) events.push({date:t.due,type:"todo",done:t.done,icon:t.done?"square-check":"square",label:t.text,detail:t.done?"已完成":"待辦",color:t.done?"var(--green)":"var(--purple)"});
                     });
                     (selected.filings||[]).forEach(f=>{
-                        if(f.date) events.push({date:f.date,type:"filing",tag:"遞狀",icon:"📄",label:f.type,detail:f.summary,color:"var(--navy)"});
+                        if(f.date) events.push({date:f.date,type:"filing",tag:"遞狀",icon:"file-text",label:f.type,detail:f.summary,color:"var(--navy)"});
                     });
                     (selected.matters||[]).forEach(m=>{
-                        if(m.date) events.push({date:m.date,type:"milestone",tag:"事項末日",icon:"📌",label:`${m.type}末日${m.done?"（已完成）":""}`,detail:m.note||"",color:m.done?"var(--positive)":"var(--seal)"});
+                        if(m.date) events.push({date:m.date,type:"milestone",tag:"事項末日",icon:"pin",label:`${m.type}末日${m.done?"（已完成）":""}`,detail:m.note||"",color:m.done?"var(--positive)":"var(--seal)"});
                     });
                     (selected.payments||[]).forEach(p=>{
-                        if(p.date) events.push({date:p.date,type:"payment",tag:"收款",icon:"💰",label:`收款 ${Number(p.amount||0).toLocaleString()} 元`,detail:`${p.method||""}${p.note?` · ${p.note}`:""}`.trim(),color:"var(--positive)"});
+                        if(p.date) events.push({date:p.date,type:"payment",tag:"收款",icon:"coins",label:`收款 ${Number(p.amount||0).toLocaleString()} 元`,detail:`${p.method||""}${p.note?` · ${p.note}`:""}`.trim(),color:"var(--positive)"});
                     });
                     events.sort((a,b)=>a.date.localeCompare(b.date));
                     return(<>
                         <div style={{background:"var(--paper-raised)",border:"1px solid var(--rule)",borderRadius:3,padding:"12px 14px",marginBottom:14}}>
                             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,flexWrap:"wrap"}}>
-                                <div style={{fontWeight:700,color:"var(--seal)",fontSize:13}}>🔗 當事人時間軸連結</div>
+                                <div style={{fontWeight:700,color:"var(--seal)",fontSize:13}}>當事人時間軸連結</div>
                                 {!selected.shareToken
                                     ? <button className="btn btn-gold btn-sm" onClick={()=>genCaseShare(selected)}>產生連結</button>
                                     : <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
-                                        <button className="btn btn-outline btn-sm" onClick={()=>copyShareUrl(selected.shareToken)}>📋 複製</button>
-                                        <button className="btn btn-outline btn-sm" onClick={()=>refreshCaseShare(selected)}>🔄 更新內容</button>
+                                        <button className="btn btn-outline btn-sm" onClick={()=>copyShareUrl(selected.shareToken)}>複製</button>
+                                        <button className="btn btn-outline btn-sm" onClick={()=>refreshCaseShare(selected)}>更新內容</button>
                                         <button className="btn btn-danger btn-sm" onClick={()=>revokeCaseShare(selected)}>停用</button>
                                       </div>}
                             </div>
@@ -3010,7 +3066,7 @@ function App({user}){
                                 : <div style={{fontSize:11,color:"var(--text4)",marginTop:6}}>產生一組專屬連結傳給當事人，讓其檢視本案的辦案時間軸（開庭、遞狀、期限；不含費用與內部筆記）。</div>}
                         </div>
                         <div className="tl-wrap">
-                            {events.length===0 && <div className="empty"><div className="ico">🕐</div>尚無時間軸事件</div>}
+                            {events.length===0 && <div className="empty"><div className="ico"><Icon n="clock" s={32}/></div>尚無時間軸事件</div>}
                             {events.map((ev,i)=>{
                                 const dotClass = ev.type==="todo"?(ev.done?"tl-dot todo done":"tl-dot todo"):ev.type==="milestone"?"tl-dot milestone":`tl-dot ${ev.type}`;
                                 const bodyClass = `tl-body ${ev.type==="todo"?"":ev.type}`;
@@ -3020,11 +3076,11 @@ function App({user}){
                                         <div className={dotClass}/>
                                         <div className="tl-date">{ev.date}{ev.time&&` ${ev.time}`}</div>
                                         <div className={bodyClass}>
-                                            <div className="tl-tag" style={{color:ev.color}}>{ev.icon} {ev.tag || (ev.type==="hearing"||ev.type==="past"||ev.type==="future"||ev.type==="today"?"開庭":ev.type==="todo"?"待辦":ev.type==="milestone"?"里程碑":"")}</div>
+                                            <div className="tl-tag" style={{color:ev.color}}><Icon n={ev.icon} s={14}/> {ev.tag || (ev.type==="hearing"||ev.type==="past"||ev.type==="future"||ev.type==="today"?"開庭":ev.type==="todo"?"待辦":ev.type==="milestone"?"里程碑":"")}</div>
                                             <div style={{color:"var(--text)",fontWeight:600,fontSize:14}}>{ev.label}</div>
                                             {ev.detail && <div style={{color:"var(--text3)",fontSize:12,marginTop:3}}>{ev.detail}</div>}
-                                            {ev.type==="future"&&<div style={{color:"var(--gold)",fontSize:11,marginTop:4}}>📅 {d===0?"今天":d===1?"明天":`${d}天後`}</div>}
-                                            {ev.type==="today"&&<div style={{color:"var(--red)",fontSize:11,fontWeight:700,marginTop:4}}>🔴 今天開庭！</div>}
+                                            {ev.type==="future"&&<div style={{color:"var(--gold)",fontSize:11,marginTop:4}}>{d===0?"今天":d===1?"明天":`${d}天後`}</div>}
+                                            {ev.type==="today"&&<div style={{marginTop:4}}><span className="seal-stamp">今天開庭</span></div>}
                                         </div>
                                     </div>
                                 );
@@ -3061,7 +3117,7 @@ function App({user}){
                                     </div>
                                     <button className="btn btn-gold btn-sm" onClick={()=>addNote(selected)}
                                         disabled={!noteInput.trim()} style={{flexShrink:0}}>
-                                        💾 儲存筆記
+                                        儲存筆記
                                     </button>
                                 </div>
                             </div>
@@ -3069,7 +3125,7 @@ function App({user}){
                             {/* Notes list */}
                             {sorted.length===0 && (
                                 <div className="notes-empty">
-                                    <div className="ico">📓</div>
+                                    <div className="ico"><Icon n="notebook" s={32}/></div>
                                     <div>尚無筆記</div>
                                     <div style={{fontSize:12,marginTop:6}}>在上方輸入框記錄案件相關事項</div>
                                 </div>
@@ -3083,15 +3139,15 @@ function App({user}){
                                     <div key={n.id} className={"note-card"+(n.pinned?" pinned":"")}>
                                         <div className="note-header">
                                             <div className="note-meta">
-                                                {n.pinned && <span style={{color:"var(--gold)",fontSize:13}}>📌</span>}
+                                                {n.pinned && <span style={{color:"var(--gold)",display:"inline-flex"}}><Icon n="pin" s={13}/></span>}
                                                 <span className="note-tag" style={{background:tagColor+"22",color:tagColor,border:`1px solid ${tagColor}44`}}>{n.tag}</span>
                                                 <span>{fmtNoteDate(n.createdAt)}</span>
                                                 {n.updatedAt!==n.createdAt && <span style={{color:"var(--text4)"}}>（已編輯）</span>}
                                             </div>
                                             <div className="note-actions">
-                                                <button className="note-action-btn" title={n.pinned?"取消置頂":"置頂"} onClick={()=>togglePin(selected,n.id)}>{n.pinned?"📌":"📍"}</button>
-                                                <button className="note-action-btn" title="編輯" onClick={()=>setEditingNote({id:n.id,text:n.text,tag:n.tag})}>✏️</button>
-                                                <button className="note-action-btn" title="刪除" onClick={()=>deleteNote(selected,n.id)}>🗑</button>
+                                                <button className="note-action-btn" title={n.pinned?"取消置頂":"置頂"} onClick={()=>togglePin(selected,n.id)}><Icon n={n.pinned?"pin-off":"pin"}/></button>
+                                                <button className="note-action-btn" title="編輯" onClick={()=>setEditingNote({id:n.id,text:n.text,tag:n.tag})}><Icon n="pencil"/></button>
+                                                <button className="note-action-btn" title="刪除" onClick={()=>deleteNote(selected,n.id)}><Icon n="trash-2"/></button>
                                             </div>
                                         </div>
                                         {isEditing?(
@@ -3135,7 +3191,7 @@ function App({user}){
                 {detailTab==="info" && <div className="detail-grid">
                     {/* 基本資料 */}
                     <div className="card">
-                        <div className="card-title">📋 案件基本資料</div>
+                        <div className="card-title">案件基本資料</div>
                         {[
                             ["事務所案件編號", selected.firmCaseNo],
                             ["法院／地檢案號", (selected.courtCaseNos||[]).filter(Boolean).join("、")],
@@ -3160,11 +3216,11 @@ function App({user}){
                                     {selected.verdictDate}{selected.verdictTime?` ${selected.verdictTime}`:""}
                                     <button onClick={()=>{
                                         const no=(selected.courtCaseNos||[]).filter(Boolean)[0]||"";
-                                        if(no){ try{ navigator.clipboard.writeText(no); toast(`✅ 已複製案號「${no}」，到查詢頁可直接貼上`); }catch(_){ toast("請手動輸入案號："+no); } }
+                                        if(no){ try{ navigator.clipboard.writeText(no); toast(`已複製案號「${no}」，到查詢頁可直接貼上`); }catch(_){ toast("請手動輸入案號："+no); } }
                                         window.open("https://csdi3.judicial.gov.tw/judbp/wkw/WHD1A01.htm","_blank","noopener");
                                     }}
                                         style={{marginLeft:8,color:"var(--seal)",fontSize:12,fontWeight:700,whiteSpace:"nowrap",background:"none",border:"none",cursor:"pointer",padding:0,fontFamily:"inherit"}}
-                                        title="開啟司法院判決主文查詢系統，並自動複製本案案號供貼上">🔗 查詢判決主文（複製案號）</button>
+                                        title="開啟司法院判決主文查詢系統，並自動複製本案案號供貼上">查詢判決主文（複製案號）</button>
                                 </div>
                             </div>
                         )}
@@ -3180,7 +3236,7 @@ function App({user}){
                                 <div className="info-row">
                                     <div className="info-lbl">上訴/抗告末日</div>
                                     <div className="info-val" style={{color:d<0?"var(--text3)":d<=3?"var(--red)":d<=7?"var(--yellow)":"var(--text)",fontWeight:700}}>
-                                        {selected.appealDeadline}{d>=0&&` （${d===0?"今天！":`${d}天後`}）`}
+                                        {selected.appealDeadline}{d>=0&&` （${d===0?"今天":`${d}天後`}）`}
                                     </div>
                                 </div>
                             );
@@ -3193,7 +3249,7 @@ function App({user}){
                                 <div className="info-row">
                                     <div className="info-lbl">上訴末日（推定）</div>
                                     <div className="info-val" style={{color:d<0?"var(--text3)":d<=3?"var(--red)":d<=7?"var(--yellow)":"var(--text)",fontWeight:700}}>
-                                        {auto}{d>=0&&` （${d===0?"今天！":`${d}天後`}）`}
+                                        {auto}{d>=0&&` （${d===0?"今天":`${d}天後`}）`}
                                         <div style={{fontSize:10,color:"var(--text4)",fontWeight:400,marginTop:1}}>依收受判決日＋{APPEAL_DAYS[selected.caseType]??20}日推算（末日遇假日順延），未計在途期間，實際以送達證書為準</div>
                                     </div>
                                 </div>
@@ -3216,7 +3272,7 @@ function App({user}){
                                         <div className="info-row">
                                             <div className="info-lbl">{dlLbl}</div>
                                             <div className="info-val" style={{color:d<0?"var(--text3)":d<=3?"var(--red)":d<=7?"var(--yellow)":"var(--text)",fontWeight:700}}>
-                                                {dl}{d>=0&&` （${d===0?"今天！":`${d}天後`}）`}
+                                                {dl}{d>=0&&` （${d===0?"今天":`${d}天後`}）`}
                                                 <div style={{fontSize:10,color:"var(--text4)",fontWeight:400,marginTop:1}}>{note}</div>
                                             </div>
                                         </div>
@@ -3228,7 +3284,7 @@ function App({user}){
 
                     {/* 當事人 & 費用 */}
                     <div className="card">
-                        <div className="card-title">👤 當事人 & 費用</div>
+                        <div className="card-title">當事人 & 費用</div>
                         {(()=>{
                             const cps=(Array.isArray(selected.clientParties)&&selected.clientParties.length)?selected.clientParties:[{name:selected.clientName,phone:selected.phone}];
                             const ops=(Array.isArray(selected.opposingParties)&&selected.opposingParties.length)?selected.opposingParties.filter(Boolean):(selected.opposingParty?[selected.opposingParty]:[]);
@@ -3257,9 +3313,9 @@ function App({user}){
                                             {ocs.map((L,i)=>(
                                                 <div key={i} style={{marginBottom:i<ocs.length-1?8:0}}>
                                                     <div style={{fontWeight:700,color:"var(--text)"}}>{L.name||"—"}</div>
-                                                    {L.mobile?<div style={{fontSize:12}}>📱 <a href={telHref(L.mobile)}>{L.mobile}</a></div>:null}
-                                                    {L.tel?<div style={{fontSize:12}}>☎ <a href={telHref(L.tel)}>{L.tel}</a></div>:null}
-                                                    {L.office?<div style={{fontSize:12,color:"var(--text3)"}}>🏢 {L.office}</div>:null}
+                                                    {L.mobile?<div style={{fontSize:12}}><Icon n="smartphone" s={12}/> <a href={telHref(L.mobile)}>{L.mobile}</a></div>:null}
+                                                    {L.tel?<div style={{fontSize:12}}><Icon n="phone" s={12}/> <a href={telHref(L.tel)}>{L.tel}</a></div>:null}
+                                                    {L.office?<div style={{fontSize:12,color:"var(--text3)"}}><Icon n="building-2" s={12}/> {L.office}</div>:null}
                                                 </div>
                                             ))}
                                         </div>
@@ -3272,7 +3328,7 @@ function App({user}){
                         <div className="fee-summary">
                             <div className="fee-summary-row">
                                 <span style={{fontSize:12,color:"var(--text3)"}}>本件律師費</span>
-                                <span style={{fontWeight:800,fontSize:15,color:"var(--gold)"}}>{fmt(selected.totalFee)}</span>
+                                <span style={{fontWeight:700,fontSize:15,color:"var(--gold)"}}>{fmt(selected.totalFee)}</span>
                             </div>
                             <div className="fee-summary-row">
                                 <span style={{fontSize:12,color:"var(--text3)"}}>已收款合計</span>
@@ -3291,12 +3347,12 @@ function App({user}){
                         </div>
                         {/* Payment records */}
                         {(selected.payments||[]).length>0 && <>
-                            <div style={{fontSize:10,color:"var(--text3)",fontWeight:700,letterSpacing:".08em",textTransform:"uppercase",marginBottom:8}}>收款記錄</div>
+                            <div style={{fontSize:10,color:"var(--text3)",fontWeight:700,marginBottom:8}}>收款記錄</div>
                             {(selected.payments||[]).map((p,i)=>(
                                 <div key={i} className="pay-record">
                                     <div style={{flex:1}}>
                                         <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:3}}>
-                                            <span style={{fontWeight:800,fontSize:15,color:"var(--green)"}}>{Number(p.amount).toLocaleString()} 元</span>
+                                            <span style={{fontWeight:700,fontSize:15,color:"var(--green)"}}>{Number(p.amount).toLocaleString()} 元</span>
                                             <span className={`pay-badge ${METHOD_CLASS[p.method]||"pay-method-other"}`}>{p.method}</span>
                                         </div>
                                         <div style={{fontSize:12,color:"var(--text3)"}}>{p.date}{p.note&&` · ${p.note}`}</div>
@@ -3315,7 +3371,7 @@ function App({user}){
                                 <div className="info-row">
                                     <div className="info-lbl">判決連結</div>
                                     <div className="info-val" style={{display:"flex",flexWrap:"wrap",gap:10,justifyContent:"flex-end"}}>
-                                        {links.map((u,i)=><a key={i} href={u} target="_blank" rel="noreferrer">判決{links.length>1?i+1:""} 🔗</a>)}
+                                        {links.map((u,i)=><a key={i} href={u} target="_blank" rel="noreferrer">判決{links.length>1?i+1:""} <Icon n="external-link" s={12}/></a>)}
                                     </div>
                                 </div>
                             );
@@ -3328,7 +3384,7 @@ function App({user}){
 
                     {/* 開庭 */}
                     <div className="card">
-                        <div className="card-title">🏛 開庭日期（{(selected.hearings||[]).length}場）</div>
+                        <div className="card-title">開庭日期（{(selected.hearings||[]).length}場）</div>
                         {(selected.hearings||[]).length===0 && <div style={{color:"var(--text3)",padding:"12px 0"}}>尚無開庭記錄</div>}
                         {(selected.hearings||[]).sort((a,b)=>a.date.localeCompare(b.date)).map((h,i)=>{
                             const d=daysUntil(h.date);
@@ -3345,7 +3401,7 @@ function App({user}){
                                                 {isPast
                                                     ? <span style={{color:"var(--text4)"}}>（已過）</span>
                                                     : <span style={{color:d<=3?"var(--red)":d<=7?"var(--yellow)":"var(--text3)"}}>
-                                                        （{d===0?"今天！":d===1?"明天":`${d}天後`}）
+                                                        （{d===0?"今天":d===1?"明天":`${d}天後`}）
                                                       </span>
                                                 }
                                             </div>
@@ -3370,7 +3426,7 @@ function App({user}){
                                                     flexShrink:0,
                                                     fontFamily:"inherit",
                                                 }}>
-                                                📅 加入日曆
+                                                加入日曆
                                             </button>
                                         )}
                                     </div>
@@ -3381,12 +3437,12 @@ function App({user}){
 
                     {/* 待辦 */}
                     <div className="card">
-                        <div className="card-title">✅ 待辦事項（{(selected.todos||[]).filter(t=>!t.done).length}項未完成）</div>
+                        <div className="card-title">待辦事項（{(selected.todos||[]).filter(t=>!t.done).length}項未完成）</div>
                         {(selected.todos||[]).length===0 && <div style={{color:"var(--text3)",padding:"12px 0"}}>尚無待辦事項</div>}
                         {(selected.todos||[]).map(t=>(
                             <div key={t.id} className="todo-row" onClick={()=>toggleTodo(selected,t.id)}>
                                 <div className={`todo-check${t.done?" done":""}`}>
-                                    {t.done && <span style={{color:"#000",fontSize:10,fontWeight:900}}>✓</span>}
+                                    {t.done && <span style={{color:"#000",fontSize:10,fontWeight:700}}>✓</span>}
                                 </div>
                                 <div style={{flex:1}}>
                                     <div style={{color:t.done?"var(--text3)":"var(--text)",textDecoration:t.done?"line-through":"none"}}>{t.text}</div>
@@ -3397,7 +3453,7 @@ function App({user}){
                     </div>
                     {/* 書狀 */}
                     <div className="card">
-                        <div className="card-title">📄 書狀（{(selected.filings||[]).length} 件）</div>
+                        <div className="card-title">書狀（{(selected.filings||[]).length} 件）</div>
                         {(selected.filings||[]).length===0 && <div style={{color:"var(--text3)",padding:"12px 0"}}>尚無書狀記錄</div>}
                         {(selected.filings||[]).slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map((f,i)=>(
                             <div key={f.id||i} className="hearing-item" style={{borderLeftColor:"var(--navy)"}}>
@@ -3413,9 +3469,9 @@ function App({user}){
                     {(selected.verdictText||"").trim() && (
                     <div className="card">
                         <div className="card-title" style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
-                            <span>⚖ 判決主文{selected.verdictDate?`（${selected.verdictDate} 宣判）`:""}</span>
+                            <span>判決主文{selected.verdictDate?`（${selected.verdictDate} 宣判）`:""}</span>
                             <button className="btn btn-outline btn-sm no-print" title="複製主文"
-                                onClick={()=>{ try{ navigator.clipboard.writeText(selected.verdictText); toast("✅ 已複製判決主文"); }catch(_){ toast("請手動選取複製"); } }}>📋 複製</button>
+                                onClick={()=>{ try{ navigator.clipboard.writeText(selected.verdictText); toast("已複製判決主文"); }catch(_){ toast("請手動選取複製"); } }}>複製</button>
                         </div>
                         <div style={{whiteSpace:"pre-wrap",lineHeight:1.9,fontSize:14,color:"var(--text)",
                             background:"var(--paper-sunken)",border:"1px solid var(--rule)",borderLeft:"3px solid var(--seal)",
@@ -3425,7 +3481,7 @@ function App({user}){
                     {/* 事項末日 */}
                     {(selected.matters||[]).length>0 && (
                     <div className="card">
-                        <div className="card-title">📌 事項末日（{(selected.matters||[]).filter(m=>!m.done).length} 項待辦）</div>
+                        <div className="card-title">事項末日（{(selected.matters||[]).filter(m=>!m.done).length} 項待辦）</div>
                         {(selected.matters||[]).slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map((m,i)=>{
                             const d=daysUntil(m.date);
                             return(
@@ -3436,10 +3492,10 @@ function App({user}){
                                             {m.done?"✓ ":"○ "}{m.type}
                                         </span>
                                         <span style={{color:m.done?"var(--text3)":d<0?"var(--red)":d<=3?"var(--red)":"var(--seal)",fontSize:12,fontVariantNumeric:"tabular-nums"}}>
-                                            末日 {m.date}{!m.done&&d!==null&&(d<0?`（已逾期 ${Math.abs(d)} 天）`:d===0?"（今天！）":`（${d} 天後）`)}
+                                            末日 {m.date}{!m.done&&d!==null&&(d<0?`（已逾期 ${Math.abs(d)} 天）`:d===0?"（今天）":`（${d} 天後）`)}
                                         </span>
                                         <button onClick={()=>deleteMatter(selected.id,m.id)} title="刪除"
-                                            style={{marginLeft:"auto",background:"none",border:"none",color:"var(--text4)",cursor:"pointer",fontSize:12}}>🗑</button>
+                                            style={{marginLeft:"auto",background:"none",border:"none",color:"var(--text4)",cursor:"pointer",fontSize:12}}><Icon n="trash-2"/></button>
                                     </div>
                                     {m.note && <div style={{color:"var(--text3)",fontSize:12,marginTop:3}}>{m.note}</div>}
                                 </div>
@@ -3450,8 +3506,8 @@ function App({user}){
                     {/* 已完成而不再提醒的期日（可恢復） */}
                     {(selected.alertsDone||[]).length>0 && (
                     <div className="card">
-                        <div className="card-title">🔕 已標示完成的提醒（{(selected.alertsDone||[]).length}）</div>
-                        <div style={{fontSize:11,color:"var(--text3)",marginBottom:8}}>這些期日不再出現於首頁提醒。若為誤按可按 ↩️ 恢復。</div>
+                        <div className="card-title">已標示完成的提醒（{(selected.alertsDone||[]).length}）</div>
+                        <div style={{fontSize:11,color:"var(--text3)",marginBottom:8}}>這些期日不再出現於首頁提醒。若為誤按可按復原圖示恢復。</div>
                         {(selected.alertsDone||[]).map(k=>{
                             const [t,...rest]=k.split(":"); const v=rest.join(":");
                             const name={dl:"上訴/抗告末日",vd:"宣判",hr:"開庭"}[t]||t;
@@ -3460,7 +3516,7 @@ function App({user}){
                                     <span style={{color:"var(--text2)"}}>{name}</span>
                                     <span style={{color:"var(--text3)",fontSize:11}}>{t==="hr"?"":v}</span>
                                     <button onClick={()=>restoreAlert(selected.id,k)} title="恢復提醒"
-                                        style={{marginLeft:"auto",background:"none",border:"none",cursor:"pointer",color:"var(--text4)",fontSize:13}}>↩️</button>
+                                        style={{marginLeft:"auto",background:"none",border:"none",cursor:"pointer",color:"var(--text4)",fontSize:13}}><Icon n="undo-2"/></button>
                                 </div>
                             );
                         })}
@@ -3468,7 +3524,7 @@ function App({user}){
                     )}
                     {/* 電子卷證 */}
                     <div className="card">
-                        <div className="card-title">📁 開庭筆錄 & 電子卷證</div>
+                        <div className="card-title">開庭筆錄 & 電子卷證</div>
 
                         {/* 雲端卷證資料夾（Google Drive／iCloud，可並存） */}
                         {(()=>{
@@ -3486,7 +3542,7 @@ function App({user}){
                                 return(
                                     <a key={k} className="drive-btn" href={url} target="_blank" rel="noreferrer"
                                         style={{marginBottom:i===folders.length-1?16:8,display:"flex"}}>
-                                        <span className="drive-icon">{s.icon}</span>
+                                        <span className="drive-icon"><Icon n={s.icon}/></span>
                                         <div>
                                             <div style={{color:s.color,fontWeight:700,fontSize:14}}>開啟 {s.name} 卷證資料夾</div>
                                             <div style={{color:"var(--text3)",fontSize:11,marginTop:2}}>點擊開啟雲端資料夾</div>
@@ -3499,14 +3555,14 @@ function App({user}){
 
                         {/* 個別文件連結 */}
                         {(selected.docs||[]).length > 0 && <>
-                            <div style={{fontSize:11,color:"var(--text3)",fontWeight:700,letterSpacing:".06em",marginBottom:8,textTransform:"uppercase"}}>個別文件連結</div>
+                            <div style={{fontSize:11,color:"var(--text3)",fontWeight:700,marginBottom:8}}>個別文件連結</div>
                             {(selected.docs||[]).map((d,i)=>{
                                 const s=cloudOf(d.url);
                                 return(
                                 <div key={i} className="drive-doc-row">
-                                    <span style={{fontSize:16,flexShrink:0}}>{d.type==="筆錄"?"📝":d.type==="書狀"?"📄":d.type==="證物"?"🗂":"🔗"}</span>
+                                    <span style={{fontSize:16,flexShrink:0}}><Icon n={d.type==="筆錄"?"notebook-pen":d.type==="書狀"?"file-text":d.type==="證物"?"files":"link"}/></span>
                                     <a href={d.url} target="_blank" rel="noreferrer">{d.label||d.url}</a>
-                                    {s && <span title={s.name} style={{color:s.color,fontSize:11,flexShrink:0}}>{s.icon}</span>}
+                                    {s && <span title={s.name} style={{color:s.color,flexShrink:0,display:"inline-flex"}}><Icon n={s.icon} s={14}/></span>}
                                     <span style={{color:"var(--text4)",fontSize:11,flexShrink:0}}>{d.type||""}</span>
                                 </div>
                                 );
@@ -3526,7 +3582,7 @@ function App({user}){
                         {/* API Key section */}
                         <div style={{background:"var(--paper-sunken)",border:"1px solid var(--rule)",borderRadius:12,padding:"14px 16px",marginBottom:14}}>
                             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
-                                <div style={{fontSize:12,fontWeight:700,color:"var(--gold)"}}>🤖 Claude AI 法律助理</div>
+                                <div style={{fontSize:12,fontWeight:700,color:"var(--gold)"}}>Claude AI 法律助理</div>
                                 {aiApiKey&&!aiKeyEditing&&<button style={{background:"none",border:"1px solid var(--border2)",borderRadius:6,color:"var(--text3)",cursor:"pointer",padding:"3px 10px",fontSize:11,fontFamily:"inherit"}} onClick={()=>setAiKeyEditing(true)}>變更 Key</button>}
                             </div>
                             {(!aiApiKey||aiKeyEditing)?(
@@ -3553,7 +3609,7 @@ function App({user}){
                         <div style={{minHeight:200,marginBottom:12}}>
                             {getCaseMsgs(selected.id).length===0&&aiApiKey&&!aiKeyEditing&&(
                                 <div style={{textAlign:"center",padding:"40px 20px",color:"var(--text4)",fontSize:13}}>
-                                    <div style={{fontSize:32,marginBottom:8}}>🤖</div>
+                                    <div style={{marginBottom:8,color:"var(--ink-faint)"}}><Icon n="message-square" s={32}/></div>
                                     <div>可以問我關於這個案件的任何法律問題</div>
                                     <div style={{fontSize:11,marginTop:6,color:"var(--text4)"}}>例如：請分析本案的勝訴關鍵、對方可能的抗辯、建議的訴訟策略…</div>
                                 </div>
@@ -3568,7 +3624,7 @@ function App({user}){
                                         borderBottomRightRadius:msg.role==="user"?2:12,
                                         borderBottomLeftRadius:msg.role==="ai"?2:12,
                                     }}>{msg.content}</div>
-                                    <div style={{fontSize:10,color:"var(--text4)",marginTop:3}}>{msg.role==="user"?"律師":"🤖 Claude"}</div>
+                                    <div style={{fontSize:10,color:"var(--text4)",marginTop:3}}>{msg.role==="user"?"律師":"Claude"}</div>
                                 </div>
                             ))}
                             {aiLoading&&<div style={{display:"flex",alignItems:"center",gap:8,color:"var(--text3)",fontSize:13,padding:"8px 0"}}>
@@ -3599,11 +3655,11 @@ function App({user}){
             </div>
 
             <div className="bnav">
-                <button className="bnav-btn" onClick={()=>setView("list")}><span className="bnav-icon">📋</span>案件</button>
-                <button className="bnav-btn" onClick={openAdd}><span className="bnav-icon">➕</span>新增</button>
-                <button className="bnav-btn" onClick={()=>setView("tools")}><span className="bnav-icon">🔧</span>工具</button>
-                <button className="bnav-btn" onClick={()=>setView("contacts")}><span className="bnav-icon">👥</span>通訊錄</button>
-                <button className="bnav-btn" onClick={()=>setView("stats")}><span className="bnav-icon">📊</span>統計</button>
+                <button className="bnav-btn" onClick={()=>setView("list")}><span className="bnav-icon"><Icon n="briefcase" s={20}/></span>案件</button>
+                <button className="bnav-btn" onClick={openAdd}><span className="bnav-icon"><Icon n="plus" s={20}/></span>新增</button>
+                <button className="bnav-btn" onClick={()=>setView("tools")}><span className="bnav-icon"><Icon n="wrench" s={20}/></span>工具</button>
+                <button className="bnav-btn" onClick={()=>setView("contacts")}><span className="bnav-icon"><Icon n="users" s={20}/></span>通訊錄</button>
+                <button className="bnav-btn" onClick={()=>setView("stats")}><span className="bnav-icon"><Icon n="chart-column" s={20}/></span>統計</button>
             </div>
         </div>
     );
@@ -3667,7 +3723,7 @@ function App({user}){
             <div className="app">
                 <div className="header">
                     <button className="btn btn-outline btn-sm" onClick={()=>setView("list")}>← 返回</button>
-                    <div className="header-title">📊 財務統計</div>
+                    <div className="header-title">財務統計</div>
                     <div/>
                 </div>
                 <div className="content">
@@ -3686,9 +3742,9 @@ function App({user}){
                         <div style={{
                             background:"var(--seal-wash)",border:"1px solid var(--rule-strong)",
                             borderRadius:8,padding:"6px 14px",fontSize:13,color:"var(--gold)",fontWeight:700,
-                        }}>📅 {periodLabel}</div>
+                        }}>{periodLabel}</div>
                         {(statsYear!=="全部"||statsMonth!=="全部") && (
-                            <button className="btn btn-outline btn-sm" onClick={()=>{setStatsYear("全部");setStatsMonth("全部");}}>✕ 清除篩選</button>
+                            <button className="btn btn-outline btn-sm" onClick={()=>{setStatsYear("全部");setStatsMonth("全部");}}>清除篩選</button>
                         )}
                     </div>
 
@@ -3700,7 +3756,7 @@ function App({user}){
                         return(
                         <div className="card" style={{marginBottom:14}}>
                             <div className="card-title" style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:8}}>
-                                <span>🧾 應收帳款（案件＋信函）</span>
+                                <span>應收帳款（案件＋信函）</span>
                                 <a href="tax.html" style={{fontSize:11,fontWeight:400,color:"var(--text3)",textDecoration:"none"}}>於稅務系統管理 →</a>
                             </div>
                             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:12}}>
@@ -3711,8 +3767,8 @@ function App({user}){
                                     ["未收清件數",T.openCount+" 件","var(--purple)"],
                                 ].map(([l,v,c])=>(
                                     <div key={l} style={{background:"var(--bg)",borderRadius:8,padding:"10px 12px",border:"1px solid var(--border)"}}>
-                                        <div style={{fontSize:10,color:"var(--text4)",marginBottom:4,letterSpacing:".04em"}}>{l}</div>
-                                        <div style={{fontSize:14,fontWeight:800,color:c}}>{v}</div>
+                                        <div style={{fontSize:10,color:"var(--text4)",marginBottom:4}}>{l}</div>
+                                        <div style={{fontSize:14,fontWeight:700,color:c}}>{v}</div>
                                     </div>
                                 ))}
                             </div>
@@ -3723,26 +3779,26 @@ function App({user}){
                                 <div style={{background:"var(--green)",height:"100%",width:`${rate}%`,borderRadius:6,transition:"width .6s"}}/>
                             </div>
                             {open.length===0 ? (
-                                <div style={{textAlign:"center",color:"var(--text3)",fontSize:13,padding:"14px 0"}}>🎉 目前沒有未收款項</div>
+                                <div style={{textAlign:"center",color:"var(--text3)",fontSize:13,padding:"14px 0"}}>目前沒有未收款項</div>
                             ) : (<>
-                                <div style={{fontSize:11,color:"var(--text3)",fontWeight:700,letterSpacing:".06em",marginBottom:6}}>未收款項（依金額排序）</div>
+                                <div style={{fontSize:11,color:"var(--text3)",fontWeight:700,marginBottom:6}}>未收款項（依金額排序）</div>
                                 {open.slice(0,8).map(r=>(
                                     <div key={r.source+r.id} style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:10,padding:"7px 0",borderBottom:"1px solid var(--border)"}}>
                                         <div style={{minWidth:0,flex:1}}>
                                             <div style={{fontSize:13,fontWeight:700,color:"var(--text)"}}>
-                                                {r.client} <span style={{fontSize:10,fontWeight:400,color:r.source==="case"?"var(--blue)":"var(--purple)"}}>{r.source==="case"?"📁 案件":"📮 信函"}</span>
+                                                {r.client} <span style={{fontSize:10,fontWeight:400,color:r.source==="case"?"var(--blue)":"var(--purple)"}}>{r.source==="case"?"案件":"信函"}</span>
                                             </div>
                                             <div style={{fontSize:10,color:"var(--text4)",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>
                                                 {r.ref?`${r.ref} · `:""}{r.sub}{r.lastPay?` · 最近收款 ${r.lastPay}`:" · 尚無收款"}
                                             </div>
                                         </div>
                                         <div style={{textAlign:"right",flexShrink:0}}>
-                                            <div style={{fontSize:13,fontWeight:800,color:"var(--red)"}}>{r.unpaid.toLocaleString()}</div>
+                                            <div style={{fontSize:13,fontWeight:700,color:"var(--red)"}}>{r.unpaid.toLocaleString()}</div>
                                             <div style={{fontSize:10,color:"var(--text4)"}}>已收 {r.pct}%</div>
                                         </div>
                                     </div>
                                 ))}
-                                {open.length>8 && <div style={{fontSize:11,color:"var(--text4)",marginTop:6}}>另有 {open.length-8} 筆未收，完整清單請見稅務系統「🧾 應收帳款」</div>}
+                                {open.length>8 && <div style={{fontSize:11,color:"var(--text4)",marginTop:6}}>另有 {open.length-8} 筆未收，完整清單請見稅務系統「應收帳款」</div>}
                             </>)}
                             <div style={{fontSize:10,color:"var(--text4)",marginTop:8}}>
                                 跨年度累計之當下債權狀態，不受上方期間篩選影響；未收款屬未實現報酬，不計入年度所得。
@@ -3754,7 +3810,7 @@ function App({user}){
                     <div className="detail-grid">
                         {/* ── Summary ── */}
                         <div className="card">
-                            <div className="card-title">💰 {periodLabel} 律師費總覽</div>
+                            <div className="card-title">{periodLabel} 律師費總覽</div>
                             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:14}}>
                                 {[
                                     ["委任案件數",filteredCases.length+" 件","var(--gold)"],
@@ -3765,8 +3821,8 @@ function App({user}){
                                     ["收款筆數",allPayments.length+" 筆","var(--blue)"],
                                 ].map(([l,v,c])=>(
                                     <div key={l} style={{background:"var(--bg)",borderRadius:8,padding:"10px 12px",border:"1px solid var(--border)"}}>
-                                        <div style={{fontSize:10,color:"var(--text4)",marginBottom:4,letterSpacing:".04em"}}>{l}</div>
-                                        <div style={{fontSize:14,fontWeight:800,color:c}}>{v}</div>
+                                        <div style={{fontSize:10,color:"var(--text4)",marginBottom:4}}>{l}</div>
+                                        <div style={{fontSize:14,fontWeight:700,color:c}}>{v}</div>
                                     </div>
                                 ))}
                             </div>
@@ -3783,7 +3839,7 @@ function App({user}){
                         {/* ── Monthly bar chart (year view only) ── */}
                         {statsYear!=="全部" && statsMonth==="全部" && (
                             <div className="card" style={{gridColumn:"span 1"}}>
-                                <div className="card-title">📈 {statsYear}年 逐月收款</div>
+                                <div className="card-title">{statsYear}年 逐月收款</div>
                                 <div style={{display:"flex",flexDirection:"column",gap:6}}>
                                     {monthlyData.filter(d=>d.recv>0||d.caseCount>0).map(d=>(
                                         <div key={d.month} style={{display:"flex",alignItems:"center",gap:8}}>
@@ -3813,13 +3869,13 @@ function App({user}){
                         {/* ── Payment records in period ── */}
                         {allPayments.length>0 && (
                             <div className="card">
-                                <div className="card-title">💳 {periodLabel} 收款記錄（{allPayments.length}筆）</div>
+                                <div className="card-title">{periodLabel} 收款記錄（{allPayments.length}筆）</div>
                                 <div style={{maxHeight:280,overflowY:"auto"}}>
                                     {allPayments.sort((a,b)=>b.date.localeCompare(a.date)).map((p,i)=>(
                                         <div key={i} className="pay-record" style={{cursor:"pointer"}} onClick={()=>openDetail(p.caseId)}>
                                             <div style={{flex:1}}>
                                                 <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:2}}>
-                                                    <span style={{fontWeight:800,color:"var(--green)"}}>{Number(p.amount).toLocaleString()} 元</span>
+                                                    <span style={{fontWeight:700,color:"var(--green)"}}>{Number(p.amount).toLocaleString()} 元</span>
                                                     <span className={`pay-badge ${METHOD_CLASS[p.method]||"pay-method-other"}`}>{p.method}</span>
                                                 </div>
                                                 <div style={{fontSize:11,color:"var(--text3)"}}>{p.date} · {p.clientName} {p.note&&`· ${p.note}`}</div>
@@ -3832,7 +3888,7 @@ function App({user}){
 
                         {/* ── Case type distribution ── */}
                         <div className="card">
-                            <div className="card-title">📊 案件類型（委任）</div>
+                            <div className="card-title">案件類型（委任）</div>
                             {CASE_TYPES.filter(t=>byType[t]>0).map(t=>(
                                 <div key={t} className="info-row">
                                     <div><Badge label={t} color={TYPE_COLOR[t]||"#8A8377"}/></div>
@@ -3849,7 +3905,7 @@ function App({user}){
 
                         {/* ── Case status ── */}
                         <div className="card">
-                            <div className="card-title">📈 案件狀態</div>
+                            <div className="card-title">案件狀態</div>
                             {CASE_STATUS.filter(s=>byStatus[s]>0).map(s=>(
                                 <div key={s} className="info-row">
                                     <div><Badge label={s} color={STATUS_COLOR[s]||"#8A8377"}/></div>
@@ -3866,7 +3922,7 @@ function App({user}){
 
                         {/* ── Reminders (always full scope) ── */}
                         <div className="card">
-                            <div className="card-title">⚠️ 全部案件提醒</div>
+                            <div className="card-title">全部案件提醒</div>
                             {[
                                 ["未完成待辦",cases.reduce((s,c)=>s+(c.todos||[]).filter(t=>!t.done).length,0)+" 項","var(--red)"],
                                 ["本週開庭",upcoming.filter(h=>daysUntil(h.date)<=7).length+" 場","var(--yellow)"],
@@ -3882,11 +3938,11 @@ function App({user}){
                     </div>
                 </div>
                 <div className="bnav">
-                    <button className="bnav-btn" onClick={()=>setView("list")}><span className="bnav-icon">📋</span>案件</button>
-                    <button className="bnav-btn" onClick={openAdd}><span className="bnav-icon">➕</span>新增</button>
-                    <button className="bnav-btn" onClick={()=>setView("tools")}><span className="bnav-icon">🔧</span>工具</button>
-                    <button className="bnav-btn" onClick={()=>setView("contacts")}><span className="bnav-icon">👥</span>通訊錄</button>
-                    <button className="bnav-btn active"><span className="bnav-icon">📊</span>統計</button>
+                    <button className="bnav-btn" onClick={()=>setView("list")}><span className="bnav-icon"><Icon n="briefcase" s={20}/></span>案件</button>
+                    <button className="bnav-btn" onClick={openAdd}><span className="bnav-icon"><Icon n="plus" s={20}/></span>新增</button>
+                    <button className="bnav-btn" onClick={()=>setView("tools")}><span className="bnav-icon"><Icon n="wrench" s={20}/></span>工具</button>
+                    <button className="bnav-btn" onClick={()=>setView("contacts")}><span className="bnav-icon"><Icon n="users" s={20}/></span>通訊錄</button>
+                    <button className="bnav-btn active"><span className="bnav-icon"><Icon n="chart-column" s={20}/></span>統計</button>
                 </div>
             </div>
         );
@@ -3898,7 +3954,7 @@ function App({user}){
             <div className="header">
                 <div style={{display:"flex",alignItems:"center",gap:10}}>
                     <button className="btn btn-outline btn-sm" onClick={()=>setView("list")}>← 返回</button>
-                    <div className="header-title">🔧 常用工具</div>
+                    <div className="header-title">常用工具</div>
                 </div>
                 <button className="btn btn-gold" onClick={openAddTool}>＋ 新增工具</button>
             </div>
@@ -3908,7 +3964,7 @@ function App({user}){
                 <div className="tool-modal-overlay" onClick={e=>e.target===e.currentTarget&&setToolModal(false)}>
                     <div className="tool-modal">
                         <div style={{fontWeight:700,fontSize:16,color:"var(--text)",marginBottom:18}}>
-                            {editingToolId?"✏️ 編輯工具":"➕ 新增工具"}
+                            {editingToolId?"編輯工具":"新增工具"}
                         </div>
 
                         {/* Emoji picker */}
@@ -3960,7 +4016,7 @@ function App({user}){
                         <div style={{display:"flex",gap:10,justifyContent:"flex-end"}}>
                             <button className="btn btn-outline btn-sm" onClick={()=>setToolModal(false)}>取消</button>
                             {editingToolId && <button className="btn btn-danger btn-sm" onClick={()=>{deleteTool(editingToolId);setToolModal(false);}}>刪除</button>}
-                            <button className="btn btn-gold" onClick={saveTool}>💾 儲存</button>
+                            <button className="btn btn-gold" onClick={saveTool}>儲存</button>
                         </div>
                     </div>
                 </div>
@@ -3969,7 +4025,7 @@ function App({user}){
             <div className="content">
                 {tools.length===0 && (
                     <div className="empty" style={{marginBottom:20}}>
-                        <div className="ico">🔧</div>
+                        <div className="ico"><Icon n="wrench" s={32}/></div>
                         <div>尚未新增任何工具</div>
                         <div style={{fontSize:12,color:"var(--text4)",marginTop:6}}>點右上角「＋ 新增工具」開始建立您的工具箱</div>
                     </div>
@@ -3983,7 +4039,7 @@ function App({user}){
                                 <div className="tool-name">{t.name}</div>
                                 {t.desc && <div className="tool-desc">{t.desc}</div>}
                             </a>
-                            <button className="tool-del" onClick={e=>{e.preventDefault();e.stopPropagation();openEditTool(t);}}>✏️ 編輯</button>
+                            <button className="tool-del" onClick={e=>{e.preventDefault();e.stopPropagation();openEditTool(t);}}>編輯</button>
                         </div>
                     ))}
                     <div className="tool-add-card" onClick={openAddTool}>
@@ -3995,7 +4051,7 @@ function App({user}){
                 {/* Suggested tools */}
                 {tools.length===0 && (
                     <div>
-                        <div style={{fontSize:11,color:"var(--text3)",fontWeight:700,letterSpacing:".08em",textTransform:"uppercase",marginBottom:12}}>推薦常用法律工具</div>
+                        <div style={{fontSize:11,color:"var(--text3)",fontWeight:700,marginBottom:12}}>推薦常用法律工具</div>
                         <div className="tool-grid">
                             {[
                                 {emoji:"⚖",name:"司法院裁判書",url:"https://judgment.judicial.gov.tw",desc:"查詢判決書",color:"#9E2A24"},
@@ -4023,11 +4079,11 @@ function App({user}){
                 )}
             </div>
             <div className="bnav">
-                <button className="bnav-btn" onClick={()=>setView("list")}><span className="bnav-icon">📋</span>案件</button>
-                <button className="bnav-btn" onClick={openAdd}><span className="bnav-icon">➕</span>新增</button>
-                <button className="bnav-btn active"><span className="bnav-icon">🔧</span>工具</button>
-                <button className="bnav-btn" onClick={()=>setView("contacts")}><span className="bnav-icon">👥</span>通訊錄</button>
-                <button className="bnav-btn" onClick={()=>setView("stats")}><span className="bnav-icon">📊</span>統計</button>
+                <button className="bnav-btn" onClick={()=>setView("list")}><span className="bnav-icon"><Icon n="briefcase" s={20}/></span>案件</button>
+                <button className="bnav-btn" onClick={openAdd}><span className="bnav-icon"><Icon n="plus" s={20}/></span>新增</button>
+                <button className="bnav-btn active"><span className="bnav-icon"><Icon n="wrench" s={20}/></span>工具</button>
+                <button className="bnav-btn" onClick={()=>setView("contacts")}><span className="bnav-icon"><Icon n="users" s={20}/></span>通訊錄</button>
+                <button className="bnav-btn" onClick={()=>setView("stats")}><span className="bnav-icon"><Icon n="chart-column" s={20}/></span>統計</button>
             </div>
         </div>
     );
@@ -4037,13 +4093,13 @@ function App({user}){
         <div className="app">
             <div className="header">
                 <button className="btn btn-outline btn-sm" onClick={()=>setView("list")}>← 返回</button>
-                <div className="header-title">👥 當事人通訊錄</div>
+                <div className="header-title">當事人通訊錄</div>
                 <div/>
             </div>
             <div className="content">
                 {/* Search */}
                 <div className="filter-row" style={{marginBottom:16}}>
-                    <input className="search-inp" placeholder="🔍 搜尋姓名、電話…" value={search} onChange={e=>setSearch(e.target.value)}/>
+                    <input className="search-inp" placeholder="搜尋姓名、電話…" value={search} onChange={e=>setSearch(e.target.value)}/>
                 </div>
                 {(()=>{
                     // Group by each party (name + phone) across all cases（支援複數當事人）
@@ -4063,20 +4119,20 @@ function App({user}){
                             return !q || ct.name.toLowerCase().includes(q) || ct.phone.includes(q);
                         })
                         .sort((a,b)=>a.name.localeCompare(b.name,"zh-TW"));
-                    if(contacts.length===0) return <div className="empty"><div className="ico">👤</div>查無當事人</div>;
+                    if(contacts.length===0) return <div className="empty"><div className="ico"><Icon n="user" s={32}/></div>查無當事人</div>;
                     return contacts.map((ct,i)=>(
                         <div key={i} className="contact-card">
                             <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:10}}>
                                 <div>
                                     <div className="contact-name">{ct.name}</div>
                                     {ct.phone
-                                        ? <a className="contact-phone" href={`tel:${ct.phone}`}>📞 {ct.phone}</a>
+                                        ? <a className="contact-phone" href={`tel:${ct.phone}`}><Icon n="phone" s={14}/> {ct.phone}</a>
                                         : <div style={{color:"var(--text4)",fontSize:13,marginTop:4}}>未填連絡電話</div>
                                     }
                                 </div>
                                 <div style={{textAlign:"right"}}>
                                     <div style={{fontSize:11,color:"var(--text4)"}}>案件數</div>
-                                    <div style={{fontSize:22,fontWeight:800,color:"var(--gold)"}}>{ct.cases.length}</div>
+                                    <div style={{fontSize:22,fontWeight:700,color:"var(--gold)"}}>{ct.cases.length}</div>
                                 </div>
                             </div>
                             <div className="contact-cases">
@@ -4106,11 +4162,11 @@ function App({user}){
                 })()}
             </div>
             <div className="bnav">
-                <button className="bnav-btn" onClick={()=>setView("list")}><span className="bnav-icon">📋</span>案件</button>
-                <button className="bnav-btn" onClick={openAdd}><span className="bnav-icon">➕</span>新增</button>
-                <button className="bnav-btn" onClick={()=>setView("tools")}><span className="bnav-icon">🔧</span>工具</button>
-                <button className="bnav-btn active"><span className="bnav-icon">👥</span>通訊錄</button>
-                <button className="bnav-btn" onClick={()=>setView("stats")}><span className="bnav-icon">📊</span>統計</button>
+                <button className="bnav-btn" onClick={()=>setView("list")}><span className="bnav-icon"><Icon n="briefcase" s={20}/></span>案件</button>
+                <button className="bnav-btn" onClick={openAdd}><span className="bnav-icon"><Icon n="plus" s={20}/></span>新增</button>
+                <button className="bnav-btn" onClick={()=>setView("tools")}><span className="bnav-icon"><Icon n="wrench" s={20}/></span>工具</button>
+                <button className="bnav-btn active"><span className="bnav-icon"><Icon n="users" s={20}/></span>通訊錄</button>
+                <button className="bnav-btn" onClick={()=>setView("stats")}><span className="bnav-icon"><Icon n="chart-column" s={20}/></span>統計</button>
             </div>
         </div>
     );
@@ -4123,12 +4179,12 @@ function App({user}){
             <div className="header">
                 <button className="btn btn-outline btn-sm" onClick={()=>setView(isEdit?"detail":"list")}>← 取消</button>
                 <div style={{fontWeight:700,fontSize:14}}>{isEdit?"編輯案件":"新增案件"}</div>
-                <button className="btn btn-gold" onClick={saveCase}>☁️ 儲存</button>
+                <button className="btn btn-gold" onClick={saveCase}>儲存</button>
             </div>
             <div className="form-wrap">
 
                 {/* 基本識別 */}
-                <div className="section-hdr">📁 案件識別資訊</div>
+                <div className="section-hdr">案件識別資訊</div>
                 <div className="form-grid">
                     {[["firmCaseNo","事務所案件編號","text","113-刑-001"],["retainerDate","委任日期","date",""],["attorney","承辦律師","text",""],["division","股別","text","刑一股"]].map(([k,l,t,p])=>(
                         <div key={k} className="fg">
@@ -4188,12 +4244,12 @@ function App({user}){
                 {(F.courtCaseNos||[""]).map((no,i)=>(
                     <div key={i} style={{display:"flex",gap:8,marginBottom:8}}>
                         <input className="fi" style={{flex:1}} value={no} placeholder="113年度訴字第1234號" onChange={e=>updateCaseNo(i,e.target.value)}/>
-                        {(F.courtCaseNos||[]).length>1 && <button className="btn btn-danger btn-icon" onClick={()=>removeCaseNo(i)}>✕</button>}
+                        {(F.courtCaseNos||[]).length>1 && <button className="btn btn-danger btn-icon" onClick={()=>removeCaseNo(i)}><Icon n="x"/></button>}
                     </div>
                 ))}
 
                 {/* 當事人 */}
-                <div className="section-hdr">👤 當事人資訊</div>
+                <div className="section-hdr">當事人資訊</div>
                 <div className="fg" style={{marginBottom:12}}>
                     <label className="fl" style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                         <span>當事人（姓名 · 連絡電話，可多位）</span>
@@ -4203,7 +4259,7 @@ function App({user}){
                         <div key={i} style={{display:"flex",gap:8,marginBottom:8}}>
                             <input className="fi" style={{flex:2}} placeholder="當事人姓名" value={p.name||""} onChange={e=>updateClientParty(i,"name",e.target.value)}/>
                             <input className="fi" style={{flex:2}} type="tel" placeholder="0912-345-678" value={p.phone||""} onChange={e=>updateClientParty(i,"phone",e.target.value)}/>
-                            {(F.clientParties||[]).length>1 && <button className="btn btn-danger btn-icon" type="button" onClick={()=>removeClientParty(i)}>✕</button>}
+                            {(F.clientParties||[]).length>1 && <button className="btn btn-danger btn-icon" type="button" onClick={()=>removeClientParty(i)}><Icon n="x"/></button>}
                         </div>
                     ))}
                 </div>
@@ -4215,7 +4271,7 @@ function App({user}){
                     {(F.opposingParties||[""]).map((o,i)=>(
                         <div key={i} style={{display:"flex",gap:8,marginBottom:8}}>
                             <input className="fi" style={{flex:1}} placeholder="對造當事人姓名" value={o||""} onChange={e=>updateOpposing(i,e.target.value)}/>
-                            {(F.opposingParties||[]).length>1 && <button className="btn btn-danger btn-icon" type="button" onClick={()=>removeOpposing(i)}>✕</button>}
+                            {(F.opposingParties||[]).length>1 && <button className="btn btn-danger btn-icon" type="button" onClick={()=>removeOpposing(i)}><Icon n="x"/></button>}
                         </div>
                     ))}
                 </div>
@@ -4228,7 +4284,7 @@ function App({user}){
                         <div key={i} style={{border:"1px solid var(--border)",borderRadius:3,padding:10,marginBottom:8,display:"flex",flexDirection:"column",gap:6}}>
                             <div style={{display:"flex",gap:8}}>
                                 <input className="fi" style={{flex:1}} placeholder="律師姓名" value={L.name||""} onChange={e=>updateOppCounsel(i,"name",e.target.value)}/>
-                                <button className="btn btn-danger btn-icon" type="button" onClick={()=>removeOppCounsel(i)}>✕</button>
+                                <button className="btn btn-danger btn-icon" type="button" onClick={()=>removeOppCounsel(i)}><Icon n="x"/></button>
                             </div>
                             <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
                                 <input className="fi" style={{flex:"1 1 140px"}} type="tel" placeholder="行動電話" value={L.mobile||""} onChange={e=>updateOppCounsel(i,"mobile",e.target.value)}/>
@@ -4241,7 +4297,7 @@ function App({user}){
                 </div>
 
                 {/* 費用 */}
-                <div className="section-hdr">💰 費用管理</div>
+                <div className="section-hdr">費用管理</div>
                 <div className="form-grid" style={{marginBottom:16}}>
                     <div className="fg">
                         <label className="fl">本件律師費（元）</label>
@@ -4265,7 +4321,7 @@ function App({user}){
                         </div>
                         <div className="fee-summary-row">
                             <span style={{fontSize:12,color:"var(--text3)"}}>自動計算未收款</span>
-                            <span style={{fontWeight:800,color:Math.max(0,Number(F.totalFee)-(F.payments||[]).reduce((s,p)=>s+Number(p.amount||0),0))>0?"var(--red)":"var(--green)"}}>
+                            <span style={{fontWeight:700,color:Math.max(0,Number(F.totalFee)-(F.payments||[]).reduce((s,p)=>s+Number(p.amount||0),0))>0?"var(--red)":"var(--green)"}}>
                                 {Math.max(0,Number(F.totalFee)-(F.payments||[]).reduce((s,p)=>s+Number(p.amount||0),0)).toLocaleString()} 元
                             </span>
                         </div>
@@ -4279,17 +4335,17 @@ function App({user}){
                     </div>
                 )}
                 {/* Payment records */}
-                <div style={{fontSize:10,color:"var(--text3)",fontWeight:700,letterSpacing:".08em",textTransform:"uppercase",marginBottom:8}}>收款記錄</div>
+                <div style={{fontSize:10,color:"var(--text3)",fontWeight:700,marginBottom:8}}>收款記錄</div>
                 {(F.payments||[]).map((p,i)=>(
                     <div key={i} className="item-row">
                         <div style={{flex:1}}>
                             <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:2}}>
-                                <span style={{fontWeight:800,color:"var(--green)"}}>{Number(p.amount).toLocaleString()} 元</span>
+                                <span style={{fontWeight:700,color:"var(--green)"}}>{Number(p.amount).toLocaleString()} 元</span>
                                 <span className={`pay-badge ${METHOD_CLASS[p.method]||"pay-method-other"}`}>{p.method}</span>
                             </div>
                             <div style={{fontSize:11,color:"var(--text3)"}}>{p.date}{p.note&&` · ${p.note}`}</div>
                         </div>
-                        <button className="btn btn-danger btn-icon" onClick={()=>sf("payments",(F.payments||[]).filter((_,idx)=>idx!==i))}>✕</button>
+                        <button className="btn btn-danger btn-icon" onClick={()=>sf("payments",(F.payments||[]).filter((_,idx)=>idx!==i))}><Icon n="x"/></button>
                     </div>
                 ))}
                 {/* Add payment */}
@@ -4320,14 +4376,14 @@ function App({user}){
                 </div>
 
                 {/* 開庭 */}
-                <div className="section-hdr">🏛 開庭日期</div>
+                <div className="section-hdr">開庭日期</div>
                 {(F.hearings||[]).map((h,i)=>(
                     <div key={i} className="item-row">
                         <div style={{flex:1}}>
                             <div style={{color:"var(--gold)",fontWeight:700,fontSize:13}}>{h.date} {h.time}</div>
                             <div style={{color:"var(--text2)",fontSize:12}}>{h.agency} {h.courtroom} {h.note&&`· ${h.note}`}</div>
                         </div>
-                        <button className="btn btn-danger btn-icon" onClick={()=>removeHearing(i)}>✕</button>
+                        <button className="btn btn-danger btn-icon" onClick={()=>removeHearing(i)}><Icon n="x"/></button>
                     </div>
                 ))}
                 <div className="add-row">
@@ -4340,14 +4396,14 @@ function App({user}){
                 </div>
 
                 {/* 待辦 */}
-                <div className="section-hdr">✅ 待辦事項</div>
+                <div className="section-hdr">待辦事項</div>
                 {(F.todos||[]).map((t,i)=>(
                     <div key={i} className="item-row">
                         <div style={{flex:1}}>
                             <div style={{color:"var(--text)",fontSize:13}}>{t.text}</div>
                             {t.due && <div style={{color:"var(--text3)",fontSize:11}}>期限：{t.due}</div>}
                         </div>
-                        <button className="btn btn-danger btn-icon" onClick={()=>removeTodo(i)}>✕</button>
+                        <button className="btn btn-danger btn-icon" onClick={()=>removeTodo(i)}><Icon n="x"/></button>
                     </div>
                 ))}
                 <div className="add-row">
@@ -4357,7 +4413,7 @@ function App({user}){
                 </div>
 
                 {/* 書狀 */}
-                <div className="section-hdr">📄 書狀（遞狀記錄）</div>
+                <div className="section-hdr">書狀（遞狀記錄）</div>
                 {(F.filings||[]).slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map((f)=>{
                     const idx=(F.filings||[]).indexOf(f);
                     return(
@@ -4366,7 +4422,7 @@ function App({user}){
                             <div style={{color:"var(--text)",fontSize:13,fontWeight:700}}>{f.type} <span style={{color:"var(--navy)",fontWeight:400,fontSize:12}}>· {f.date}</span></div>
                             {f.summary && <div style={{color:"var(--text3)",fontSize:12,marginTop:2}}>{f.summary}</div>}
                         </div>
-                        <button className="btn btn-danger btn-icon" onClick={()=>removeFiling(idx)}>✕</button>
+                        <button className="btn btn-danger btn-icon" onClick={()=>removeFiling(idx)}><Icon n="x"/></button>
                     </div>
                     );
                 })}
@@ -4389,51 +4445,51 @@ function App({user}){
                 </div>
 
                 {/* 電子卷證 */}
-                <div className="section-hdr">📁 開庭筆錄 & 電子卷證</div>
+                <div className="section-hdr">開庭筆錄 & 電子卷證</div>
                 <div className="fg" style={{marginBottom:12}}>
-                    <label className="fl">📂 Google Drive 卷證資料夾連結</label>
+                    <label className="fl">Google Drive 卷證資料夾連結</label>
                     <div style={{display:"flex",gap:8,alignItems:"center"}}>
                         <input className="fi" type="url" style={{flex:1}} value={F.driveFolderUrl||""} onChange={e=>sf("driveFolderUrl",e.target.value)} placeholder="貼上 Google Drive 資料夾的分享連結…"/>
                         {F.driveFolderUrl && <a href={F.driveFolderUrl} target="_blank" rel="noreferrer" className="btn btn-outline btn-sm" style={{flexShrink:0,textDecoration:"none"}}>開啟 →</a>}
                     </div>
                     <div style={{color:"var(--text4)",fontSize:11,marginTop:5}}>
-                        💡 在 Google Drive 資料夾按右鍵 →「共用」→「複製連結」貼上即可
+                        在 Google Drive 資料夾按右鍵 →「共用」→「複製連結」貼上即可
                     </div>
                 </div>
                 <div className="fg" style={{marginBottom:16}}>
-                    <label className="fl">☁️ iCloud 雲碟卷證資料夾連結</label>
+                    <label className="fl">iCloud 雲碟卷證資料夾連結</label>
                     <div style={{display:"flex",gap:8,alignItems:"center"}}>
                         <input className="fi" type="url" style={{flex:1}} value={F.icloudFolderUrl||""} onChange={e=>sf("icloudFolderUrl",e.target.value)} placeholder="貼上 iCloud 雲碟資料夾的分享連結…"/>
                         {F.icloudFolderUrl && <a href={F.icloudFolderUrl} target="_blank" rel="noreferrer" className="btn btn-outline btn-sm" style={{flexShrink:0,textDecoration:"none"}}>開啟 →</a>}
                     </div>
                     <div style={{color:"var(--text4)",fontSize:11,marginTop:5}}>
-                        💡 iPhone／iPad：在「檔案」App 長按資料夾 →「共享」→「複製連結」；
+                        iPhone／iPad：在「檔案」App 長按資料夾 →「共享」→「複製連結」；
                         Mac：於 Finder 按住 Control 點選 →「共享」→「複製連結」。
                         連結須設為「知道連結的任何人」才能在其他裝置開啟。
                     </div>
                     {F.icloudFolderUrl && !cloudOf(F.icloudFolderUrl) && (
                         <div style={{color:"var(--warning)",fontSize:11,marginTop:4}}>
-                            ⚠️ 這似乎不是 iCloud 連結，仍可儲存，但請確認是否貼錯欄位。
+                            這似乎不是 iCloud 連結，仍可儲存，但請確認是否貼錯欄位。
                         </div>
                     )}
                     {(()=>{ const s=cloudOf(F.icloudFolderUrl); return s&&s.key!=="icloud" ? (
                         <div style={{color:"var(--warning)",fontSize:11,marginTop:4}}>
-                            ⚠️ 這是 {s.name} 的連結，仍可儲存並正常開啟。
+                            這是 {s.name} 的連結，仍可儲存並正常開啟。
                         </div>
                     ) : null; })()}
                 </div>
 
                 {/* 個別文件連結 */}
-                <div style={{marginBottom:8,fontSize:11,color:"var(--text3)",fontWeight:700,letterSpacing:".06em",textTransform:"uppercase"}}>個別文件連結（筆錄、書狀、證物…）</div>
+                <div style={{marginBottom:8,fontSize:11,color:"var(--text3)",fontWeight:700}}>個別文件連結（筆錄、書狀、證物…）</div>
                 {(F.docs||[]).map((d,i)=>(
                     <div key={i} className="item-row">
-                        <span style={{fontSize:15,flexShrink:0}}>{d.type==="筆錄"?"📝":d.type==="書狀"?"📄":d.type==="證物"?"🗂":"🔗"}</span>
+                        <span style={{fontSize:15,flexShrink:0}}><Icon n={d.type==="筆錄"?"notebook-pen":d.type==="書狀"?"file-text":d.type==="證物"?"files":"link"}/></span>
                         <div style={{flex:1,minWidth:0}}>
                             <div style={{color:"var(--text)",fontSize:13}}>{d.label||"（未命名）"}</div>
                             <div style={{color:"var(--text3)",fontSize:11,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{(()=>{const s=cloudOf(d.url);return s?`${s.icon} ${s.name} · `:"";})()}{d.url}</div>
                         </div>
                         <span style={{color:"var(--text4)",fontSize:11,flexShrink:0}}>{d.type}</span>
-                        <button className="btn btn-danger btn-icon" onClick={()=>removeDoc(i)}>✕</button>
+                        <button className="btn btn-danger btn-icon" onClick={()=>removeDoc(i)}><Icon n="x"/></button>
                     </div>
                 ))}
                 <div className="add-row" style={{alignItems:"flex-end"}}>
@@ -4455,7 +4511,7 @@ function App({user}){
                 </div>
 
                 {/* 判決連結 & 備註 */}
-                <div className="section-hdr" style={{marginTop:24}}>📝 其他資訊</div>
+                <div className="section-hdr" style={{marginTop:24}}>其他資訊</div>
                 <div className="form-grid" style={{marginBottom:16}}>
                     {[["verdictDate","宣判日期","date",""],["verdictTime","宣判時間","time",""],["judgmentReceivedDate","收受判決/裁定日","date",""],["appealDeadline","上訴/抗告末日","date",""]].map(([k,l,t,p])=>(
                         <div key={k} className="fg">
@@ -4466,7 +4522,7 @@ function App({user}){
                 </div>
 
                 {/* 行政救濟：訴願 / 行政訴訟 */}
-                <div className="section-hdr" style={{marginTop:8}}>🏛 行政救濟</div>
+                <div className="section-hdr" style={{marginTop:8}}>行政救濟</div>
                 <div className="form-grid" style={{marginBottom:8}}>
                     <div className="fg">
                         <label className="fl">收受告誡處分書日</label>
@@ -4495,7 +4551,7 @@ function App({user}){
 
                 <div className="fg" style={{marginBottom:12}}>
                     <label className="fl" style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}>
-                        <span>⚖ 判決主文</span>
+                        <span>判決主文</span>
                         <span style={{fontWeight:400,fontSize:11,color:"var(--text4)"}}>可自主文公告或判決書直接貼上</span>
                     </label>
                     <textarea className="fi" style={{minHeight:120,lineHeight:1.9,fontFamily:"var(--font-song)"}}
@@ -4510,7 +4566,7 @@ function App({user}){
                     {getJudgements().map((url,i)=>(
                         <div key={i} style={{display:"flex",gap:8,marginBottom:8}}>
                             <input className="fi" style={{flex:1}} type="url" value={url} placeholder="https://..." onChange={e=>updateJudgement(i,e.target.value)}/>
-                            {getJudgements().length>1 && <button className="btn btn-danger btn-icon" onClick={()=>removeJudgement(i)}>✕</button>}
+                            {getJudgements().length>1 && <button className="btn btn-danger btn-icon" onClick={()=>removeJudgement(i)}><Icon n="x"/></button>}
                         </div>
                     ))}
                 </div>
@@ -4545,11 +4601,11 @@ function App({user}){
             </div>
 
             <div className="bnav">
-                <button className="bnav-btn" onClick={()=>setView("list")}><span className="bnav-icon">📋</span>案件</button>
-                <button className="bnav-btn active"><span className="bnav-icon">➕</span>新增</button>
-                <button className="bnav-btn" onClick={()=>setView("tools")}><span className="bnav-icon">🔧</span>工具</button>
-                <button className="bnav-btn" onClick={()=>setView("contacts")}><span className="bnav-icon">👥</span>通訊錄</button>
-                <button className="bnav-btn" onClick={()=>setView("stats")}><span className="bnav-icon">📊</span>統計</button>
+                <button className="bnav-btn" onClick={()=>setView("list")}><span className="bnav-icon"><Icon n="briefcase" s={20}/></span>案件</button>
+                <button className="bnav-btn active"><span className="bnav-icon"><Icon n="plus" s={20}/></span>新增</button>
+                <button className="bnav-btn" onClick={()=>setView("tools")}><span className="bnav-icon"><Icon n="wrench" s={20}/></span>工具</button>
+                <button className="bnav-btn" onClick={()=>setView("contacts")}><span className="bnav-icon"><Icon n="users" s={20}/></span>通訊錄</button>
+                <button className="bnav-btn" onClick={()=>setView("stats")}><span className="bnav-icon"><Icon n="chart-column" s={20}/></span>統計</button>
             </div>
         </div>
     );

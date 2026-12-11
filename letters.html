@@ -155,15 +155,18 @@ a{color:var(--navy);}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getFirestore, collection, onSnapshot, doc, setDoc, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, terminate, clearIndexedDbPersistence, collection, onSnapshot, doc, setDoc, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 const cfg={apiKey:"AIzaSyB2sIWbUmp2TvnDGulat2BQGb7HMYBvfA0",authDomain:"legalcasemanageer.firebaseapp.com",projectId:"legalcasemanageer",storageBucket:"legalcasemanageer.firebasestorage.app",messagingSenderId:"559838504556",appId:"1:559838504556:web:ba10c071a12650bbd85a49"};
 const app=initializeApp(cfg);
-const db=getFirestore(app);
+let db;
+try{ db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})}); }
+catch(e){ console.warn("Firestore 離線快取啟用失敗，改用預設模式：",e); db=getFirestore(app); }
 const auth=getAuth(app);
 window.db=db; window.auth=auth;
 window.fb={collection,onSnapshot,doc,setDoc,deleteDoc,updateDoc};
 window.fbAuth={signInWithEmailAndPassword,signOut,onAuthStateChanged};
+window.fbClearLocal=async()=>{ try{await terminate(db);await clearIndexedDbPersistence(db);}catch(e){console.warn("清除本機快取失敗：",e);} try{["letters_cache"].forEach(k=>localStorage.removeItem(k));}catch(_){} };
 window.firebaseReady=true;
 </script>
 
@@ -315,6 +318,7 @@ function App(){
             // Load from cache immediately
             try{const c=localStorage.getItem("letters_cache");if(c){setLetters(JSON.parse(c));setLoading(false);}}catch(_){}
             onSnapshot(collection(window.db,"letters"),snap=>{
+                if(snap.metadata.fromCache&&snap.empty)return; // 空白本機快照：保留快取
                 const all=snap.docs.map(d=>({...d.data(),id:d.id}));
                 // 軟刪除：已刪除者不進主流程，另存回收桶
                 const data=all.filter(l=>!l.deleted);
@@ -322,6 +326,7 @@ function App(){
                 try{localStorage.setItem("letters_cache",JSON.stringify(data));}catch(_){}
             },()=>setLoading(false));
             onSnapshot(collection(window.db,"letterTemplates"),snap=>{
+                if(snap.metadata.fromCache&&snap.empty)return;
                 setTemplates(snap.docs.map(d=>({...d.data(),id:d.id})));
             });
         },200);
@@ -443,7 +448,7 @@ function App(){
                 <div style={{display:"flex",gap:8,alignItems:"center"}}>
                     {trashed.length>0 && <button className="btn btn-outline btn-sm" onClick={()=>setTrashModal(true)} title="檢視已刪除記錄，可還原">🗑 已刪除 {trashed.length}</button>}
                     <button className="btn btn-gold" onClick={openAdd}>＋ 新增</button>
-                    <button className="btn btn-outline btn-sm" onClick={()=>{if(confirm("確認登出？"))window.fbAuth.signOut(window.auth);}}>🚪</button>
+                    <button className="btn btn-outline btn-sm" onClick={async()=>{if(!confirm("確認登出？登出後會清除這台裝置上的快取。"))return;await window.fbAuth.signOut(window.auth);if(window.fbClearLocal)await window.fbClearLocal();location.reload();}}>🚪</button>
                 </div>
             </div>
 

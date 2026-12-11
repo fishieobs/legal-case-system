@@ -586,14 +586,18 @@ input:checked+.tog-slider:before{transform:translateX(16px);background:var(--pap
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import{getFirestore,doc,onSnapshot,setDoc,collection,deleteDoc}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import{getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,terminate,clearIndexedDbPersistence,doc,onSnapshot,setDoc,collection,deleteDoc}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 const cfg={apiKey:"AIzaSyB2sIWbUmp2TvnDGulat2BQGb7HMYBvfA0",authDomain:"legalcasemanageer.firebaseapp.com",projectId:"legalcasemanageer",storageBucket:"legalcasemanageer.firebasestorage.app",messagingSenderId:"559838504556",appId:"1:559838504556:web:ba10c071a12650bbd85a49"};
 const app=initializeApp(cfg);
-window.db=getFirestore(app);
+let db;
+try{ db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})}); }
+catch(e){ console.warn("Firestore 離線快取啟用失敗，改用預設模式：",e); db=getFirestore(app); }
+window.db=db;
 window.auth=getAuth(app);
 window.fbMethods={doc,onSnapshot,setDoc,collection,deleteDoc};
 window.fbAuth={signInWithEmailAndPassword,signOut,onAuthStateChanged};
+window.fbClearLocal=async()=>{ try{await terminate(db);await clearIndexedDbPersistence(db);}catch(e){console.warn("清除本機快取失敗：",e);} try{["feesData_cache"].forEach(k=>localStorage.removeItem(k));}catch(_){} };
 window.firebaseReady=true;
 </script>
 <script>
@@ -1211,6 +1215,8 @@ function initAppData(){
     if(c) applyCloudData(JSON.parse(c));
   }catch(e){}
   window.fbMethods.onSnapshot(window.fbMethods.doc(window.db,"feesData","main"), snap=>{
+    // 空白本機快照（尚未連上雲端）：不可當成「雲端沒資料」而觸發舊資料遷移
+    if(snap.metadata.fromCache && !snap.exists()) return;
     if(snap.exists()){
       applyCloudData(snap.data());
     }else if(!cloudBootstrapped){
@@ -1220,11 +1226,13 @@ function initAppData(){
   });
   // 已存請款單（即時同步）
   window.fbMethods.onSnapshot(window.fbMethods.collection(window.db,"invoices"), snap=>{
+    if(snap.metadata.fromCache && snap.empty) return;
     savedInvoices = snap.docs.map(d=>({...d.data(),id:d.id}));
     renderSavedInvoices();
   }, e=>console.warn("invoices listen failed:",e));
   // 已存報價單（即時同步）
   window.fbMethods.onSnapshot(window.fbMethods.collection(window.db,"quotes"), snap=>{
+    if(snap.metadata.fromCache && snap.empty) return;
     savedQuotes = snap.docs.map(d=>({...d.data(),id:d.id}));
     renderSavedQuotes();
   }, e=>console.warn("quotes listen failed:",e));
@@ -1267,7 +1275,10 @@ document.getElementById("lbtn")?.addEventListener("click",doLogin);
 document.getElementById("lpw")?.addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin(); });
 document.getElementById("spw")?.addEventListener("click",()=>{ const i=document.getElementById("lpw"); i.type = i.type==="password" ? "text" : "password"; });
 document.getElementById("btn-logout")?.addEventListener("click",async()=>{
-  if(confirm("確認登出？")) await window.fbAuth.signOut(window.auth);
+  if(!confirm("確認登出？登出後會清除這台裝置上的快取。")) return;
+  await window.fbAuth.signOut(window.auth);
+  if(window.fbClearLocal) await window.fbClearLocal();
+  location.reload();
 });
 
 waitForFirebase(()=>{

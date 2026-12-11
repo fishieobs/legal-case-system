@@ -152,11 +152,15 @@ a{color:var(--blue);}
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import{getFirestore,collection,onSnapshot,doc,setDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import{getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,terminate,clearIndexedDbPersistence,collection,onSnapshot,doc,setDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 const cfg={apiKey:"AIzaSyB2sIWbUmp2TvnDGulat2BQGb7HMYBvfA0",authDomain:"legalcasemanageer.firebaseapp.com",projectId:"legalcasemanageer",storageBucket:"legalcasemanageer.firebasestorage.app",messagingSenderId:"559838504556",appId:"1:559838504556:web:ba10c071a12650bbd85a49"};
 const app=initializeApp(cfg);
-const db=getFirestore(app);
+let db;
+try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});}
+catch(e){console.warn("Firestore 離線快取啟用失敗，改用預設模式：",e);db=getFirestore(app);}
+const clearLocal=async()=>{try{await terminate(db);await clearIndexedDbPersistence(db);}catch(e){console.warn("清除本機快取失敗：",e);}
+  try{["tax_income_cache","tax_expense_cache","tax_cases_cache","tax_letters_cache"].forEach(k=>localStorage.removeItem(k));}catch(_){}};
 const auth=getAuth(app);
 
 // ══════════════════════════════════════════
@@ -223,12 +227,14 @@ onAuthStateChanged(auth,u=>{
     try{const c=localStorage.getItem("tax_expense_cache");if(c)S.expenses=JSON.parse(c);}catch(_){}
     S.loading=false;render();
     onSnapshot(collection(db,"taxIncomes"),snap=>{
-      S.incomes=snap.docs.map(d=>({...d.data(),id:d.id}));
+      if(snap.metadata.fromCache&&snap.empty)return; // 空白本機快照：保留快取
+            S.incomes=snap.docs.map(d=>({...d.data(),id:d.id}));
       try{localStorage.setItem("tax_income_cache",JSON.stringify(S.incomes));}catch(_){}
       render();
     });
     onSnapshot(collection(db,"taxExpenses"),snap=>{
-      S.expenses=snap.docs.map(d=>({...d.data(),id:d.id}));
+      if(snap.metadata.fromCache&&snap.empty)return; // 空白本機快照：保留快取
+            S.expenses=snap.docs.map(d=>({...d.data(),id:d.id}));
       try{localStorage.setItem("tax_expense_cache",JSON.stringify(S.expenses));}catch(_){}
       render();
     });
@@ -237,12 +243,14 @@ onAuthStateChanged(auth,u=>{
     // 讀取信函管理系統的收款（含律師函、書狀代撰）
     try{const c=localStorage.getItem("tax_letters_cache");if(c)S.letters=JSON.parse(c);}catch(_){}
     onSnapshot(collection(db,"letters"),snap=>{
-      S.letters=snap.docs.map(d=>({...d.data(),id:d.id})).filter(l=>!l.deleted);
+      if(snap.metadata.fromCache&&snap.empty)return; // 空白本機快照：保留快取
+            S.letters=snap.docs.map(d=>({...d.data(),id:d.id})).filter(l=>!l.deleted);
       try{localStorage.setItem("tax_letters_cache",JSON.stringify(S.letters));}catch(_){}
       render();
     },err=>{console.warn("letters 同步失敗：",err.code||err.message);});
     onSnapshot(collection(db,"cases"),snap=>{
-      // 排除已軟刪除（移至回收桶）的案件，避免其收款仍計入稅務統計
+      if(snap.metadata.fromCache&&snap.empty)return; // 空白本機快照：保留快取
+            // 排除已軟刪除（移至回收桶）的案件，避免其收款仍計入稅務統計
       S.cases=snap.docs.map(d=>({...d.data(),id:d.id})).filter(c=>!c.deleted);
       try{localStorage.setItem("tax_cases_cache",JSON.stringify(S.cases));}catch(_){}
       render();
@@ -970,7 +978,7 @@ function renderDelDialog(){return`<div class="overlay"><div class="dialog">
 // ══════════════════════════════════════════
 function bindApp(){
   document.getElementById("btn-theme")?.addEventListener("click",()=>{S.themeMode=S.themeMode==="dark"?"light":S.themeMode==="light"?"auto":"dark";localStorage.setItem("taxTheme",S.themeMode);applyTheme(S.themeMode);render();});
-  document.getElementById("btn-logout")?.addEventListener("click",async()=>{if(confirm("確認登出？"))await signOut(auth);});
+  document.getElementById("btn-logout")?.addEventListener("click",async()=>{if(!confirm("確認登出？登出後會清除這台裝置上的快取。"))return;await signOut(auth);await clearLocal();location.reload();});
   document.getElementById("sel-year")?.addEventListener("change",e=>{S.year=parseInt(e.target.value);render();});
   document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{S.tab=b.dataset.tab;render();}));
   document.querySelectorAll("[data-recvfilter]").forEach(b=>b.addEventListener("click",()=>{S.recvFilter=b.dataset.recvfilter;render();}));

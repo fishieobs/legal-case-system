@@ -1,4 +1,4 @@
-const CACHE = "case-mgr-v33";
+const CACHE = "case-mgr-v34";
 
 const PRECACHE = [
   "./",

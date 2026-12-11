@@ -357,7 +357,7 @@ a{color:var(--seal);}
 <!-- Firebase -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, onSnapshot, doc, setDoc, deleteDoc, updateDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, terminate, clearIndexedDbPersistence, collection, onSnapshot, doc, setDoc, deleteDoc, updateDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     const firebaseConfig = {
         apiKey: "AIzaSyB2sIWbUmp2TvnDGulat2BQGb7HMYBvfA0",
@@ -368,11 +368,31 @@ a{color:var(--seal);}
         appId: "1:559838504556:web:ba10c071a12650bbd85a49"
     };
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    // 離線快取：案件資料存於本機 IndexedDB，手機網路不穩或剛從背景喚醒時，
+    // 仍能先顯示上次的完整資料，而非 Firestore 的「空白本機快照」。
+    // 無痕模式等不支援 IndexedDB 時，SDK 會自動退回記憶體模式；若初始化本身失敗則退回預設。
+    let db;
+    try{
+        db = initializeFirestore(app, {
+            localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+        });
+    }catch(e){
+        console.warn("Firestore 離線快取啟用失敗，改用預設模式：", e);
+        db = getFirestore(app);
+    }
     const auth = getAuth(app);
     window.db = db;
     window.auth = auth;
     window.fbMethods = { collection, onSnapshot, doc, setDoc, deleteDoc, updateDoc, getDoc };
+    // 登出時清除本機案件快取（避免手機遺失或借用時，他人讀到當事人資料）
+    window.fbClearLocal = async () => {
+        try{ await terminate(db); await clearIndexedDbPersistence(db); }
+        catch(e){ console.warn("清除本機 Firestore 快取失敗：", e); }
+        try{
+            ["cases_cache","letterDrafts_cache","letterSent_cache","letterFees_cache","calTodos","calFilings","widgetHearings"]
+                .forEach(k=>localStorage.removeItem(k));
+        }catch(_){}
+    };
     window.fbAuth = { signInWithEmailAndPassword, signOut, onAuthStateChanged };
     window.firebaseReady = true;
 </script>
@@ -809,6 +829,8 @@ function App({user}){
             }, e=>console.warn("calFilings listen failed:",e));
             // Load 信函系統「書狀代撰」草稿（type==="draft"），供月曆顯示 & 統整費用/統計
             onSnapshot(collection(window.db,"letters"), snap=>{
+                // 尚未連上雲端時 Firestore 會先給「空白本機快照」：略過，保留 localStorage 快取
+                if(snap.metadata.fromCache && snap.empty) return;
                 const all=snap.docs.map(d=>({...d.data(),id:d.id}));
                 const drafts=all.filter(l=>l.type==="draft");
                 setLetterDrafts(drafts);
@@ -836,9 +858,24 @@ function App({user}){
                     try{ localStorage.setItem("widgetHearings",JSON.stringify(items)); }catch(_){}
                 }
             }, e=>console.warn("widgetHearings listen failed:",e));
-            onSnapshot(
+            subscribeCases();
+        },200);
+
+        // 案件監聽：出錯（手機斷線、背景被系統中斷等）時自動重新連線，不再永久失效
+        let unsubCases = null, retryTimer = null, retryDelay = 3000, disposed = false;
+        function subscribeCases(){
+            if(disposed) return;
+            retryTimer = null;
+            const {collection,onSnapshot} = window.fbMethods;
+            if(unsubCases){ try{ unsubCases(); }catch(_){} }
+            unsubCases = onSnapshot(
                 collection(window.db,"cases"),
                 snap=>{
+                    // 關鍵修正：手機網路不穩或剛喚醒時，Firestore 會先回傳「空白的本機快照」
+                    // （metadata.fromCache 且 0 筆）。過去會照單全收 → 顯示 0 件、月曆無庭期，
+                    // 並把 cases_cache 覆蓋成空陣列。現在略過，繼續顯示快取並等待雲端資料。
+                    if(snap.metadata.fromCache && snap.empty) return;
+                    retryDelay = 3000;
                     const all = snap.docs.map(d=>({...d.data(),id:d.id}));
                     // 軟刪除：已刪除案件不進入主流程（列表/月曆/統計自動排除），另存回收桶
                     const data = all.filter(c=>!c.deleted);
@@ -852,18 +889,34 @@ function App({user}){
                     setLoading(false);
                     if(err.code==="permission-denied"){
                         toast("❌ 權限不足：請至 Firebase Console 修改 Firestore 安全規則");
-                    } else {
-                        toast("⚠️ 雲端連線失敗，顯示本機快取");
+                        return;
                     }
+                    toast("⚠️ 雲端連線中斷，先顯示本機資料，稍後自動重試");
+                    clearTimeout(retryTimer);
+                    retryTimer = setTimeout(subscribeCases, retryDelay);
+                    retryDelay = Math.min(retryDelay*2, 60000);
                 }
             );
-        },200);
+        }
+
+        // App 從背景回到前景時，若先前連線已中斷，立即重新連線
+        const onVisible = ()=>{
+            if(document.visibilityState==="visible" && retryTimer){
+                clearTimeout(retryTimer); retryTimer=null; subscribeCases();
+            }
+        };
+        document.addEventListener("visibilitychange", onVisible);
 
         const timeout = setTimeout(()=>{
-            setLoading(f=>{ if(f) toast("⚠️ 連線逾時，請確認 Firestore 規則"); return false; });
+            setLoading(f=>{ if(f) toast("⚠️ 雲端連線較慢，資料載入後會自動顯示"); return false; });
         },6000);
 
-        return ()=>{ clearInterval(wait); clearTimeout(timeout); };
+        return ()=>{
+            disposed = true;
+            clearInterval(wait); clearTimeout(timeout); clearTimeout(retryTimer);
+            document.removeEventListener("visibilitychange", onVisible);
+            if(unsubCases){ try{ unsubCases(); }catch(_){} }
+        };
     },[]);
 
     const selected = cases.find(c=>c.id===selectedId);
@@ -1827,7 +1880,12 @@ function App({user}){
                     {trashedCases.length>0 && <button className="btn btn-outline btn-sm" onClick={()=>setTrashModal(true)} title="檢視已刪除案件，可還原">🗑 已刪除 {trashedCases.length}</button>}
                     <button className="btn btn-gold" onClick={openAdd}>＋ 新增</button>
                     <button className="btn btn-outline btn-sm" title="登出"
-                        onClick={()=>{ if(confirm("確認登出？")) window.fbAuth.signOut(window.auth); }}>
+                        onClick={async()=>{
+                            if(!confirm("確認登出？登出後會清除這台裝置上的案件快取。")) return;
+                            await window.fbAuth.signOut(window.auth);
+                            if(window.fbClearLocal) await window.fbClearLocal();
+                            location.reload();
+                        }}>
                         🚪
                     </button>
                 </div>

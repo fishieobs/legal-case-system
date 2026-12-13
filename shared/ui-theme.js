@@ -9,8 +9,8 @@
   var THEME_KEY = "uiTheme";
 
   function readUiTheme() {
-    try { var t = localStorage.getItem(THEME_KEY); return THEMES.some(function (x) { return x.id === t; }) ? t : "paper"; }
-    catch (e) { return "paper"; }
+    try { var t = localStorage.getItem(THEME_KEY); return THEMES.some(function (x) { return x.id === t; }) ? t : "judicial"; }
+    catch (e) { return "judicial"; }
   }
   var THEME_COLOR = { paper: "#FAF7F0", ink: "#0E1727", night: "#0F0F10", judicial: "#E3F2E5" };
   function applyUiTheme(t) {

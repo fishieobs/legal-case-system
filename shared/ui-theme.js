@@ -3,7 +3,6 @@
   var THEMES = [
     { id: "paper", label: "宣紙", dot: "#FAF7F0", ring: "#9E2A24" },
     { id: "ink",   label: "墨金", dot: "#111C2E", ring: "#C9A96A" },
-    { id: "night", label: "玄墨", dot: "#121212", ring: "#C9A96A" },
     { id: "judicial", label: "司法綠", dot: "#E3F2E5", ring: "#3F6B2F" }
   ];
   var THEME_KEY = "uiTheme";
@@ -12,7 +11,7 @@
     try { var t = localStorage.getItem(THEME_KEY); return THEMES.some(function (x) { return x.id === t; }) ? t : "judicial"; }
     catch (e) { return "judicial"; }
   }
-  var THEME_COLOR = { paper: "#FAF7F0", ink: "#0E1727", night: "#0F0F10", judicial: "#E3F2E5" };
+  var THEME_COLOR = { paper: "#FAF7F0", ink: "#0E1727", judicial: "#E3F2E5" };
   function applyUiTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
     var m = document.querySelector('meta[name="theme-color"]');
@@ -33,15 +32,6 @@
       '--positive-wash:#17281F;--warning-wash:#2B2314;' +
       '--rule:#2C3A4F;--rule-strong:#3F5169;' +
       '--shadow-raised:0 2px 12px rgba(0,0,0,.45);}' +
-      // ── 玄墨：純黑底＋燙金（OLED 省電）──
-      ':root[data-theme="night"]{' +
-      '--paper:#0F0F10;--paper-raised:#1A1A1C;--paper-sunken:#151517;' +
-      '--ink:#EAE6DE;--ink-soft:#ADA79C;--ink-faint:#7E786E;' +
-      '--seal:#C9A96A;--seal-bright:#DFC48F;--seal-wash:#282218;' +
-      '--positive:#6FB08A;--negative:#E0736B;--warning:#D6A94E;--navy:#93B2D6;' +
-      '--positive-wash:#18241C;--warning-wash:#292214;' +
-      '--rule:#33333A;--rule-strong:#484850;' +
-      '--shadow-raised:0 2px 12px rgba(0,0,0,.55);}' +
       // ── 司法綠：仿司法院裁判書系統（淺薄荷底＋深綠點綴，淺色主題）──
       ':root[data-theme="judicial"]{' +
       '--paper:#F5FBF4;--paper-raised:#FFFFFF;--paper-sunken:#E3F2E5;' +
@@ -52,12 +42,12 @@
       '--rule:#CFE3CF;--rule-strong:#A5C4A2;' +
       '--shadow-raised:0 2px 10px rgba(30,60,30,.10);}' +
       // 深色主題下，金色底的按鈕改用深色字以確保對比
-      ':root[data-theme="ink"] .btn-gold,:root[data-theme="night"] .btn-gold,' +
-      ':root[data-theme="ink"] .btn-teal,:root[data-theme="night"] .btn-teal,' +
-      ':root[data-theme="ink"] .tag.active,:root[data-theme="night"] .tag.active,' +
-      ':root[data-theme="ink"] .btn-violet,:root[data-theme="night"] .btn-violet{color:#14100A!important;}' +
+      ':root[data-theme="ink"] .btn-gold,' +
+      ':root[data-theme="ink"] .btn-teal,' +
+      ':root[data-theme="ink"] .tag.active,' +
+      ':root[data-theme="ink"] .btn-violet{color:#14100A!important;}' +
       // 深色下讓瀏覽器原生控制項（日期選擇器等）也用深色
-      ':root[data-theme="ink"],:root[data-theme="night"]{color-scheme:dark;}' +
+      ':root[data-theme="ink"]{color-scheme:dark;}' +
       // 主題選擇器
       // 導覽列會橫向捲動，配色鈕以 sticky 固定在右緣，避免被擠出可視範圍
       '.sys-nav-theme{margin-left:auto;flex-shrink:0;display:inline-flex;gap:4px;align-items:center;position:sticky;right:0;padding:2px 2px 2px 8px;border-left:1px solid var(--rule,#DDD5C7);background:var(--paper-raised,#FFFFFF);}' +

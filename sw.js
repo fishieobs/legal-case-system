@@ -1,8 +1,9 @@
-const CACHE = "case-mgr-v37";
+const CACHE = "case-mgr-v38";
 
 const PRECACHE = [
   "./",
   "./shared/sys-nav.js",
+  "./shared/ui-theme.js",
   "./shared/tw-dates.js",
   "./index.html",
   "./clients.html",

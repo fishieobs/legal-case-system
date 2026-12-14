@@ -2,7 +2,7 @@
   // 介面配色（主題）— 所有頁面共用，須放在各頁 <head>，盡早套用以免閃爍
   var THEMES = [
     { id: "paper", label: "宣紙", dot: "#FAF7F0", ring: "#9E2A24" },
-    { id: "ink",   label: "墨金", dot: "#111C2E", ring: "#C9A96A" },
+    { id: "ink",   label: "墨金（A 版）", dot: "#0F172A", ring: "#60A5FA" },
     { id: "judicial", label: "司法綠", dot: "#E3F2E5", ring: "#3F6B2F" },
     { id: "authority", label: "權威藍（G）", dot: "#1E3A8A", ring: "#B45309" }
   ];
@@ -13,7 +13,7 @@
     try { var t = localStorage.getItem(THEME_KEY); return THEMES.some(function (x) { return x.id === t; }) ? t : DEFAULT_THEME; }
     catch (e) { return DEFAULT_THEME; }
   }
-  var THEME_COLOR = { paper: "#FAF7F0", ink: "#0E1727", judicial: "#E3F2E5", authority: "#1E3A8A" };
+  var THEME_COLOR = { paper: "#FAF7F0", ink: "#0F172A", judicial: "#E3F2E5", authority: "#1E3A8A" };
   function applyUiTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
     var m = document.querySelector('meta[name="theme-color"]');
@@ -22,7 +22,7 @@
   (function () {
     if (document.getElementById("ui-theme-fonts")) return;
     var l = document.createElement("link"); l.id = "ui-theme-fonts"; l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap";
+    l.href = "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap";
     document.head.appendChild(l);
   })();
   applyUiTheme(readUiTheme()); // 盡早套用，減少畫面閃爍
@@ -31,15 +31,22 @@
     var ts = document.createElement("style");
     ts.id = "ui-theme-css";
     ts.textContent =
-      // ── 墨金：深藍底＋燙金（與系統圖示同調）──
+      // ── 墨金（A 版：高密度儀表板）：深石板底、藍色強調、等寬數字、6px 圓角 ──
       ':root[data-theme="ink"]{' +
-      '--paper:#0E1727;--paper-raised:#1A2437;--paper-sunken:#131D2E;' +
-      '--ink:#ECE3D2;--ink-soft:#B3A992;--ink-faint:#847B6B;' +
-      '--seal:#C9A96A;--seal-bright:#DFC48F;--seal-wash:#2A2418;' +
-      '--positive:#6FB08A;--negative:#E0736B;--warning:#D6A94E;--navy:#8FB3D9;' +
-      '--positive-wash:#17281F;--warning-wash:#2B2314;' +
-      '--rule:#2C3A4F;--rule-strong:#3F5169;' +
-      '--shadow-raised:0 2px 12px rgba(0,0,0,.45);}' +
+      '--paper:#0F172A;--paper-raised:#1E293B;--paper-sunken:#172033;' +
+      '--ink:#E2E8F0;--ink-soft:#94A3B8;--ink-faint:#64748B;' +
+      '--seal:#60A5FA;--seal-bright:#93C5FD;--seal-wash:#1E3A5F;' +
+      '--positive:#34D399;--negative:#F87171;--warning:#FBBF24;--navy:#60A5FA;' +
+      '--positive-wash:#0F2A24;--warning-wash:#2B2410;' +
+      '--rule:#334155;--rule-strong:#475569;' +
+      '--font-kai:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;' +
+      '--font-song:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;' +
+      '--shadow-raised:0 2px 10px rgba(0,0,0,.45);}' +
+      ':root[data-theme="ink"] .btn-gold{background:#2563EB;border-color:#2563EB;color:#fff !important;}' +
+      ':root[data-theme="ink"] .btn-gold:hover{background:#1D4ED8;border-color:#1D4ED8;}' +
+      ':root[data-theme="ink"] .btn{border-radius:6px;}' +
+      ':root[data-theme="ink"] .stat-card,:root[data-theme="ink"] .upcoming,:root[data-theme="ink"] .panel,:root[data-theme="ink"] .card,:root[data-theme="ink"] .chip,:root[data-theme="ink"] input,:root[data-theme="ink"] select,:root[data-theme="ink"] textarea{border-radius:6px;}' +
+      ':root[data-theme="ink"] .stat-val,:root[data-theme="ink"] .g-tl-when,:root[data-theme="ink"] .g-tl-d{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;}' +
       // ── 權威藍（G 版，ui-ux-pro-max）：權威藍 #1E3A8A＋琥珀金按鈕、襯線標題、8–12px 圓角、按鈕 ≥44px ──
       ':root[data-theme="authority"]{' +
       '--paper:#F8FAFC;--paper-raised:#FFFFFF;--paper-sunken:#E9EEF5;' +
@@ -73,6 +80,20 @@
       ':root[data-theme="authority"] .sys-nav-item.active{background:rgba(255,255,255,.18);color:#fff;opacity:1;font-weight:700;}' +
       ':root[data-theme="authority"] .sys-nav-emo{display:none;}' +
       ':root[data-theme="authority"] .sys-nav-theme{position:static;margin:auto 0 0;border-left:none;background:transparent;padding:12px 14px 0;justify-content:flex-start;}' +
+      '}' +
+      // A 版：桌面左側深色欄
+      '@media (min-width:900px){' +
+      ':root[data-theme="ink"],:root[data-theme="ink"] body{padding-top:0 !important;}' +
+      ':root[data-theme="ink"] body{padding-left:232px;}' +
+      ':root[data-theme="ink"] .sys-nav{top:0;bottom:0;right:auto;width:232px;height:100vh;flex-direction:column;align-items:stretch;gap:4px;padding:22px 12px;background:#0B1220;border-bottom:none;border-right:1px solid #334155;overflow-y:auto;overflow-x:hidden;}' +
+      ':root[data-theme="ink"] .sys-nav-logo{font-family:var(--font-kai);font-size:0;color:#fff;border:none;margin:0 0 14px;padding:0 14px;}' +
+      ':root[data-theme="ink"] .sys-nav-logo::after{content:"禹河案件管理";font-size:22px;font-weight:700;}' +
+      ':root[data-theme="ink"] .sys-nav-item{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:none;font-family:var(--font-song);font-size:14px;font-weight:500;color:#fff;opacity:.85;}' +
+      ':root[data-theme="ink"] a.sys-nav-item{color:#fff;}' +
+      ':root[data-theme="ink"] a.sys-nav-item:hover{background:rgba(255,255,255,.12);color:#fff;opacity:1;}' +
+      ':root[data-theme="ink"] .sys-nav-item.active{background:rgba(255,255,255,.18);color:#fff;opacity:1;font-weight:700;}' +
+      ':root[data-theme="ink"] .sys-nav-emo{display:none;}' +
+      ':root[data-theme="ink"] .sys-nav-theme{position:static;margin:auto 0 0;border-left:none;background:transparent;padding:12px 14px 0;justify-content:flex-start;}' +
       '}' +
       // ── 司法綠：仿司法院裁判書系統（淺薄荷底＋深綠點綴，淺色主題）──
       ':root[data-theme="judicial"]{' +

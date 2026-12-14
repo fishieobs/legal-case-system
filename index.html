@@ -62,8 +62,8 @@ html,body{padding-top:40px;height:100%;background:var(--paper);color:var(--ink);
 /* ── STATS ── */
 /* ── G 版（權威藍）首頁：今日時間線 ── */
 .g-today{display:none;}
-:root[data-theme="authority"] .g-today{display:block;padding:20px 24px 4px;}
-:root[data-theme="authority"] .g-old{display:none;}
+:root[data-theme="authority"] .g-today,:root[data-theme="ink"] .g-today{display:block;padding:20px 24px 4px;}
+:root[data-theme="authority"] .g-old,:root[data-theme="ink"] .g-old{display:none;}
 .g-today-title{margin:0;font-family:var(--font-kai);font-size:30px;font-weight:700;line-height:1.25;color:var(--ink);}
 .g-today-sub{color:var(--ink-soft);font-size:14px;margin-top:2px;}
 .g-tl{margin-top:14px;display:flex;flex-direction:column;}
@@ -81,6 +81,22 @@ html,body{padding-top:40px;height:100%;background:var(--paper);color:var(--ink);
 .g-tl-tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;margin-right:8px;background:var(--seal-wash);color:var(--navy);}
 .g-tl-row.k-d .g-tl-tag{background:#FEE2E2;color:#B91C1C;}
 .g-tl-row.k-t .g-tl-tag{background:var(--paper-sunken);color:var(--ink-soft);}
+.g-tl-d{display:none;}
+/* 墨金（A 版）：高密度「期限倒數」列表 */
+:root[data-theme="ink"] .g-today-title{font-size:20px;}
+:root[data-theme="ink"] .g-today-sub{font-size:13px;}
+:root[data-theme="ink"] .g-tl{margin-top:10px;border:1px solid var(--rule);border-radius:6px;background:var(--paper-raised);}
+:root[data-theme="ink"] .g-tl-row{gap:10px;align-items:center;min-height:46px;padding:0 12px;border-bottom:1px solid var(--rule);}
+:root[data-theme="ink"] .g-tl-row:last-child{border-bottom:none;}
+:root[data-theme="ink"] .g-tl-rail,:root[data-theme="ink"] .g-tl-time{display:none;}
+:root[data-theme="ink"] .g-tl-d{display:inline-block;flex:0 0 52px;text-align:center;font-size:12px;font-weight:700;padding:2px 0;border-radius:4px;background:var(--seal-wash);color:var(--seal-bright);}
+:root[data-theme="ink"] .g-tl-row.k-d .g-tl-d{background:rgba(248,113,113,.16);color:#F87171;}
+:root[data-theme="ink"] .g-tl-when{flex:0 0 52px;padding-top:0;text-align:left;font-size:12px;}
+:root[data-theme="ink"] .g-tl-card{background:transparent;border:none;border-radius:0;padding:6px 0;margin:0;}
+:root[data-theme="ink"] .g-tl-row:hover{background:var(--paper-sunken);}
+:root[data-theme="ink"] .g-tl-row:hover .g-tl-card{box-shadow:none;}
+:root[data-theme="ink"] .g-tl-title{font-size:14px;}
+:root[data-theme="ink"] .g-tl-row.k-d .g-tl-tag{background:rgba(248,113,113,.16);color:#F87171;}
 .g-tl-title{font-weight:500;font-size:16px;}
 .g-tl-sub{margin-top:3px;font-size:13px;color:var(--ink-soft);}
 .stats-row{display:flex;gap:10px;overflow-x:auto;padding:14px 16px;scrollbar-width:none;}
@@ -1968,6 +1984,7 @@ function App({user}){
                         return(
                             <div key={i} className={"g-tl-row k-"+it.kind} onClick={()=>openDetail(it.caseId)} role="button" tabIndex={0}
                                  onKeyDown={e=>{if(e.key==="Enter")openDetail(it.caseId);}}>
+                                <div className="g-tl-d">{it.d===0?"D-0":it.d>0?`D-${it.d}`:`D+${Math.abs(it.d)}`}</div>
                                 <div className="g-tl-when">{lbl}{it.time?<div className="g-tl-time">{it.time}</div>:null}</div>
                                 <div className="g-tl-rail"><span className="g-tl-dot"/></div>
                                 <div className="g-tl-card">

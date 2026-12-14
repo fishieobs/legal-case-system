@@ -60,6 +60,29 @@ html,body{padding-top:40px;height:100%;background:var(--paper);color:var(--ink);
 .btn-icon{width:30px;height:30px;padding:0;justify-content:center;border-radius:2px;font-size:16px;flex-shrink:0;}
 
 /* ── STATS ── */
+/* ── G 版（權威藍）首頁：今日時間線 ── */
+.g-today{display:none;}
+:root[data-theme="authority"] .g-today{display:block;padding:20px 24px 4px;}
+:root[data-theme="authority"] .g-old{display:none;}
+.g-today-title{margin:0;font-family:var(--font-kai);font-size:30px;font-weight:700;line-height:1.25;color:var(--ink);}
+.g-today-sub{color:var(--ink-soft);font-size:14px;margin-top:2px;}
+.g-tl{margin-top:14px;display:flex;flex-direction:column;}
+.g-tl-empty{color:var(--ink-faint);padding:12px 0;}
+.g-tl-row{display:flex;gap:14px;align-items:stretch;cursor:pointer;}
+.g-tl-when{flex:0 0 64px;text-align:right;padding-top:14px;font-variant-numeric:tabular-nums;color:var(--ink-soft);font-size:13px;}
+.g-tl-time{font-size:12px;color:var(--ink-faint);}
+.g-tl-rail{flex:0 0 12px;position:relative;display:flex;justify-content:center;}
+.g-tl-rail::before{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--rule);}
+.g-tl-dot{position:relative;margin-top:16px;width:12px;height:12px;border-radius:50%;background:var(--navy);border:2px solid var(--paper);box-shadow:0 0 0 2px var(--navy);}
+.g-tl-row.k-d .g-tl-dot{background:var(--negative);box-shadow:0 0 0 2px var(--negative);}
+.g-tl-row.k-t .g-tl-dot{background:var(--ink-faint);box-shadow:0 0 0 2px var(--ink-faint);}
+.g-tl-card{flex:1;min-width:0;background:var(--paper-raised);border:1px solid var(--rule);border-radius:12px;padding:12px 16px;margin:5px 0;min-height:44px;box-sizing:border-box;}
+.g-tl-row:hover .g-tl-card{border-color:var(--rule-strong);box-shadow:var(--shadow-raised);}
+.g-tl-tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;margin-right:8px;background:var(--seal-wash);color:var(--navy);}
+.g-tl-row.k-d .g-tl-tag{background:#FEE2E2;color:#B91C1C;}
+.g-tl-row.k-t .g-tl-tag{background:var(--paper-sunken);color:var(--ink-soft);}
+.g-tl-title{font-weight:500;font-size:16px;}
+.g-tl-sub{margin-top:3px;font-size:13px;color:var(--ink-soft);}
 .stats-row{display:flex;gap:10px;overflow-x:auto;padding:14px 16px;scrollbar-width:none;}
 .stats-row::-webkit-scrollbar{display:none;}
 .stat-card{background:var(--paper-raised);border:1px solid var(--rule);border-radius:3px;padding:12px 18px;min-width:105px;flex-shrink:0;}
@@ -1861,6 +1884,45 @@ function App({user}){
         window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&details=${detail}`,"_blank");
     };
 
+    // ── G 版「今日」時間線：14 日內庭期、末日、宣判、待辦 ──
+    const gToday = (()=>{
+        const W=14, items=[];
+        const push=(it)=>{ if(it.d!==null && it.d!==undefined) items.push(it); };
+        cases.forEach(c=>{
+            const who=c.clientName||"（未填當事人）";
+            (c.hearings||[]).forEach(h=>{
+                const d=daysUntil(h.date);
+                if(d!==null && d>=0 && d<=W) push({d,date:h.date,time:h.time||"",kind:"h",tag:"庭期",caseId:c.id,title:`${who}　${h.note||"開庭"}`,sub:`${h.agency||c.court||""}${h.courtroom?"　"+h.courtroom:""}`.trim()});
+            });
+            if(c.status!=="已結案"){
+                const dl = c.appealDeadline || (c.judgmentReceivedDate?computeAppealDeadline(c.caseType,c.judgmentReceivedDate):"");
+                if(dl){ const d=daysUntil(dl); if(d!==null && d>=-3 && d<=W && !(c.alertsDone||[]).includes("dl:"+dl))
+                    push({d,date:dl,time:"",kind:"d",tag:"末日",caseId:c.id,title:`${who}　${c.appealDeadline?"上訴/抗告末日":"上訴末日（推定）"}`,sub:"不變期間"}); }
+                (c.matters||[]).forEach(m=>{
+                    if(m.done||!m.date) return;
+                    const d=daysUntil(m.date);
+                    if(d!==null && d>=-3 && d<=W) push({d,date:m.date,time:"",kind:"d",tag:"末日",caseId:c.id,title:`${who}　${m.type||"事項"}末日`,sub:m.note||""});
+                });
+                (c.todos||[]).forEach(t=>{
+                    if(t.done||!t.due) return;
+                    const d=daysUntil(t.due);
+                    if(d!==null && d>=0 && d<=W) push({d,date:t.due,time:"",kind:"t",tag:"待辦",caseId:c.id,title:`${who}　${t.text||""}`,sub:""});
+                });
+            }
+            if(c.verdictDate){
+                const d=daysUntil(c.verdictDate);
+                if(d!==null && d>=0 && d<=W) push({d,date:c.verdictDate,time:c.verdictTime||"",kind:"h",tag:"宣判",caseId:c.id,title:`${who}　宣判`,sub:c.court||""});
+            }
+        });
+        items.sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+        const todayHearings=items.filter(i=>i.kind==="h"&&i.d===0).length;
+        const laterHearings=items.filter(i=>i.kind==="h"&&i.d>0).length;
+        const deadlines=items.filter(i=>i.kind==="d").length;
+        return {items,todayHearings,laterHearings,deadlines};
+    })();
+    const gNow=new Date(today()+"T00:00:00+08:00");
+    const gDateLabel=`${gNow.getMonth()+1}月${gNow.getDate()}日 週${["日","一","二","三","四","五","六"][gNow.getDay()]}`;
+
     // ── LOADING ──
     if(loading) return(
         <div className="loading">
@@ -1892,6 +1954,32 @@ function App({user}){
                 </div>
             </div>
 
+            {/* G 版「今日」時間線（僅「權威藍」配色顯示；其他配色隱藏，沿用下方原區塊） */}
+            <div className="g-today">
+                <h1 className="g-today-title">今日　{gDateLabel}</h1>
+                <div className="g-today-sub">
+                    {gToday.todayHearings>0?`今天有 ${gToday.todayHearings} 場庭期`:"今天沒有庭期"}
+                    {`；兩週內另有 ${gToday.laterHearings} 場庭期、${gToday.deadlines} 個法定末日`}
+                </div>
+                <div className="g-tl">
+                    {gToday.items.length===0 && <div className="g-tl-empty">未來 14 天沒有庭期或末日。</div>}
+                    {gToday.items.map((it,i)=>{
+                        const lbl = it.d<0?`逾 ${Math.abs(it.d)} 日`:it.d===0?"今日":it.d===1?"明日":`${it.date.slice(5).replace("-","/")}`;
+                        return(
+                            <div key={i} className={"g-tl-row k-"+it.kind} onClick={()=>openDetail(it.caseId)} role="button" tabIndex={0}
+                                 onKeyDown={e=>{if(e.key==="Enter")openDetail(it.caseId);}}>
+                                <div className="g-tl-when">{lbl}{it.time?<div className="g-tl-time">{it.time}</div>:null}</div>
+                                <div className="g-tl-rail"><span className="g-tl-dot"/></div>
+                                <div className="g-tl-card">
+                                    <div><span className="g-tl-tag">{it.tag}</span><span className="g-tl-title">{it.title}</span></div>
+                                    {it.sub?<div className="g-tl-sub">{it.sub}</div>:null}
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+
             {/* Stats bar */}
             <div className="stats-row">
                 {[
@@ -1911,7 +1999,7 @@ function App({user}){
 
             {/* Upcoming hearings */}
             {alerts.length>0 && (
-                <div style={{margin:"0 16px 14px",background:"var(--seal-wash)",border:"1px solid var(--seal)",borderLeft:"4px solid var(--seal)",borderRadius:3,padding:"12px 14px"}}>
+                <div className="g-old" style={{margin:"0 16px 14px",background:"var(--seal-wash)",border:"1px solid var(--seal)",borderLeft:"4px solid var(--seal)",borderRadius:3,padding:"12px 14px"}}>
                     <div style={{fontWeight:800,color:"var(--seal)",fontSize:13,marginBottom:8,letterSpacing:".04em"}}>
                         ⚠️ 近期關鍵期限（{alerts.length}）
                     </div>
@@ -1942,7 +2030,7 @@ function App({user}){
             )}
 
             {hasFutureHearing && (
-                <div className="upcoming">
+                <div className="upcoming g-old">
                     <div className="sec-title" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,flexWrap:"wrap"}}>
                         <span>🗓 近{upcomingDays}日開庭（{upcoming.length}場）</span>
                         <div style={{display:"inline-flex",border:"1px solid var(--border)",borderRadius:3,overflow:"hidden"}}>

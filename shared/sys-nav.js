@@ -97,6 +97,8 @@
   var html = '<span class="sys-nav-logo">⚖</span>';
   for (var i = 0; i < pages.length; i++) {
     var p = pages[i];
+    // 圖示字元包成 span，G 版（側欄）以 CSS 隱藏，其他配色照舊顯示
+    p = { id: p.id, href: p.href, ext: p.ext, label: p.label.replace(/^(\S+)\s(.*)$/, '<span class="sys-nav-emo">$1 </span>$2') };
     if (p.id === active) {
       html += '<span class="sys-nav-item active">' + p.label + "</span>";
     } else {

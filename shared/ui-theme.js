@@ -60,6 +60,20 @@
       ':root[data-theme="authority"] .chip,:root[data-theme="authority"] .theme-btn,:root[data-theme="authority"] .cal-nav{border-radius:8px;}' +
       ':root[data-theme="authority"] input,:root[data-theme="authority"] select,:root[data-theme="authority"] textarea{border-radius:8px;}' +
       ':root[data-theme="authority"] .header{border-bottom:1px solid #CBD5E1;box-shadow:0 1px 0 #1E3A8A;}' +
+      // G 版整體外觀：桌面（≥900px）導覽改為左側深藍欄
+      '@media (min-width:900px){' +
+      ':root[data-theme="authority"],:root[data-theme="authority"] body{padding-top:0 !important;}' +
+      ':root[data-theme="authority"] body{padding-left:232px;}' +
+      ':root[data-theme="authority"] .sys-nav{top:0;bottom:0;right:auto;width:232px;height:100vh;flex-direction:column;align-items:stretch;gap:4px;padding:22px 12px;background:#1E3A8A;border-bottom:none;overflow-y:auto;overflow-x:hidden;}' +
+      ':root[data-theme="authority"] .sys-nav-logo{font-family:var(--font-kai);font-size:0;color:#fff;border:none;margin:0 0 14px;padding:0 14px;}' +
+      ':root[data-theme="authority"] .sys-nav-logo::after{content:"禹河案件管理";font-size:22px;font-weight:700;}' +
+      ':root[data-theme="authority"] .sys-nav-item{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:none;font-family:var(--font-song);font-size:14px;font-weight:500;color:#fff;opacity:.85;}' +
+      ':root[data-theme="authority"] a.sys-nav-item{color:#fff;}' +
+      ':root[data-theme="authority"] a.sys-nav-item:hover{background:rgba(255,255,255,.12);color:#fff;opacity:1;}' +
+      ':root[data-theme="authority"] .sys-nav-item.active{background:rgba(255,255,255,.18);color:#fff;opacity:1;font-weight:700;}' +
+      ':root[data-theme="authority"] .sys-nav-emo{display:none;}' +
+      ':root[data-theme="authority"] .sys-nav-theme{position:static;margin:auto 0 0;border-left:none;background:transparent;padding:12px 14px 0;justify-content:flex-start;}' +
+      '}' +
       // ── 司法綠：仿司法院裁判書系統（淺薄荷底＋深綠點綴，淺色主題）──
       ':root[data-theme="judicial"]{' +
       '--paper:#F5FBF4;--paper-raised:#FFFFFF;--paper-sunken:#E3F2E5;' +

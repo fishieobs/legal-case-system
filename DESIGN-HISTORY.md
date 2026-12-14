@@ -4,11 +4,15 @@
 - 來源：ui-ux-pro-max 對「律師事務所」的建議。主色權威藍 `#1E3A8A`、按鈕琥珀金 `#B45309`、底 `#F8FAFC`。
 - 字型：標題 EB Garamond＋Noto Serif TC；內文 Noto Sans TC。
 - 形狀：按鈕、輸入框圓角 8px，卡片 12px，按鈕高度 ≥44px。
-- 定義位置：`shared/ui-theme.js`（所有頁面共用）。尚未改動各頁版面，只改配色、字型、形狀。
+- 定義位置：`shared/ui-theme.js`（所有頁面共用）。- 整體外觀（2026-12-14 第二次更新）：
+  - 桌面（≥900px）導覽改為左側深藍欄，圖示字元隱藏；手機維持頂端導覽列。
+  - 首頁「案件系統」最上方改為「今日」時間線（14 日內庭期、末日、宣判、待辦），取代原本的「近期關鍵期限」與「近 N 日開庭」兩塊；下方統計與案件列表不變。
+  - 以上版面只在「權威藍」配色下出現；切到其他配色會回到原版面（原區塊只是隱藏，沒有刪）。
+  - 程式位置：`index.html`（`gToday`、`.g-today` 樣式）、`shared/ui-theme.js`（側欄樣式）、`shared/sys-nav.js`。
 
 ## 回復舊設計（三種方法，由簡到繁）
 1. **單人切換**：導覽列右側色點，點「宣紙」「墨金」或「司法綠」，會記在該瀏覽器。
-2. **改回預設**：`shared/ui-theme.js` 把 `DEFAULT_THEME = "authority"` 改成 `"judicial"`（或 `"paper"`），並把 `sw.js` 的 CACHE 版號 +1。
+2. **改回預設**（含版面）：`shared/ui-theme.js` 把 `DEFAULT_THEME = "authority"` 改成 `"judicial"`（或 `"paper"`），並把 `sw.js` 的 CACHE 版號 +1。
 3. **整個還原**：還原點是 git 分支 `backup-before-G`（司法綠為預設的最後狀態，commit `9c0db5f`）。
    ```
    git revert --no-commit backup-before-G..HEAD && git commit   # 保留歷史（建議）；或

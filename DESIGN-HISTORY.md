@@ -9,10 +9,10 @@
 ## 回復舊設計（三種方法，由簡到繁）
 1. **單人切換**：導覽列右側色點，點「宣紙」「墨金」或「司法綠」，會記在該瀏覽器。
 2. **改回預設**：`shared/ui-theme.js` 把 `DEFAULT_THEME = "authority"` 改成 `"judicial"`（或 `"paper"`），並把 `sw.js` 的 CACHE 版號 +1。
-3. **整個還原**：還原點是 git 標籤 `design-before-G`（司法綠為預設的最後狀態，commit `9c0db5f`）。
+3. **整個還原**：還原點是 git 分支 `backup-before-G`（司法綠為預設的最後狀態，commit `9c0db5f`）。
    ```
-   git revert --no-commit design-before-G..HEAD && git commit   # 保留歷史（建議）；或
-   git checkout design-before-G -- .  && git commit -m "回復 G 版之前的設計" && git push
+   git revert --no-commit backup-before-G..HEAD && git commit   # 保留歷史（建議）；或
+   git checkout backup-before-G -- . && git commit -m "回復 G 版之前的設計" && git push
    ```
 
 ## 之前的設計

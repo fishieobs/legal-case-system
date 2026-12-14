@@ -64,7 +64,7 @@
       '--paper:#F5FBF4;--paper-raised:#FFFFFF;--paper-sunken:#E3F2E5;' +
       '--ink:#1E2A1E;--ink-soft:#485848;--ink-faint:#768776;' +
       '--seal:#3F6B2F;--seal-bright:#4F8039;--seal-wash:#E3F2E5;' +
-      '--positive:#2F7A3A;--negative:#B42318;--warning:#A6741C;--navy:#1F4E96;' +
+      '--positive:#2F7A3A;--negative:#B42318;--warning:#A6741C;--navy:#3F6B2F;' +
       '--positive-wash:#E3F2E5;--warning-wash:#F7EFD6;' +
       '--rule:#CFE3CF;--rule-strong:#A5C4A2;--side-bg:#2F5A22;' +
       '--shadow-raised:0 2px 10px rgba(30,60,30,.10);}' +

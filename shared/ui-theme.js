@@ -3,7 +3,7 @@
   var THEMES = [
     { id: "paper", label: "宣紙", dot: "#FAF7F0", ring: "#9E2A24" },
     { id: "ink",   label: "墨金（A 版）", dot: "#0F172A", ring: "#60A5FA" },
-    { id: "judicial", label: "司法綠", dot: "#E3F2E5", ring: "#3F6B2F" },
+    { id: "judicial", label: "便當盒（C 版）", dot: "#F5F5F5", ring: "#171717" },
     { id: "authority", label: "權威藍（G）", dot: "#1E3A8A", ring: "#B45309" }
   ];
   var DEFAULT_THEME = "authority";
@@ -13,7 +13,7 @@
     try { var t = localStorage.getItem(THEME_KEY); return THEMES.some(function (x) { return x.id === t; }) ? t : DEFAULT_THEME; }
     catch (e) { return DEFAULT_THEME; }
   }
-  var THEME_COLOR = { paper: "#FAF7F0", ink: "#0F172A", judicial: "#E3F2E5", authority: "#1E3A8A" };
+  var THEME_COLOR = { paper: "#FAF7F0", ink: "#0F172A", judicial: "#F5F5F5", authority: "#1E3A8A" };
   function applyUiTheme(t) {
     document.documentElement.setAttribute("data-theme", t);
     var m = document.querySelector('meta[name="theme-color"]');
@@ -95,15 +95,27 @@
       ':root[data-theme="ink"] .sys-nav-emo{display:none;}' +
       ':root[data-theme="ink"] .sys-nav-theme{position:static;margin:auto 0 0;border-left:none;background:transparent;padding:12px 14px 0;justify-content:flex-start;}' +
       '}' +
-      // ── 司法綠：仿司法院裁判書系統（淺薄荷底＋深綠點綴，淺色主題）──
+      // ── 便當盒（C 版）：淺灰底、純黑主色、大圓角方塊、膠囊按鈕、琥珀／翡翠色塊 ──（id 仍為 judicial，沿用既有設定）
       ':root[data-theme="judicial"]{' +
-      '--paper:#F5FBF4;--paper-raised:#FFFFFF;--paper-sunken:#E3F2E5;' +
-      '--ink:#1E2A1E;--ink-soft:#485848;--ink-faint:#768776;' +
-      '--seal:#3F6B2F;--seal-bright:#4F8039;--seal-wash:#E3F2E5;' +
-      '--positive:#2F7A3A;--negative:#B42318;--warning:#A6741C;--navy:#1F4E96;' +
-      '--positive-wash:#E3F2E5;--warning-wash:#F7EFD6;' +
-      '--rule:#CFE3CF;--rule-strong:#A5C4A2;' +
-      '--shadow-raised:0 2px 10px rgba(30,60,30,.10);}' +
+      '--paper:#F5F5F5;--paper-raised:#FFFFFF;--paper-sunken:#EBEBEB;' +
+      '--ink:#171717;--ink-soft:#525252;--ink-faint:#737373;' +
+      '--seal:#171717;--seal-bright:#404040;--seal-wash:#E5E5E5;' +
+      '--positive:#047857;--negative:#B42318;--warning:#B45309;--navy:#171717;' +
+      '--positive-wash:#D1FAE5;--warning-wash:#FEF3C7;' +
+      '--rule:#E5E5E5;--rule-strong:#D4D4D4;' +
+      '--font-kai:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;' +
+      '--font-song:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;' +
+      '--shadow-raised:0 2px 8px rgba(0,0,0,.06);}' +
+      ':root[data-theme="judicial"] .btn{border-radius:999px;min-height:40px;justify-content:center;}' +
+      ':root[data-theme="judicial"] .btn-gold{background:#171717;border-color:#171717;color:#fff;}' +
+      ':root[data-theme="judicial"] .btn-gold:hover{background:#404040;border-color:#404040;}' +
+      ':root[data-theme="judicial"] .stat-card,:root[data-theme="judicial"] .upcoming,:root[data-theme="judicial"] .panel,:root[data-theme="judicial"] .card{border-radius:24px;border-color:transparent;}' +
+      ':root[data-theme="judicial"] .chip{border-radius:16px;}' +
+      ':root[data-theme="judicial"] input,:root[data-theme="judicial"] select,:root[data-theme="judicial"] textarea{border-radius:14px;}' +
+      ':root[data-theme="judicial"] .sys-nav-item{border-radius:18px;border-color:transparent;font-family:var(--font-song);font-weight:500;}' +
+      ':root[data-theme="judicial"] .sys-nav-item.active{background:#171717;color:#fff;border-color:#171717;}' +
+      ':root[data-theme="judicial"] a.sys-nav-item:hover{background:#E5E5E5;color:#171717;}' +
+      ':root[data-theme="judicial"] .header{border-bottom:none;}' +
       // 深色主題下，金色底的按鈕改用深色字以確保對比
       ':root[data-theme="ink"] .btn-gold,' +
       ':root[data-theme="ink"] .btn-teal,' +

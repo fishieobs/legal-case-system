@@ -496,7 +496,7 @@ const emptyCase = {
     totalFee:0, payments:[], disbursements:0,
     caseType:"民事", status:"進行中", instance:"地院", court:"台北地院",
     attorney:FIRM_ATTORNEY, retainerDate:"", opposingParty:"", opposingCounsel:[], caseReason:"", judgementLink:"", notes:"",
-    verdictDate:"", verdictTime:"", verdictText:"", judgmentReceivedDate:"", appealDeadline:"",
+    verdictDate:"", verdictTime:"", verdictText:"", judgmentReceivedDate:"", mediationReceivedDate:"", appealDeadline:"",
     admonitionDate:"", appealDecisionDate:"",   // 收受告誡處分書日、收受訴願決定書日（行政救濟）
     hearings:[], todos:[], driveFolderUrl:"", icloudFolderUrl:"", docs:[], filings:[], matters:[], alertsDone:[], shareToken:""
 };
@@ -1186,6 +1186,7 @@ function App({user}){
         (c.filings||[]).forEach(f=>{ if(f.date) tl.push({date:f.date,time:"",kind:"遞狀",title:f.type||"書狀",detail:f.summary||""}); });
         if(c.verdictDate) tl.push({date:c.verdictDate,time:c.verdictTime||"",kind:"宣判",title:"宣判",detail:""});
         if(c.judgmentReceivedDate) tl.push({date:c.judgmentReceivedDate,time:"",kind:"收判",title:"收受判決",detail:""});
+        if(c.mediationReceivedDate) tl.push({date:c.mediationReceivedDate,time:"",kind:"收判",title:"收受調解/和解筆錄",detail:""});
         if(c.appealDeadline) tl.push({date:c.appealDeadline,time:"",kind:"末日",title:"上訴/抗告期限",detail:""});
         if(c.admonitionDate) tl.push({date:c.admonitionDate,time:"",kind:"收判",title:"收受告誡處分書",detail:""});
         if(c.appealDecisionDate) tl.push({date:c.appealDecisionDate,time:"",kind:"收判",title:"收受訴願決定書",detail:""});
@@ -1687,6 +1688,7 @@ function App({user}){
             notes:"（由 "+c.firmCaseNo+" 複製）\n"+(c.notes||""),
             judgementLink:"",
             judgmentReceivedDate:"",
+            mediationReceivedDate:"",
             appealDeadline:"",
             driveFolderUrl:"", icloudFolderUrl:"",
             docs:[],
@@ -3136,6 +3138,7 @@ function App({user}){
                     if(selected.retainerDate) events.push({date:selected.retainerDate,type:"milestone",icon:"⚖",label:"案件委任",detail:`委任律師 ${selected.attorney||FIRM_ATTORNEY}`,color:"var(--gold)"});
                     if(selected.verdictDate) events.push({date:selected.verdictDate,time:selected.verdictTime||"",type:"milestone",tag:"宣判",icon:"📢",label:"宣判",detail:selected.verdictTime?`${selected.verdictTime}`:"",color:"var(--seal)"});
                     if(selected.judgmentReceivedDate) events.push({date:selected.judgmentReceivedDate,type:"milestone",tag:"收判",icon:"📩",label:"收受判決",detail:"",color:"var(--seal)"});
+                    if(selected.mediationReceivedDate) events.push({date:selected.mediationReceivedDate,type:"milestone",tag:"收判",icon:"📩",label:"收受調解/和解筆錄",detail:"",color:"var(--seal)"});
                     {const effDL=selected.appealDeadline||(selected.judgmentReceivedDate?computeAppealDeadline(selected.caseType,selected.judgmentReceivedDate):""); if(effDL) events.push({date:effDL,type:"milestone",tag:"末日",icon:"⏰",label:selected.appealDeadline?"上訴/抗告末日":"上訴末日(推定)",detail:selected.appealDeadline?"":"未計在途期間",color:"var(--seal)"});}
                     (selected.hearings||[]).forEach(h=>{
                         const d=daysUntil(h.date);
@@ -3336,6 +3339,12 @@ function App({user}){
                             <div className="info-row">
                                 <div className="info-lbl">收受判決/裁定日</div>
                                 <div className="info-val">{selected.judgmentReceivedDate}</div>
+                            </div>
+                        )}
+                        {selected.mediationReceivedDate && (
+                            <div className="info-row">
+                                <div className="info-lbl">收受調解/和解筆錄日</div>
+                                <div className="info-val">{selected.mediationReceivedDate}</div>
                             </div>
                         )}
                         {selected.appealDeadline && (()=>{
@@ -4621,7 +4630,7 @@ function App({user}){
                 {/* 判決連結 & 備註 */}
                 <div className="section-hdr" style={{marginTop:24}}>📝 其他資訊</div>
                 <div className="form-grid" style={{marginBottom:16}}>
-                    {[["verdictDate","宣判日期","date",""],["verdictTime","宣判時間","time",""],["judgmentReceivedDate","收受判決/裁定日","date",""],["appealDeadline","上訴/抗告末日","date",""]].map(([k,l,t,p])=>(
+                    {[["verdictDate","宣判日期","date",""],["verdictTime","宣判時間","time",""],["judgmentReceivedDate","收受判決/裁定日","date",""],["mediationReceivedDate","收受調解/和解筆錄日","date",""],["appealDeadline","上訴/抗告末日","date",""]].map(([k,l,t,p])=>(
                         <div key={k} className="fg">
                             <label className="fl">{l}</label>
                             <input className="fi" type={t} placeholder={p} value={F[k]||""} onChange={e=>sf(k,e.target.value)}/>

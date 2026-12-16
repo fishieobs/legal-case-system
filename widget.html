@@ -691,6 +691,7 @@ function buildCalendar(){
         (c.filings||[]).forEach(f=>{ if(!f.date)return; (fmap[f.date]=fmap[f.date]||[]).push({...f,clientName:c.clientName}); });
         if(c.appealDeadline) (dlmap[c.appealDeadline]=dlmap[c.appealDeadline]||[]).push({kind:"末日",clientName:c.clientName});
         if(c.judgmentReceivedDate) (dlmap[c.judgmentReceivedDate]=dlmap[c.judgmentReceivedDate]||[]).push({kind:"收判",clientName:c.clientName});
+        if(c.mediationReceivedDate) (dlmap[c.mediationReceivedDate]=dlmap[c.mediationReceivedDate]||[]).push({kind:"收調",clientName:c.clientName});
     });
     const HOL=window.TW_HOLIDAYS||{}, SCH=window.SCHOOL_EVENTS||{};
 
@@ -725,7 +726,7 @@ function buildCalendar(){
             <div class="cal-day-num">${cell.day}</div>
             ${hol&&cell.cur?`<div class="cal-holiday-label" title="${esc(hol)}">${hol==="彈性放假"?"補假":esc(hol)}</div>`:""}
             ${sch&&cell.cur?`<div class="cal-school-label" title="學校：${esc(sch)}">📚${esc(sch)}</div>`:""}
-            ${cell.cur?dayDl.slice(0,2).map(dl=>`<div class="cal-deadline-label" title="${esc((dl.kind==="末日"?"上訴/抗告末日：":"收受判決：")+dl.clientName)}">⏰${esc(dl.kind)} ${esc(dl.clientName)}</div>`).join(""):""}
+            ${cell.cur?dayDl.slice(0,2).map(dl=>`<div class="cal-deadline-label" title="${esc((dl.kind==="末日"?"上訴/抗告末日：":dl.kind==="收調"?"收受調解/和解筆錄：":"收受判決：")+dl.clientName)}">⏰${esc(dl.kind)} ${esc(dl.clientName)}</div>`).join(""):""}
             ${events.slice(0,2).map(e=>{
                 const isW=e.caseType==="臨時庭期"||e.isWidget;
                 const col=isW?"#9E2A24":(TYPE_COLOR[e.caseType]||"#8A8377");
@@ -834,7 +835,7 @@ function buildWidget(){
                 const todos=(state.calTodos||[]).filter(t=>t.date===ds && !t.archived);
                 const filings=state.cases.flatMap(c=>(c.filings||[]).filter(f=>f.date===ds).map(f=>({...f,clientName:c.clientName})));
                 const deadlines=[];
-                state.cases.forEach(c=>{ if(c.appealDeadline===ds)deadlines.push({kind:"上訴/抗告末日",clientName:c.clientName}); if(c.judgmentReceivedDate===ds)deadlines.push({kind:"收受判決",clientName:c.clientName}); });
+                state.cases.forEach(c=>{ if(c.appealDeadline===ds)deadlines.push({kind:"上訴/抗告末日",clientName:c.clientName}); if(c.judgmentReceivedDate===ds)deadlines.push({kind:"收受判決",clientName:c.clientName}); if(c.mediationReceivedDate===ds)deadlines.push({kind:"收受調解/和解筆錄",clientName:c.clientName}); });
                 const HOL=window.TW_HOLIDAYS||{}, SCH=window.SCHOOL_EVENTS||{};
                 const empty=hearings.length===0&&todos.length===0&&filings.length===0&&deadlines.length===0;
                 return `

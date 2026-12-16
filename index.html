@@ -2217,6 +2217,10 @@ function App({user}){
                             if(!deadlineMap[c.judgmentReceivedDate]) deadlineMap[c.judgmentReceivedDate]=[];
                             deadlineMap[c.judgmentReceivedDate].push({kind:"收判",clientName:c.clientName,caseId:c.id});
                         }
+                        if(c.mediationReceivedDate){
+                            if(!deadlineMap[c.mediationReceivedDate]) deadlineMap[c.mediationReceivedDate]=[];
+                            deadlineMap[c.mediationReceivedDate].push({kind:"收調",clientName:c.clientName,caseId:c.id});
+                        }
                         if(c.verdictDate){
                             if(!deadlineMap[c.verdictDate]) deadlineMap[c.verdictDate]=[];
                             deadlineMap[c.verdictDate].push({kind:"宣判",clientName:c.clientName,caseId:c.id});
@@ -2283,7 +2287,7 @@ function App({user}){
                         });
                         Object.keys(deadlineMap).filter(ds=>ds.startsWith(`${y}-${mm2}`)).sort().forEach(ds=>{
                             deadlineMap[ds].forEach(dl=>{
-                                lines.push("BEGIN:VEVENT",`UID:${uid()}@legal-case-system`,`DTSTART;VALUE=DATE:${ds.replace(/-/g,"")}`,`SUMMARY:${icsEsc(`${dl.kind==="末日"?(dl.auto?"上訴末日(推定)":"上訴/抗告末日"):dl.kind==="宣判"?"宣判":dl.kind==="事項"?`${dl.matterType}末日${dl.done?"(已完成)":""}`:dl.kind==="行政末日"?dl.adminLabel:"收受判決"} ${dl.clientName}`)}`,"END:VEVENT");
+                                lines.push("BEGIN:VEVENT",`UID:${uid()}@legal-case-system`,`DTSTART;VALUE=DATE:${ds.replace(/-/g,"")}`,`SUMMARY:${icsEsc(`${dl.kind==="末日"?(dl.auto?"上訴末日(推定)":"上訴/抗告末日"):dl.kind==="宣判"?"宣判":dl.kind==="事項"?`${dl.matterType}末日${dl.done?"(已完成)":""}`:dl.kind==="行政末日"?dl.adminLabel:dl.kind==="收調"?"收受調解/和解筆錄":"收受判決"} ${dl.clientName}`)}`,"END:VEVENT");
                             });
                         });
                         lines.push("END:VCALENDAR");
@@ -2342,7 +2346,7 @@ function App({user}){
                                 const rows=[];
                                 for(let dd=1;dd<=daysInMonth;dd++){
                                     const ds=`${y}-${mm2}-${String(dd).padStart(2,"0")}`;
-                                    (deadlineMap[ds]||[]).forEach(dl=>rows.push({date:ds,time:"",icon:"⏰",label:`${dl.kind==="末日"?(dl.auto?"上訴末日(推定)":"上訴/抗告末日"):dl.kind==="宣判"?"宣判":dl.kind==="事項"?`${dl.matterType}末日${dl.done?"(已完成)":""}`:dl.kind==="行政末日"?dl.adminLabel:"收受判決"} · ${dl.clientName}`,detail:dl.auto?"依收受判決日推算，未計在途期間":"",caseId:dl.caseId,color:"var(--seal)",bold:true}));
+                                    (deadlineMap[ds]||[]).forEach(dl=>rows.push({date:ds,time:"",icon:"⏰",label:`${dl.kind==="末日"?(dl.auto?"上訴末日(推定)":"上訴/抗告末日"):dl.kind==="宣判"?"宣判":dl.kind==="事項"?`${dl.matterType}末日${dl.done?"(已完成)":""}`:dl.kind==="行政末日"?dl.adminLabel:dl.kind==="收調"?"收受調解/和解筆錄":"收受判決"} · ${dl.clientName}`,detail:dl.auto?"依收受判決日推算，未計在途期間":"",caseId:dl.caseId,color:"var(--seal)",bold:true}));
                                     (hearingMap[ds]||[]).forEach(h=>rows.push({date:ds,time:h.time,icon:h.isWidget?"⚡":"🏛",label:h.clientName,detail:h.note,caseId:h.caseId,color:h.isWidget?"#9E2A24":(TYPE_COLOR[h.caseType]||"#8A8377")}));
                                     (filingMap[ds]||[]).forEach(f=>rows.push({date:ds,time:"",icon:"📄",label:`${f.type} · ${f.clientName}`,detail:f.summary,caseId:f.caseId,color:"var(--navy)"}));
                                     (letterMap[ds]||[]).forEach(s=>rows.push({date:ds,time:"",icon:"📮",label:`${s.label} · ${s.clientName||"—"}`,detail:s.subject||"已寄出",caseId:s.caseId||null,color:"var(--seal)"}));
@@ -2400,7 +2404,7 @@ function App({user}){
                                             {cell.cur && (deadlineMap[dateStr]||[]).slice(0,2).map((dl,di)=>(
                                                 <div key={"dl"+di} className="cal-deadline-label"
                                                     style={dl.kind==="事項"&&dl.done?{opacity:.5,textDecoration:"line-through"}:undefined}
-                                                    title={`${dl.kind==="末日"?(dl.auto?"上訴末日(推定)":"上訴/抗告末日"):dl.kind==="宣判"?"宣判":dl.kind==="事項"?`${dl.matterType}末日${dl.done?"(已完成)":""}`:dl.kind==="行政末日"?dl.adminLabel:"收受判決"}：${dl.clientName}${dl.note?`（${dl.note}）`:""}`}
+                                                    title={`${dl.kind==="末日"?(dl.auto?"上訴末日(推定)":"上訴/抗告末日"):dl.kind==="宣判"?"宣判":dl.kind==="事項"?`${dl.matterType}末日${dl.done?"(已完成)":""}`:dl.kind==="行政末日"?dl.adminLabel:dl.kind==="收調"?"收受調解/和解筆錄":"收受判決"}：${dl.clientName}${dl.note?`（${dl.note}）`:""}`}
                                                     onClick={e=>{e.stopPropagation();if(dl.caseId)openDetail(dl.caseId);}}>
                                                     {dl.kind==="事項"?"📌":dl.kind==="行政末日"?"🏛":"⏰"}{dl.kind==="末日"&&dl.auto?"末日推":dl.kind==="事項"?dl.matterType:dl.kind==="行政末日"?dl.adminLabel:dl.kind} {dl.clientName}
                                                 </div>
@@ -2627,6 +2631,7 @@ function App({user}){
                                                 if(effDL2===ds) items.push({t:`⏰ ${c.appealDeadline?"上訴/抗告末日":"上訴末日(推定，未計在途期間)"}：${c.clientName}`,c:"var(--seal)",b:true,id:c.id});
                                                 if(c.verdictDate===ds) items.push({t:`📢 宣判${c.verdictTime?` ${c.verdictTime}`:""}：${c.clientName}`,c:"var(--seal)",b:false,id:c.id});
                                                 if(c.judgmentReceivedDate===ds) items.push({t:`📩 收受判決：${c.clientName}`,c:"var(--seal)",b:false,id:c.id});
+                                                if(c.mediationReceivedDate===ds) items.push({t:`📩 收受調解/和解筆錄：${c.clientName}`,c:"var(--seal)",b:false,id:c.id});
                                                 if(computeAppealPetitionDeadline(c.admonitionDate)===ds) items.push({t:`🏛 提起訴願末日：${c.clientName}`,c:"var(--seal)",b:true,id:c.id});
                                                 if(computeAdminLitigationDeadline(c.appealDecisionDate)===ds) items.push({t:`🏛 提起行政訴訟末日：${c.clientName}`,c:"var(--seal)",b:true,id:c.id});
                                                 if(c.admonitionDate===ds) items.push({t:`📩 收受告誡處分書：${c.clientName}`,c:"var(--seal)",b:false,id:c.id});

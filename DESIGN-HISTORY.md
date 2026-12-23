@@ -33,3 +33,14 @@
 改用 9 張新圖示（宣紙底、深綠線條、金色點綴）。對應：案件=資料夾、庭期 Widget=日曆、法院導覽=律師、判決書=天秤、信函=信封、律師費=計算機、期限=沙漏、客戶=多人名片、範本=文書鋼筆。
 沒有專屬圖的頁面借用：收據=計算機；稅務、檢查清單=文書鋼筆；司法院查詢、icon.png=天秤。
 舊圖示（動物法庭風）可從 git 歷史取回（`icons/` 目錄 commit 8938175 以前）。
+
+## 導覽列分組重構（2026-12-23 起）
+- 15 個入口改分為三大工作流群組：**案件作業**、**財務行政**、**工具範本**；稅務圖示改為 `📊`（與律師費 `💰` 區隔）。
+- 桌面側欄（`authority`、`green`、`ink` ≥900px）合併共用 CSS、項目高 `36px`，免捲動即可顯示全部 15 項與底部配色列。
+- 手機與宣紙（`paper`）頂端列保留 `41px` 高，僅顯示 5 個常用快速入口（目前頁面不在其中時自動補入）與右側「☰ 全部」分組選單；移除 `court_nav.html`、`tax.html` 的重複 `.sys-nav` 樣式。
+- **還原原本單層導覽列樣式**：還原點為 git 分支 `backup-before-grouped-nav`（commit `8a4490e`）。
+  ```
+  git checkout backup-before-grouped-nav -- shared/sys-nav.js shared/ui-theme.js court_nav.html tax.html
+  # 並將 sw.js 的 CACHE 版號 +1 後 commit / push
+  ```
+

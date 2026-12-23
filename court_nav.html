@@ -39,15 +39,6 @@ html,body{min-height:100%;background:var(--paper);color:var(--ink);font-family:v
 ::-webkit-scrollbar-track{background:var(--paper);}
 ::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px;}
 
-/* ── SYS NAV ── */
-.sys-nav{position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(250,247,240,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:2px;padding:6px 12px;overflow-x:auto;scrollbar-width:none;}
-.sys-nav::-webkit-scrollbar{display:none;}
-.sys-nav-item{display:inline-flex;align-items:center;padding:6px 12px;border-radius:2px;font-size:11px;font-weight:700;white-space:nowrap;transition:all .15s;text-decoration:none;border:1px solid transparent;font-family:var(--font-kai);}
-.sys-nav-item.active{background:var(--seal-wash);color:var(--seal);border-color:var(--seal);cursor:default;}
-a.sys-nav-item{color:var(--ink-faint);}
-a.sys-nav-item:hover{background:var(--paper-sunken);color:var(--seal);}
-.sys-nav-logo{font-size:13px;color:var(--ink-faint);margin-right:6px;flex-shrink:0;border-right:1px solid var(--rule);padding-right:10px;}
-
 /* ── LAYOUT ── */
 .app{min-height:100vh;padding-top:41px;}
 .hdr{background:var(--paper-raised);border-bottom:2px solid var(--seal);padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:sticky;top:41px;z-index:200;}

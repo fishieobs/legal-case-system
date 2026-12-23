@@ -77,47 +77,38 @@
       ':root[data-layout="g"] .chip,:root[data-layout="g"] .theme-btn,:root[data-layout="g"] .cal-nav{border-radius:8px;}' +
       ':root[data-layout="g"] input,:root[data-layout="g"] select,:root[data-layout="g"] textarea{border-radius:8px;}' +
       ':root[data-layout="g"] .header{border-bottom:1px solid #CBD5E1;box-shadow:0 1px 0 var(--seal);}' +
-      // G 版整體外觀：桌面（≥900px）導覽改為左側深藍欄
-      '@media (min-width:900px){' +
-      ':root[data-layout="g"],:root[data-layout="g"] body{padding-top:0 !important;}' +
-      ':root[data-layout="g"] body{padding-left:232px;}' +
-      ':root[data-layout="g"] .sys-nav{top:0;bottom:0;right:auto;width:232px;height:100vh;flex-direction:column;align-items:stretch;gap:4px;padding:22px 12px;background:var(--side-bg,#1E3A8A);border-bottom:none;overflow-y:auto;overflow-x:hidden;}' +
-      ':root[data-layout="g"] .sys-nav-logo{font-family:var(--font-kai);font-size:0;color:#fff;border:none;margin:0 0 14px;padding:0 14px;}' +
-      ':root[data-layout="g"] .sys-nav-logo::after{content:"禹河案件管理";font-size:22px;font-weight:700;}' +
-      ':root[data-layout="g"] .sys-nav-item{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:none;font-family:var(--font-song);font-size:14px;font-weight:500;color:#fff;opacity:.85;}' +
-      ':root[data-layout="g"] a.sys-nav-item{color:#fff;}' +
-      ':root[data-layout="g"] a.sys-nav-item:hover{background:rgba(255,255,255,.12);color:#fff;opacity:1;}' +
-      ':root[data-layout="g"] .sys-nav-item.active{background:rgba(255,255,255,.18);color:#fff;opacity:1;font-weight:700;}' +
-      ':root[data-layout="g"] .sys-nav-emo{display:none;}' +
-      ':root[data-layout="g"] .sys-nav-theme{position:static;margin:auto 0 0;border-left:none;background:transparent;padding:12px 14px 0;justify-content:flex-start;}' +
-      '}' +
-      // A 版：桌面左側深色欄
-      '@media (min-width:900px){' +
-      ':root[data-theme="ink"],:root[data-theme="ink"] body{padding-top:0 !important;}' +
-      ':root[data-theme="ink"] body{padding-left:232px;}' +
-      ':root[data-theme="ink"] .sys-nav{top:0;bottom:0;right:auto;width:232px;height:100vh;flex-direction:column;align-items:stretch;gap:4px;padding:22px 12px;background:#0B1220;border-bottom:none;border-right:1px solid #334155;overflow-y:auto;overflow-x:hidden;}' +
-      ':root[data-theme="ink"] .sys-nav-logo{font-family:var(--font-kai);font-size:0;color:#fff;border:none;margin:0 0 14px;padding:0 14px;}' +
-      ':root[data-theme="ink"] .sys-nav-logo::after{content:"禹河案件管理";font-size:22px;font-weight:700;}' +
-      ':root[data-theme="ink"] .sys-nav-item{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;border:none;font-family:var(--font-song);font-size:14px;font-weight:500;color:#fff;opacity:.85;}' +
-      ':root[data-theme="ink"] a.sys-nav-item{color:#fff;}' +
-      ':root[data-theme="ink"] a.sys-nav-item:hover{background:rgba(255,255,255,.12);color:#fff;opacity:1;}' +
-      ':root[data-theme="ink"] .sys-nav-item.active{background:rgba(255,255,255,.18);color:#fff;opacity:1;font-weight:700;}' +
-      ':root[data-theme="ink"] .sys-nav-emo{display:none;}' +
-      ':root[data-theme="ink"] .sys-nav-theme{position:static;margin:auto 0 0;border-left:none;background:transparent;padding:12px 14px 0;justify-content:flex-start;}' +
-      '}' +
+      // ── 桌面左側欄共用樣式（G 版：權威藍／司法綠；A 版：墨金）──
+      ':root[data-theme="ink"]{--side-bg:#0B1220;--side-border:#334155;}' +
+      (function () {
+        var S = function (sel) { return ':root[data-layout="g"] ' + sel + ',:root[data-theme="ink"] ' + sel; };
+        return '@media (min-width:900px){' +
+          S('') + ',' + S('body') + '{padding-top:0 !important;}' +
+          S('body') + '{padding-left:232px;}' +
+          S('.sys-nav') + '{top:0;bottom:0;right:auto;width:232px;height:100vh;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:18px 12px 14px;background:var(--side-bg,#1E3A8A);border-bottom:none;border-right:1px solid var(--side-border,transparent);overflow-y:auto;overflow-x:hidden;}' +
+          S('.sys-nav-bar') + '{height:auto;padding:0 0 12px;margin:0;border-bottom:1px solid rgba(255,255,255,.12);}' +
+          S('.sys-nav-logo') + '{font-family:var(--font-kai);font-size:0;color:#fff;border:none;margin:0;padding:0 12px;height:auto;justify-content:flex-start;}' +
+          S('.sys-nav-logo::after') + '{content:"禹河案件管理";font-size:21px;font-weight:700;line-height:1.25;}' +
+          S('.sys-nav-quick') + ',' + S('.sys-nav-bar-right') + ',' + S('.sys-nav-drawer-head') + ',' + S('.sys-nav-theme-meta') + ',' + S('.sys-nav-backdrop') + '{display:none !important;}' +
+          S('.sys-nav-drawer') + '{position:static;display:flex;flex-direction:column;flex:1;max-height:none;width:auto;background:transparent;border:none;border-radius:0;box-shadow:none;padding:10px 0 0;overflow:visible;}' +
+          S('.sys-nav-groups') + '{display:flex;flex-direction:column;gap:12px;}' +
+          S('.sys-nav-group-label') + '{font-size:11px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.52);padding:0 12px 4px;}' +
+          S('.sys-nav-group.has-active .sys-nav-group-label') + '{color:rgba(255,255,255,.82);}' +
+          S('.sys-nav-group-items') + '{display:flex;flex-direction:column;gap:2px;}' +
+          S('.sys-nav-drawer .sys-nav-item') + '{display:flex;align-items:center;min-height:36px;padding:0 12px;border-radius:8px;border:none;background:transparent;font-family:var(--font-song);font-size:14px;font-weight:500;color:#fff;opacity:.84;}' +
+          S('.sys-nav-drawer a.sys-nav-item:hover') + '{background:rgba(255,255,255,.12);border-color:transparent;color:#fff;opacity:1;}' +
+          S('.sys-nav-drawer .sys-nav-item.active') + '{background:rgba(255,255,255,.18);border-color:transparent;color:#fff;opacity:1;font-weight:700;}' +
+          S('.sys-nav-emo') + '{display:none;}' +
+          S('.sys-nav-ext') + '{opacity:.55;font-size:11px;}' +
+          S('.sys-nav-theme-drawer') + '{margin-top:auto;padding:14px 12px 0;border-top:1px solid rgba(255,255,255,.12);justify-content:flex-start;}' +
+          '}';
+      })() +
       // 深色主題下，金色底的按鈕改用深色字以確保對比
       ':root[data-theme="ink"] .btn-gold,' +
       ':root[data-theme="ink"] .btn-teal,' +
       ':root[data-theme="ink"] .tag.active,' +
       ':root[data-theme="ink"] .btn-violet{color:#14100A!important;}' +
       // 深色下讓瀏覽器原生控制項（日期選擇器等）也用深色
-      ':root[data-theme="ink"]{color-scheme:dark;}' +
-      // 主題選擇器
-      // 導覽列會橫向捲動，配色鈕以 sticky 固定在右緣，避免被擠出可視範圍
-      '.sys-nav-theme{margin-left:auto;flex-shrink:0;display:inline-flex;gap:4px;align-items:center;position:sticky;right:0;padding:2px 2px 2px 8px;border-left:1px solid var(--rule,#DDD5C7);background:var(--paper-raised,#FFFFFF);}' +
-      '.sys-theme-dot{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid transparent;padding:0;transition:transform .15s;}' +
-      '.sys-theme-dot:hover{transform:scale(1.12);}' +
-      '.sys-theme-dot.on{border-color:currentColor;}';
+      ':root[data-theme="ink"]{color-scheme:dark;}';
     document.head.appendChild(ts);
   }
 

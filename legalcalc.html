@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="法律試算">
+<meta name="theme-color" content="#FAF7F0">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-fees.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-fees.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>🧮 法律試算</title>
+<script src="shared/ui-theme.js"></script>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  /* ── legal-design-tw 權杖 ── */
+  --paper:#FAF7F0;--paper-raised:#FFFFFF;--paper-sunken:#F1ECE1;
+  --ink:#211E1A;--ink-soft:#5B554D;--ink-faint:#8A8377;
+  --seal:#9E2A24;--seal-bright:#C0392B;--seal-wash:#F3E3DF;
+  --positive:#3A6B4F;--negative:#9E2A24;--warning:#A6741C;--navy:#2A3D4F;
+  --positive-wash:#E7EFE9;--warning-wash:#F3EBDA;
+  --rule:#DDD5C7;--rule-strong:#C4BAA6;
+  --font-kai:"BiauKai","DFKai-SB","標楷體","KaiTi","STKaiti","Kaiti TC","Noto Serif TC",serif;
+  --font-song:"Noto Serif TC","Source Han Serif TC","PMingLiU","新細明體","Songti TC",serif;
+  --shadow-raised:0 2px 10px rgba(33,30,26,.10);
+  /* ── 舊變數別名 → 權杖 ── */
+  --bg:var(--paper);--bg2:var(--paper-raised);--bg3:var(--paper-raised);--bg4:var(--paper-sunken);
+  --gold:var(--seal);--text:var(--ink);--text2:var(--ink-soft);--text3:var(--ink-soft);--text4:var(--ink-faint);
+  --green:var(--positive);--red:var(--negative);--yellow:var(--warning);--blue:var(--navy);--purple:var(--seal);
+  --border:var(--rule);--shadow:none;
+}
+html,body{min-height:100vh;padding-top:40px;background:var(--paper);color:var(--ink);font-family:var(--font-song);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+.page{max-width:640px;margin:0 auto;padding:20px 16px 60px;}
+
+h1{font-family:var(--font-kai);font-size:24px;font-weight:700;letter-spacing:.06em;color:var(--ink);margin-bottom:4px;}
+.subtitle{font-size:12px;color:var(--ink-soft);margin-bottom:24px;}
+
+.card{background:var(--paper-raised);border:1px solid var(--rule);border-radius:3px;padding:18px 20px;margin-bottom:14px;}
+.card-title{font-family:var(--font-kai);font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.05em;padding-left:10px;border-left:4px solid var(--seal);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+
+.fg{margin-bottom:12px;}
+label.fl{font-size:11px;color:var(--ink-soft);margin-bottom:5px;display:block;letter-spacing:.04em;}
+.fi{width:100%;background:var(--paper-raised);border:1px solid var(--rule);border-radius:2px;padding:9px 12px;color:var(--ink);font-size:14px;outline:none;font-family:var(--font-song);-webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s;}
+.fi:focus{border-color:var(--seal);box-shadow:0 0 0 3px var(--seal-wash);}
+select.fi{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235B554D'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px;}
+
+.check-row{display:flex;align-items:center;gap:8px;margin-bottom:14px;cursor:pointer;user-select:none;}
+.check-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--seal);cursor:pointer;flex-shrink:0;}
+.check-row span{font-size:12px;color:var(--ink-soft);}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--rule-strong);border-radius:2px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font-kai);letter-spacing:.04em;background:var(--paper-raised);color:var(--ink);transition:all .15s;text-align:center;}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.btn-gold{background:var(--seal);border-color:var(--seal);color:var(--paper-raised);}
+.btn-gold:hover:not(:disabled){background:var(--seal-bright);border-color:var(--seal-bright);}
+.btn-outline{background:transparent;border:1.5px solid var(--rule-strong);color:var(--ink-soft);}
+.btn-outline:hover:not(:disabled){border-color:var(--seal);color:var(--seal);}
+.btn-full{width:100%;}
+.btn-sm{padding:6px 12px;font-size:11px;}
+
+/* ── 法律試算 ── */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px;}
+.tabs button{padding:10px 2px;font-size:13px;}
+.tabs button.on,.seg button.on{background:var(--seal);border-color:var(--seal);color:var(--paper-raised);}
+.pane{display:none;}
+.pane.on{display:block;}
+.pane label{display:block;font-size:11px;color:var(--ink-soft);margin:12px 0 5px;letter-spacing:.04em;}
+.pane input[type=number],.pane input[type=date]{width:100%;background:var(--paper-raised);border:1px solid var(--rule);border-radius:2px;padding:9px 12px;color:var(--ink);font-size:14px;font-family:var(--font-song);outline:none;min-height:42px;-webkit-appearance:none;appearance:none;}
+.pane input:focus{border-color:var(--seal);box-shadow:0 0 0 3px var(--seal-wash);}
+.row{display:flex;gap:10px;align-items:flex-end;}
+.row>div{flex:1;min-width:0;}
+.seg{display:flex;gap:8px;flex-wrap:wrap;}
+.seg button{flex:1;min-width:92px;font-size:12px;padding:8px 10px;}
+.pane label.chk,.pane .chk label{font-size:12px;margin:0;}
+.chk{display:flex;align-items:center;gap:8px;margin-top:14px;}
+.chk input{width:16px;height:16px;accent-color:var(--seal);flex-shrink:0;}
+.frac{display:flex;align-items:center;gap:8px;}
+.frac span{color:var(--ink-soft);white-space:nowrap;}
+.result{margin-top:16px;border:1px solid var(--rule);border-left:3px solid var(--seal);border-radius:3px;background:var(--paper-sunken);padding:16px 18px;}
+.result .eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--seal);margin-bottom:8px;}
+.result .main{font-family:var(--font-kai);font-size:15px;line-height:1.8;}
+.result .amt{font-size:24px;font-weight:700;color:var(--seal);margin:0 4px;font-variant-numeric:tabular-nums;}
+.result .upper{font-size:12px;color:var(--ink-soft);margin-top:4px;}
+.detail{margin-top:12px;border-top:1px dashed var(--rule-strong);padding-top:10px;overflow-x:auto;}
+.detail table{width:100%;border-collapse:collapse;}
+.detail td,.detail th{padding:5px 4px;text-align:right;border-bottom:1px solid var(--rule);font-size:12px;font-variant-numeric:tabular-nums;}
+.detail .l{text-align:left;}
+.warn{color:var(--seal);font-size:11px;margin-top:8px;}
+.note{font-size:11px;color:var(--ink-soft);background:var(--paper-sunken);border-left:3px solid var(--seal);border-radius:2px;padding:8px 11px;margin-top:12px;line-height:1.6;}
+/* ios-no-autozoom */@media(max-width:768px){input,select,textarea{font-size:16px!important}}
+</style>
+</head>
+<body>
+<script src="shared/sys-nav.js" data-active="legalcalc"></script>
+<div class="page">
+
+  <h1>🧮 法律試算</h1>
+  <div class="subtitle">裁判費 · 遲延利息 · 應繼分／特留分 · 土地持分</div>
+
+  <div class="tabs">
+  <button type="button" class="btn on" data-tab="fee">裁判費</button>
+  <button type="button" class="btn" data-tab="intr">遲延利息</button>
+  <button type="button" class="btn" data-tab="inh">應繼分</button>
+  <button type="button" class="btn" data-tab="land">土地持分</button>
+</div>
+
+  <!-- ───────── 裁判費 ───────── -->
+  <section class="card pane on" id="fee">
+    <div class="card-title">⚖ 裁判費試算</div>
+    <label>訴訟標的金額／價額(元)</label>
+    <input type="number" id="feeVal" inputmode="numeric" placeholder="例:3000000">
+
+    <label>審級</label>
+    <div class="seg" id="feeInst">
+      <button type="button" class="btn on" data-v="1">第一審</button>
+      <button type="button" class="btn" data-v="2">第二審上訴</button>
+      <button type="button" class="btn" data-v="3">第三審上訴</button>
+    </div>
+
+    <label>訴訟性質</label>
+    <div class="seg" id="feeProp">
+      <button type="button" class="btn on" data-v="1">因財產權</button>
+      <button type="button" class="btn" data-v="0">非因財產權</button>
+    </div>
+
+    <label>加徵標準</label>
+    <div class="seg" id="feeTph">
+      <button type="button" class="btn on" data-v="1">臺灣高等法院(含桃園)</button>
+      <button type="button" class="btn" data-v="0">原定額數(不加徵)</button>
+    </div>
+
+    <div class="chk"><input type="checkbox" id="feeLabor"><label for="feeLabor">勞動事件(暫免徵收 2/3)</label></div>
+
+    <div class="result" id="feeResult"></div>
+
+    <div class="note">
+      <b>依據:</b>民訴 §77-13(財產權第一審分級累進)、§77-14(非財產權 3,000 元)、§77-16(上訴加徵半數)。
+      加徵為臺灣高等法院依 §77-27 提高徵收標準(2024/12/30 起,含桃園轄區):10萬以下加徵 1/2、逾10萬至1000萬加徵 3/10、逾1000萬加徵 1/10;非財產權與抗告/再審加徵 1/2。
+      其他高分院轄區或標準異動時請選「原定額數」。<b>本試算僅供參考,最終以司法院「民事裁判費試算表」與法院核定為準。</b>
+    </div>
+  </section>
+
+  <!-- ───────── 遲延利息 ───────── -->
+  <section class="card pane" id="intr">
+    <div class="card-title">💰 遲延利息試算</div>
+    <label>本金(元)</label>
+    <input type="number" id="intP" inputmode="numeric" placeholder="例:500000">
+
+    <label>利息起算日(常為起訴狀繕本送達翌日)</label>
+    <input type="date" id="intStart">
+
+    <label>截止日(清償日／計算至)</label>
+    <input type="date" id="intEnd">
+
+    <label>年利率(%)</label>
+    <input type="number" id="intRate" inputmode="decimal" step="0.01" value="5">
+
+    <div class="chk"><input type="checkbox" id="intIncl"><label for="intIncl">計入截止日當日</label></div>
+    <div class="chk"><input type="checkbox" id="intWithP"><label for="intWithP">連同本金計算合計(本金＋利息)</label></div>
+
+    <div class="result" id="intResult"></div>
+
+    <div class="note">
+      <b>依據:</b>法定利率年息 5%(民法§203);遲延利息 §233,約定較高者從約定,惟約定利率上限年息 16%(§205,逾部分無效)。
+      計算式:利息 = 本金 × 年利率 × 日數 / 365。起算日常為「起訴狀繕本送達翌日」;起訖日認定依個案,預設不計入截止日當日。
+      <b>本試算僅供參考,以法院核定為準。</b>
+    </div>
+  </section>
+
+  <!-- ───────── 應繼分・特留分 ───────── -->
+  <section class="card pane" id="inh">
+    <div class="card-title">🌳 應繼分・特留分</div>
+    <label>配偶</label>
+    <div class="seg" id="inhSpouse">
+      <button type="button" class="btn on" data-v="1">有</button>
+      <button type="button" class="btn" data-v="0">無</button>
+    </div>
+
+    <div class="note" style="margin:12px 2px 0;">繼承順位只由「最先存在」者繼承(§1138)。依下列順序,填最先有人的那一欄即可,其餘留 0。</div>
+
+    <div class="row">
+      <div><label>① 直系血親卑親屬(子女等)</label><input type="number" id="inhDesc" inputmode="numeric" min="0" placeholder="0"></div>
+      <div><label>② 父母</label><input type="number" id="inhPar" inputmode="numeric" min="0" placeholder="0"></div>
+    </div>
+    <div class="row">
+      <div><label>③ 兄弟姊妹</label><input type="number" id="inhSib" inputmode="numeric" min="0" placeholder="0"></div>
+      <div><label>④ 祖父母</label><input type="number" id="inhGp" inputmode="numeric" min="0" placeholder="0"></div>
+    </div>
+
+    <div class="chk"><input type="checkbox" id="inhRep"><label for="inhRep">① 子女有代位繼承(§1140):某子女於繼承開始前死亡,由其直系血親卑親屬代位</label></div>
+    <div id="inhBranchBox" style="display:none;"></div>
+
+    <label>遺產總額(元,可留空只看比例)</label>
+    <input type="number" id="inhTotal" inputmode="numeric" placeholder="例:12000000">
+
+    <div class="result" id="inhResult"></div>
+
+    <div class="note">
+      <b>依據:</b>應繼分 §1138/§1141/§1144;特留分 §1223(直系卑親屬・父母・配偶=應繼分 1/2;兄弟姊妹・祖父母=應繼分 1/3)。
+      代位繼承(§1140)、喪失繼承權等複雜情形請用 Claude 的 legal-calc-tw skill 處理。
+      <b>兄弟姊妹特留分修法進行中(法務部 2026/6/2 預告刪除),目前仍依現行法。</b>
+    </div>
+  </section>
+
+  <!-- ───────── 土地持分 ───────── -->
+  <section class="card pane" id="land">
+    <div class="card-title">🗺 土地持分面積</div>
+    <label>地號面積(平方公尺)</label>
+    <input type="number" id="lndArea" inputmode="decimal" placeholder="例:2601.28">
+
+    <label>權利範圍</label>
+    <div class="frac">
+      <input type="number" id="lndDen" inputmode="numeric" placeholder="分母" style="text-align:center;">
+      <span>分之</span>
+      <input type="number" id="lndNum" inputmode="numeric" placeholder="分子" style="text-align:center;">
+    </div>
+
+    <label>公告土地現值(元/㎡,可留空)</label>
+    <input type="number" id="lndValue" inputmode="numeric" placeholder="例:9500">
+
+    <div class="result" id="lndResult"></div>
+
+    <div class="note">
+      <b>計算:</b>持分面積 = 地號面積 × 權利範圍(2 位小數);持分坪數 = 面積 × 0.3025;持分公告現值 = 面積 × 公告現值。
+      持分公告現值可作土地訴訟標的價額之參考。
+      <b>逐筆四捨五入,多人加總可能與地號面積差 ±0.01 ㎡,屬正常。最終以地政與稅捐機關核算為準。</b>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ───── 共用 ───── */
+function num(v){const n=parseFloat(String(v).replace(/[^\d.\-]/g,''));return isNaN(n)?0:n;}
+function intv(v){return Math.floor(num(v));}
+function comma(n){return n.toLocaleString('en-US');}
+function segUpper(seg,D,U){let s='',zero=false,started=false;
+  for(let p=3;p>=0;p--){const d=Math.floor(seg/Math.pow(10,p))%10;
+    if(d===0){zero=true;}else{if(zero&&started)s+='零';s+=D[d]+U[p];zero=false;started=true;}}return s;}
+function toUpper(n){if(!n||n<=0)return '零元整';
+  const D='零壹貳參肆伍陸柒捌玖',U=['','拾','佰','仟'],S=['','萬','億','兆'];
+  let parts=[],x=n;while(x>0){parts.push(x%10000);x=Math.floor(x/10000);}
+  let res='';for(let i=parts.length-1;i>=0;i--){const s=parts[i];if(s===0)continue;
+    if(res!==''&&s<1000)res+='零';res+=segUpper(s,D,U)+S[i];}return res+'元整';}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;}
+function fr(n,d){if(d<0){n=-n;d=-d;}const g=gcd(n,d);return{n:n/g,d:d/g};}
+
+/* 分頁切換 */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');document.getElementById(b.dataset.tab).classList.add('on');
+});
+/* 單選按鈕組 */
+function segGroup(id,cb){const g=document.getElementById(id);
+  g.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');cb();});
+  return ()=>+g.querySelector('.on').dataset.v;}
+
+/* ───── 裁判費 ───── */
+function ceilDiv(a,b){return Math.floor((a+b-1)/b);}
+function feeBrackets(value){
+  if(value<=0)return[];
+  const wan=ceilDiv(value,10000);const out=[[1000,3,2]];let rem=wan-10;
+  if(rem<=0)return out;let b=0,take;
+  take=Math.min(rem,90);b+=take*100;rem-=take;
+  if(rem>0){take=Math.min(rem,900);b+=take*90;rem-=take;}
+  out.push([b,13,10]);if(rem<=0)return out;let c=0;
+  take=Math.min(rem,9000);c+=take*80;rem-=take;
+  if(rem>0){take=Math.min(rem,90000);c+=take*70;rem-=take;}
+  if(rem>0)c+=rem*60;out.push([c,11,10]);return out;}
+function courtFee(value,instance,prop,tph,labor){
+  const iN=(instance>=2)?3:1,iD=(instance>=2)?2:1;let total=0;
+  if(!prop){const sN=tph?3:1,sD=tph?2:1;total=3000*iN*sN/(iD*sD);}
+  else{for(const[amt,sN0,sD0]of feeBrackets(value)){const sN=tph?sN0:1,sD=tph?sD0:1;total+=amt*iN*sN/(iD*sD);}}
+  if(labor)total=total/3;return Math.round(total);}
+
+const feeInst=segGroup('feeInst',renderFee);
+const feeProp=segGroup('feeProp',renderFee);
+const feeTph =segGroup('feeTph',renderFee);
+function renderFee(){
+  const v=intv(feeVal.value),inst=feeInst(),prop=feeProp()===1,tph=feeTph()===1,labor=feeLabor.checked;
+  if(prop&&v<=0){feeResult.innerHTML='<div class="eyebrow">主 文</div><div class="main">請輸入訴訟標的金額／價額。</div>';return;}
+  const fee=courtFee(v,inst,prop,tph,labor);
+  const instName={1:'第一審',2:'第二審',3:'第三審'}[inst];
+  let detail='';
+  if(prop&&v>0){
+    const br=feeBrackets(v);const names=['10萬以下','逾10萬至1000萬','逾1000萬'];
+    const iN=(inst>=2)?3:1,iD=(inst>=2)?2:1;
+    detail='<div class="detail"><table><tr><th class="l">級距</th><th>原定</th><th>加徵後</th></tr>';
+    br.forEach((b,k)=>{const[amt,sN0,sD0]=b;const sN=tph?sN0:1,sD=tph?sD0:1;
+      const base=amt*iN/iD,fin=amt*iN*sN/(iD*sD);
+      detail+=`<tr><td class="l">${names[k]}</td><td class="num">${comma(Math.round(base))}</td><td class="num">${comma(Math.round(fin))}</td></tr>`;});
+    detail+='</table></div>';
+  }
+  feeResult.innerHTML=
+    `<div class="eyebrow">主 文</div>
+     <div class="main">應徵${instName}${prop?'':'(非因財產權)'}裁判費　新臺幣<span class="amt num">${comma(fee)}</span>元${labor?'<span style="font-size:13px;color:var(--seal);">(勞動事件暫免 2/3 後應繳)</span>':''}</div>
+     <div class="upper">即 ${toUpper(fee)}</div>${detail}`;
+}
+feeVal.oninput=renderFee;feeLabor.onchange=renderFee;
+
+/* ───── 應繼分・特留分 ───── */
+const RR={'直系血親卑親屬':[1,2],'父母':[1,2],'配偶':[1,2],'兄弟姊妹':[1,3],'祖父母':[1,3]};
+function shares(spouse,desc,par,sib,gp,branches){
+  const useBr=branches&&branches.length>0;
+  let order=null,count=0;
+  if(useBr){order=1;count=branches.length;}
+  else if(desc>0){order=1;count=desc;}
+  else if(par>0){order=2;count=par;}
+  else if(sib>0){order=3;count=sib;}
+  else if(gp>0){order=4;count=gp;}
+  const id={1:'直系血親卑親屬',2:'父母',3:'兄弟姊妹',4:'祖父母'};
+  const res=[];
+  if(order===null){if(spouse)res.push(['配偶','配偶',fr(1,1)]);return{res,order};}
+  let sSh,oTot;
+  if(spouse){
+    if(order===1){const n=count+1;sSh=fr(1,n);oTot=fr(count,n);}
+    else if(order===2||order===3){sSh=fr(1,2);oTot=fr(1,2);}
+    else{sSh=fr(2,3);oTot=fr(1,3);}
+    res.push(['配偶','配偶',sSh]);
+  }else{oTot=fr(1,1);}
+  if(order===1&&useBr){
+    const perBranch=fr(oTot.n,oTot.d*count);
+    branches.forEach((m,bi)=>{
+      const each=fr(perBranch.n,perBranch.d*m);
+      for(let k=0;k<m;k++)
+        res.push(['第'+(bi+1)+'房'+(m>1?('代位'+(k+1)):''),'直系血親卑親屬',each,m>1]);
+    });
+  }else{
+    const each=fr(oTot.n,oTot.d*count);
+    for(let i=0;i<count;i++)res.push([id[order]+(count>1?(i+1):''),id[order],each]);
+  }
+  return{res,order};
+}
+const inhSpouse=segGroup('inhSpouse',renderInh);
+function getBranches(){return [...document.querySelectorAll('#inhBranchBox .brInput')].map(x=>Math.max(1,intv(x.value)));}
+function renderBranches(){
+  const box=document.getElementById('inhBranchBox');
+  box.style.display=inhRep.checked?'block':'none';
+  if(inhRep.checked){
+    const n=Math.max(0,intv(inhDesc.value));
+    const old=[...box.querySelectorAll('.brInput')].map(x=>x.value);
+    let h='<div class="note" style="margin:10px 2px 6px;">每房代位人數:<b>1</b>=該子女本人繼承;<b>2 以上</b>=該子女已歿,由其 N 名直系卑親屬代位均分。</div>';
+    for(let i=0;i<n;i++)h+=`<div style="display:flex;align-items:center;gap:10px;margin:6px 0;"><span style="font-size:14px;color:var(--ink-soft);min-width:70px;">第 ${i+1} 房</span><input type="number" class="brInput" inputmode="numeric" min="1" value="${old[i]||'1'}" style="flex:1;"></div>`;
+    box.innerHTML=h;
+    box.querySelectorAll('.brInput').forEach(el=>el.oninput=renderInh);
+  }
+  renderInh();
+}
+function renderInh(){
+  const sp=inhSpouse()===1;
+  const desc=intv(inhDesc.value),par=intv(inhPar.value),sib=intv(inhSib.value),gp=intv(inhGp.value);
+  const br=inhRep.checked?getBranches():null;const useBr=(br&&br.length>0)?br:null;
+  if(!useBr&&desc<=0&&par<=0&&sib<=0&&gp<=0){inhResult.innerHTML='<div class="eyebrow">結 果</div><div class="main">請輸入繼承人資料(各順位人數)。</div>';return;}
+  const {res}=shares(sp,desc,par,sib,gp,useBr);
+  const total=intv(inhTotal.value);
+  if(res.length===0){inhResult.innerHTML='<div class="eyebrow">結 果</div><div class="main">無法定繼承人,遺產歸國庫(§1185)。</div>';return;}
+  let rows='',hasSibGp=false,hasRep=false;
+  res.forEach(row=>{
+    const label=row[0],idn=row[1],sh=row[2];if(row[3])hasRep=true;
+    const rv=RR[idn];const res2=fr(sh.n*rv[0],sh.d*rv[1]);
+    if(idn==='兄弟姊妹'||idn==='祖父母')hasSibGp=true;
+    const amtA=total>0?comma(Math.round(total*sh.n/sh.d)):'—';
+    const amtR=total>0?comma(Math.round(total*res2.n/res2.d)):'—';
+    rows+=`<tr><td class="l">${label}</td><td class="num">${sh.n}/${sh.d}</td><td class="num">${amtA}</td><td class="num">${res2.n}/${res2.d}</td><td class="num">${amtR}</td></tr>`;
+  });
+  inhResult.innerHTML=
+    `<div class="eyebrow">應繼分 ・ 特留分</div>
+     <div class="detail" style="border-top:none;padding-top:0;margin-top:4px;"><table>
+       <tr><th class="l">繼承人</th><th>應繼分</th><th>金額</th><th>特留分</th><th>金額</th></tr>
+       ${rows}</table></div>
+     ${hasRep?'<div class="warn" style="color:var(--ink-soft);">※ 代位繼承(§1140):同房代位人共同繼承被代位人之應繼分。</div>':''}
+     ${hasSibGp?'<div class="warn">※ 兄弟姊妹／祖父母特留分修法進行中,目前仍依現行法計算。</div>':''}`;
+}
+inhRep.onchange=renderBranches;
+inhDesc.oninput=()=>{inhRep.checked?renderBranches():renderInh();};
+[inhPar,inhSib,inhGp,inhTotal].forEach(el=>el.oninput=renderInh);
+
+/* ───── 土地持分 ───── */
+function renderLand(){
+  const area=num(lndArea.value),den=intv(lndDen.value),nu=intv(lndNum.value),uv=num(lndValue.value);
+  if(area<=0||den<=0||nu<=0){lndResult.innerHTML='<div class="eyebrow">結 果</div><div class="main">請輸入面積與權利範圍。</div>';return;}
+  const a=Math.round(area*nu/den*100)/100;
+  const ping=Math.round(a*0.3025*100)/100;
+  const val=uv>0?Math.round(a*uv):null;
+  lndResult.innerHTML=
+    `<div class="eyebrow">持 分 計 算</div>
+     <div class="main">權利範圍 ${den}分之${nu},持分面積<span class="amt num">${comma(a)}</span>㎡</div>
+     <div class="detail"><table>
+       <tr><td class="l">持分面積</td><td class="num">${comma(a)} ㎡</td></tr>
+       <tr><td class="l">持分坪數</td><td class="num">${comma(ping)} 坪</td></tr>
+       ${val!==null?`<tr><td class="l">持分公告現值</td><td class="num">${comma(val)} 元</td></tr>`:''}
+     </table></div>`;
+}
+[lndArea,lndDen,lndNum,lndValue].forEach(el=>el.oninput=renderLand);
+
+/* ───── 遲延利息 ───── */
+function rocDate(iso){if(!iso)return '';const[y,m,d]=iso.split('-').map(Number);return `民國${y-1911}年${m}月${d}日`;}
+function renderIntr(){
+  const p=intv(intP.value),s=intStart.value,e=intEnd.value,ratePct=num(intRate.value),incl=intIncl.checked,withP=intWithP.checked;
+  if(!p||!s||!e){intResult.innerHTML='<div class="eyebrow">結 果</div><div class="main">請輸入本金與起訖日。</div>';return;}
+  const sd=new Date(s+'T00:00:00Z'),ed=new Date(e+'T00:00:00Z');
+  let days=Math.round((ed-sd)/86400000)+(incl?1:0);
+  if(days<0){intResult.innerHTML='<div class="eyebrow">結 果</div><div class="main"><span class="warn">截止日早於起算日,請檢查日期。</span></div>';return;}
+  const interest=Math.round(p*(ratePct/100)*days/365);
+  const total=p+interest;
+  const over=ratePct>16;
+  intResult.innerHTML=
+    `<div class="eyebrow">主 文</div>
+     <div class="main">自${rocDate(s)}起至${incl?rocDate(e):'清償日'}止,按年息 ${ratePct}% 計算之利息　新臺幣<span class="amt num">${comma(interest)}</span>元</div>
+     <div class="upper">即 ${toUpper(interest)}</div>
+     ${withP?`<div class="main" style="margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);">本金及利息合計　新臺幣<span class="amt num">${comma(total)}</span>元</div><div class="upper">即 ${toUpper(total)}</div>`:''}
+     <div class="detail"><table>
+       <tr><td class="l">本金</td><td class="num">${comma(p)} 元</td></tr>
+       <tr><td class="l">期間日數</td><td class="num">${comma(days)} 日</td></tr>
+       <tr><td class="l">年利率</td><td class="num">${ratePct}%</td></tr>
+       <tr><td class="l">利息</td><td class="num">${comma(interest)} 元</td></tr>
+       ${withP?`<tr><td class="l">本利合計</td><td class="num">${comma(total)} 元</td></tr>`:''}
+       <tr><td class="l">計算式</td><td class="num">${comma(p)} × ${ratePct}% × ${days}/365</td></tr>
+     </table></div>
+     ${over?'<div class="warn">※ 年利率逾 16%,超過部分約定無效(§205)。</div>':''}`;
+}
+[intP,intStart,intEnd,intRate].forEach(el=>el.oninput=renderIntr);
+intIncl.onchange=renderIntr;intWithP.onchange=renderIntr;
+
+/* 初始渲染 */
+renderFee();renderIntr();renderInh();renderLand();
+</script>
+</body>
+</html>

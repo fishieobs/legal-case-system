@@ -39,8 +39,7 @@
         { id: "deadline",  href: "deadline.html",  emo: "⏱", label: "時效計算器",  short: "時效" },
         { id: "checklist", href: "checklist.html", emo: "📋", label: "開庭清單",    short: "清單" },
         { id: "heirship",  href: "heirship.html",  emo: "🌳", label: "繼承系統表",  short: "繼承表" },
-        // 站外工具（另開分頁，避免離開系統）
-        { id: "legalcalc", href: "https://fishieobs.github.io/Legal-calculation/", emo: "🧮", label: "法律試算", short: "試算", ext: true },
+        { id: "legalcalc", href: "legalcalc.html", emo: "🧮", label: "法律試算", short: "試算" },
       ]
     }
   ];

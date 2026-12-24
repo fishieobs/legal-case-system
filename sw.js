@@ -1,4 +1,4 @@
-const CACHE = "case-mgr-v53";
+const CACHE = "case-mgr-v54";
 
 const PRECACHE = [
   "./",
@@ -14,6 +14,7 @@ const PRECACHE = [
   "./court_nav.html",
   "./widget.html",
   "./deadline.html",
+  "./legalcalc.html",
   "./case-view.html",
   "./receipt.html",
   "./heirship.html",

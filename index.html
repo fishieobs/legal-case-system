@@ -453,7 +453,7 @@ const CASE_REASONS = {
     "智財": ["著作權侵害","商標侵害","專利侵害","營業秘密侵害","不正競爭","網域名稱爭議","其他"],
     "非訟": ["本票裁定","支付命令","強制執行","假扣押裁定","假處分裁定","公示催告","宣告死亡","其他"],
 };
-const CASE_STATUS = ["進行中","已結案","上訴中","停止中","準備委任"];
+const CASE_STATUS = ["進行中","已結案","上訴中","停止中","準備委任","終止委任"];
 const INSTANCES = ["地院","高院","最高院","地檢署","高檢署","高行院","最高行政法院"];
 const COURTS = ["台北地院","士林地院","新北地院","桃園地院","新竹地院","苗栗地院","台中地院","南投地院","彰化地院","雲林地院","嘉義地院","台南地院","高雄地院","橋頭地院","屏東地院","花蓮地院","台東地院","基隆地院","宜蘭地院","澎湖地院","金門地院","台北地檢","士林地檢","新北地檢","桃園地檢","新竹地檢","苗栗地檢","台中地檢","南投地檢","彰化地檢","雲林地檢","嘉義地檢","台南地檢","高雄地檢","橋頭地檢","屏東地檢","花蓮地檢","台東地檢","基隆地檢","宜蘭地檢","澎湖地檢","金門地檢","台北高院","台中高院","台南高院","高雄高院","臺灣高等法院","台中高分院","高雄高分院","花蓮高分院","最高法院","高檢署","台中高分檢","台南高分檢","高雄高分檢","花蓮高分檢","最高檢察署","台北高行院","台中高行院","高雄高行院","最高行政法院"];
 
@@ -463,7 +463,8 @@ const COURTS = ["台北地院","士林地院","新北地院","桃園地院","新
 const TW_HOLIDAYS = window.TW_HOLIDAYS || {};
 
 const TYPE_COLOR={刑事:"#9E2A24",民事:"#2A3D4F",行政:"#A6741C",家事:"#99604F",勞動:"#3A6B4F",智財:"#3E6B6B",非訟:"#6B6250"};
-const STATUS_COLOR={"進行中":"#3A6B4F","已結案":"#8A8377","上訴中":"#A6741C","停止中":"#9E2A24","準備委任":"#2A3D4F"};
+const isClosedStatus = st => st==="已結案" || st==="終止委任";
+const STATUS_COLOR={"進行中":"#3A6B4F","已結案":"#8A8377","上訴中":"#A6741C","停止中":"#9E2A24","準備委任":"#2A3D4F","終止委任":"#8A8377"};
 
 const SCHOOL_EVENTS = window.SCHOOL_EVENTS || {};
 
@@ -471,6 +472,7 @@ const SCHOOL_EVENTS = window.SCHOOL_EVENTS || {};
 function caseStage(c, daysUntilFn){
     const du = daysUntilFn;
     if(c.status==="已結案") return {label:"已結案", color:"#8A8377"};
+    if(c.status==="終止委任") return {label:"終止委任", color:"#8A8377"};
     if(c.status==="準備委任") return {label:"待委任", color:"#2A3D4F"};
     if(c.status==="停止中") return {label:"停止中", color:"#9E2A24"};
     // 上訴期間內（含推定）→ 最優先，因為有失權風險
@@ -493,7 +495,7 @@ const FIRM_ATTORNEY = "張世東律師"; // 事務所固定承辦律師（未填
 const emptyCase = {
     id:"", firmCaseNo:"", courtCaseNos:[""], division:"",
     clientName:"", phone:"", clientParties:[{name:"",phone:""}], opposingParties:[""],
-    totalFee:0, payments:[], disbursements:0,
+    totalFee:0, payments:[], disbursements:0, courtFee:"", courtFeeDate:"",
     caseType:"民事", status:"進行中", instance:"地院", court:"台北地院",
     attorney:FIRM_ATTORNEY, retainerDate:"", opposingParty:"", opposingCounsel:[], caseReason:"", judgementLink:"", notes:"",
     verdictDate:"", verdictTime:"", verdictText:"", judgmentReceivedDate:"", mediationReceivedDate:"", appealDeadline:"",
@@ -1048,8 +1050,8 @@ function App({user}){
     };
 
     // 列表分區：未結案件在前，已結案另置一區（各區內維持原排序）
-    const openCases   = sortedFiltered.filter(c=>c.status!=="已結案");
-    const closedCases = sortedFiltered.filter(c=>c.status==="已結案");
+    const openCases   = sortedFiltered.filter(c=>!isClosedStatus(c.status));
+    const closedCases = sortedFiltered.filter(c=>isClosedStatus(c.status));
 
     const upcoming = [];
     cases.forEach(c=>{
@@ -1689,6 +1691,7 @@ function App({user}){
             judgementLink:"",
             judgmentReceivedDate:"",
             mediationReceivedDate:"",
+            courtFee:"", courtFeeDate:"",
             appealDeadline:"",
             driveFolderUrl:"", icloudFolderUrl:"",
             docs:[],
@@ -1912,7 +1915,7 @@ function App({user}){
                 const d=daysUntil(h.date);
                 if(d!==null && d>=0 && d<=W) push({d,date:h.date,time:h.time||"",kind:"h",tag:"庭期",caseId:c.id,title:`${who}　${h.note||"開庭"}`,sub:`${h.agency||c.court||""}${h.courtroom?"　"+h.courtroom:""}`.trim()});
             });
-            if(c.status!=="已結案"){
+            if(!isClosedStatus(c.status)){
                 const dl = c.appealDeadline || (c.judgmentReceivedDate?computeAppealDeadline(c.caseType,c.judgmentReceivedDate):"");
                 if(dl){ const d=daysUntil(dl); if(d!==null && d>=-3 && d<=W && !(c.alertsDone||[]).includes("dl:"+dl))
                     push({d,date:dl,time:"",kind:"d",tag:"末日",caseId:c.id,title:`${who}　${c.appealDeadline?"上訴/抗告末日":"上訴末日（推定）"}`,sub:"不變期間"}); }
@@ -3486,6 +3489,12 @@ function App({user}){
                             <div className="info-lbl">代墊款項</div>
                             <div className="info-val" style={{color:"var(--purple)",fontWeight:700}}>{fmt(selected.disbursements)}</div>
                         </div>
+                        {selected.caseType==="民事" && (
+                            <div className="info-row">
+                                <div className="info-lbl">裁判費（已繳）</div>
+                                <div className="info-val" style={{fontWeight:700}}>{Number(selected.courtFee)>0?fmt(selected.courtFee):"尚未登錄"}{selected.courtFeeDate&&<span style={{fontWeight:400,color:"var(--text3)",marginLeft:8,fontSize:12}}>{selected.courtFeeDate} 繳納</span>}</div>
+                            </div>
+                        )}
                         <hr className="divider"/>
                         {(()=>{
                             const links=((selected.judgementLinks&&selected.judgementLinks.length)?selected.judgementLinks:(selected.judgementLink?[selected.judgementLink]:[])).filter(Boolean);
@@ -4429,6 +4438,16 @@ function App({user}){
                         <label className="fl">代墊款項（元）</label>
                         <input className="fi" type="number" min="0" value={F.disbursements||""} onChange={e=>sf("disbursements",e.target.value)}/>
                     </div>
+                    {F.caseType==="民事" && <>
+                        <div className="fg">
+                            <label className="fl">裁判費已繳（元）</label>
+                            <input className="fi" type="number" min="0" value={F.courtFee||""} onChange={e=>sf("courtFee",e.target.value)} placeholder="法院收據所載金額"/>
+                        </div>
+                        <div className="fg">
+                            <label className="fl">裁判費繳納日</label>
+                            <input className="fi" type="date" value={F.courtFeeDate||""} onChange={e=>sf("courtFeeDate",e.target.value)}/>
+                        </div>
+                    </>}
                 </div>
                 {/* Auto-calculated summary */}
                 {Number(F.totalFee)>0 && (

@@ -83,6 +83,7 @@
         var S = function (sel) { return ':root[data-layout="g"] ' + sel + ',:root[data-theme="ink"] ' + sel; };
         return '@media (min-width:900px){' +
           S('') + ',' + S('body') + '{padding-top:0 !important;}' +
+          S('.header') + ',' + S('.hdr') + ',' + S('.app-header') + '{top:0 !important;}' +
           S('body') + '{padding-left:232px;}' +
           S('.sys-nav') + '{top:0;bottom:0;right:auto;width:232px;height:100vh;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:18px 12px 14px;background:var(--side-bg,#1E3A8A);border-bottom:none;border-right:1px solid var(--side-border,transparent);overflow-y:auto;overflow-x:hidden;}' +
           S('.sys-nav-bar') + '{height:auto;padding:0 0 12px;margin:0;border-bottom:1px solid rgba(255,255,255,.12);}' +

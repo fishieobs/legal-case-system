@@ -1,7 +1,7 @@
 {
-  "name": "今日庭期",
-  "short_name": "庭期",
-  "description": "律師庭期與待辦 Widget",
+  "name": "日程管理",
+  "short_name": "日程",
+  "description": "庭期、待辦與期限日程管理",
   "start_url": "./widget.html",
   "scope": "./",
   "display": "standalone",

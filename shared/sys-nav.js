@@ -15,7 +15,7 @@
       items: [
         { id: "cases",     href: "index.html",     emo: "⚖",  label: "案件系統",    short: "案件" },
         { id: "letters",   href: "letters.html",   emo: "📮", label: "信函管理",    short: "信函" },
-        { id: "widget",    href: "widget.html",    emo: "📅", label: "庭期 Widget", short: "庭期" },
+        { id: "widget",    href: "widget.html",    emo: "📅", label: "日程管理", short: "日程" },
         { id: "clients",   href: "clients.html",   emo: "👥", label: "客戶管理",    short: "客戶" },
         { id: "judgments", href: "judgments.html", emo: "🔨", label: "判決書管理",  short: "判決書" },
         { id: "documents", href: "documents.html", emo: "📁", label: "文件管理",    short: "文件" },

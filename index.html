@@ -1243,6 +1243,7 @@ function App({user}){
         sf("hearings",[...(formData.hearings||[]),{...newH,id:uid()}]);
         setNewH({date:"",time:"",agency:"",courtroom:"",note:""});
     };
+    const updateHearing=(i,k,v)=>sf("hearings",(formData.hearings||[]).map((h,idx)=>idx===i?{...h,[k]:v}:h));
     const removeHearing=i=>sf("hearings",formData.hearings.filter((_,idx)=>idx!==i));
     const addTodo=()=>{
         if(!newT.text.trim()){ toast("請填待辦內容"); return; }
@@ -4519,10 +4520,13 @@ function App({user}){
                 {/* 開庭 */}
                 <div className="section-hdr">🏛 開庭日期</div>
                 {(F.hearings||[]).map((h,i)=>(
-                    <div key={i} className="item-row">
-                        <div style={{flex:1}}>
-                            <div style={{color:"var(--gold)",fontWeight:700,fontSize:13}}>{h.date} {h.time}</div>
-                            <div style={{color:"var(--text2)",fontSize:12}}>{h.agency} {h.courtroom} {h.note&&`· ${h.note}`}</div>
+                    <div key={h.id||i} className="item-row" style={{alignItems:"center"}}>
+                        <div className="add-row" style={{flex:1,margin:0}}>
+                            <input className="fi" type="date" style={{flex:"1 1 130px"}} value={h.date||""} onChange={e=>updateHearing(i,"date",e.target.value)}/>
+                            <input className="fi" type="time" style={{flex:"0 0 100px"}} value={h.time||""} onChange={e=>updateHearing(i,"time",e.target.value)}/>
+                            <input className="fi" style={{flex:"1 1 120px"}} value={h.agency||""} onChange={e=>updateHearing(i,"agency",e.target.value)} placeholder="機關"/>
+                            <input className="fi" style={{flex:"1 1 100px"}} value={h.courtroom||""} onChange={e=>updateHearing(i,"courtroom",e.target.value)} placeholder="法庭"/>
+                            <input className="fi" style={{flex:"1 1 100px"}} value={h.note||""} onChange={e=>updateHearing(i,"note",e.target.value)} placeholder="庭期性質"/>
                         </div>
                         <button className="btn btn-danger btn-icon" onClick={()=>removeHearing(i)}>✕</button>
                     </div>
